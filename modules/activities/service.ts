@@ -35,7 +35,8 @@ export type ActivityType =
   // no cuentan como seguimiento (no tienen ownerId).
   | "instagram_message"
   | "instagram_reply"
-  | "sheets_submission";
+  | "sheets_submission"
+  | "scout_lead";
 
 export interface CreateActivityInput {
   relatedType: RelatedType;

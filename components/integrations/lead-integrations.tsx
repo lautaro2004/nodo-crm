@@ -22,7 +22,7 @@ import { slugifyKey } from "@/modules/import/shared";
 
 export interface IntegrationItem {
   id: string;
-  type: "google_sheets" | "instagram";
+  type: "google_sheets" | "instagram" | "kodexa_scout";
   name: string;
   status: string;
   externalUsername: string | null;
@@ -133,6 +133,7 @@ export function LeadIntegrations({
   const refresh = useCallback(() => router.refresh(), [router]);
   const instagram = items.find((i) => i.type === "instagram") ?? null;
   const sheets = items.filter((i) => i.type === "google_sheets");
+  const scouts = items.filter((i) => i.type === "kodexa_scout");
 
   return (
     <div className="space-y-6">
@@ -145,6 +146,7 @@ export function LeadIntegrations({
       {notice && !notice.ok && <InlineAlert onDismiss={() => setNotice(null)}>{notice.text}</InlineAlert>}
       <InstagramCard integration={instagram} configured={environment.instagram && environment.encryption} onChanged={refresh} />
       <SheetsSection items={sheets} enabled={environment.encryption} customFields={customFields} onChanged={refresh} />
+      <ScoutSection items={scouts} enabled={environment.encryption} onChanged={refresh} />
     </div>
   );
 }
@@ -1016,5 +1018,179 @@ function MappingEditor({ item, customFields: initialFields, onSaved }: { item: I
         {!hasSample && headers.length > 0 && <span className="self-center text-xs text-slate-500">Completá algún valor en «Ejemplo» para probar.</span>}
       </div>
     </div>
+  );
+}
+
+// ─── Kodexa Scout ───────────────────────────────────────────────────────
+
+function ScoutSection({ items, enabled, onChanged }: { items: IntegrationItem[]; enabled: boolean; onChanged: () => void }) {
+  const toast = useToast();
+  const confirm = useConfirm();
+  const [name, setName] = useState("Kodexa Scout");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [reveal, setReveal] = useState<{ secret: string; endpoint: string } | null>(null);
+
+  async function copy(text: string, what: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(`${what} copiado`);
+    } catch {
+      toast.error("No se pudo copiar", "Seleccioná el texto y copialo a mano.");
+    }
+  }
+
+  async function call(key: string, url: string, init: RequestInit) {
+    setBusy(key);
+    setError(null);
+    const res = await apiFetch(url, init);
+    setBusy(null);
+    if (!res.ok) {
+      setError(await readApiError(res));
+      return null;
+    }
+    return res.json().catch(() => ({}));
+  }
+
+  async function create(e: React.FormEvent) {
+    e.preventDefault();
+    const value = name.trim();
+    if (!value || busy) return;
+    const body = await call("create", "/api/integrations/lead-sources", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "kodexa_scout", name: value }),
+    });
+    if (!body) return;
+    setReveal({ secret: body.secret, endpoint: body.endpoint });
+    onChanged();
+  }
+
+  async function rotate(item: IntegrationItem) {
+    const ok = await confirm({ title: "¿Regenerar el secreto?", description: "El secreto anterior deja de funcionar: tenés que actualizarlo en el .env de Kodexa Scout.", confirmLabel: "Regenerar" });
+    if (!ok) return;
+    const body = await call(`rotate-${item.id}`, `/api/integrations/lead-sources/${item.id}/secret`, { method: "POST" });
+    if (body?.secret && item.endpoint) setReveal({ secret: body.secret, endpoint: item.endpoint });
+  }
+
+  async function setStatus(item: IntegrationItem, status: "active" | "paused") {
+    const body = await call(`status-${item.id}`, `/api/integrations/lead-sources/${item.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    if (body) {
+      toast.success(status === "active" ? "Integración activada" : "Integración en pausa");
+      onChanged();
+    }
+  }
+
+  async function remove(item: IntegrationItem) {
+    const ok = await confirm({ title: "¿Eliminar la conexión?", description: "Scout deja de poder enviar leads. Los leads ya creados en Nodo no se tocan.", confirmLabel: "Eliminar", tone: "danger" });
+    if (!ok) return;
+    const body = await call(`delete-${item.id}`, `/api/integrations/lead-sources/${item.id}`, { method: "DELETE" });
+    if (body) onChanged();
+  }
+
+  const envBlock = reveal ? `NODO_INGEST_URL=${reveal.endpoint}\nNODO_INGEST_SECRET=${reveal.secret}` : "";
+
+  return (
+    <Card className="p-5">
+      <div className="flex items-start gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white" aria-hidden>
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <circle cx="12" cy="12" r="8" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 4v3M12 17v3M4 12h3M17 12h3" />
+          </svg>
+        </span>
+        <div>
+          <h2 className="text-sm font-semibold text-slate-900">Kodexa Scout</h2>
+          <p className="mt-0.5 max-w-lg text-sm text-slate-500">
+            Los negocios que revisás en Scout y elegís con «Enviar a Nodo» entran como leads. Reenviar el mismo negocio no lo duplica, y no hay sincronización de
+            vuelta hacia Scout.
+          </p>
+        </div>
+      </div>
+
+      {error && (
+        <div className="mt-4">
+          <InlineAlert onDismiss={() => setError(null)}>{error}</InlineAlert>
+        </div>
+      )}
+
+      <div className="mt-4 space-y-3">
+        {items.map((item) => (
+          <div key={item.id} className="rounded-xl border border-slate-200 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-medium text-slate-900">{item.name}</span>
+              <StatusBadge status={item.status} />
+              <span className="ml-auto text-xs text-slate-500">
+                {item.stats.processed} recibidos · {item.stats.failed} con error · último envío {timeAgo(item.lastEventAt)}
+              </span>
+            </div>
+            {item.lastError && <p className="mt-2 text-xs text-red-600">Último error: {item.lastError}</p>}
+            <div className="mt-3 flex flex-wrap gap-2">
+              {item.status === "paused" ? (
+                <Button size="sm" variant="secondary" loading={busy === `status-${item.id}`} onClick={() => setStatus(item, "active")}>
+                  Activar
+                </Button>
+              ) : (
+                <Button size="sm" variant="secondary" loading={busy === `status-${item.id}`} onClick={() => setStatus(item, "paused")}>
+                  Pausar
+                </Button>
+              )}
+              <Button size="sm" variant="secondary" loading={busy === `rotate-${item.id}`} onClick={() => rotate(item)}>
+                Regenerar secreto
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => remove(item)}>
+                Eliminar
+              </Button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {items.length === 0 && (
+        <form onSubmit={create} className="mt-4 flex flex-wrap items-end gap-2">
+          <div className="min-w-56 flex-1">
+            <Label htmlFor="scout-name">Nueva conexión</Label>
+            <Input id="scout-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} disabled={!enabled} />
+          </div>
+          <Button type="submit" loading={busy === "create"} disabled={!enabled || !name.trim()}>
+            Conectar Kodexa Scout
+          </Button>
+        </form>
+      )}
+
+      <Modal
+        open={!!reveal}
+        onClose={() => setReveal(null)}
+        title="Conectá Kodexa Scout"
+        description="Copiá estas dos líneas en el archivo .env de Kodexa Scout y reiniciá la app y el worker. El secreto no se vuelve a mostrar."
+        maxWidth="max-w-xl"
+      >
+        {reveal && (
+          <div className="space-y-3 text-sm">
+            <textarea
+              readOnly
+              aria-label="Variables para el .env de Scout"
+              value={envBlock}
+              rows={3}
+              className="w-full rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-700"
+              onFocus={(e) => e.currentTarget.select()}
+            />
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="secondary" onClick={() => copy(envBlock, "Variables")}>
+                Copiar
+              </Button>
+              <Button type="button" onClick={() => setReveal(null)}>
+                Listo, ya lo guardé
+              </Button>
+            </div>
+          </div>
+        )}
+      </Modal>
+    </Card>
   );
 }

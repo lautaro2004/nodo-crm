@@ -2,12 +2,13 @@ import { z } from "zod";
 
 // Configuración de cada tipo de integración (columna LeadIntegration.config).
 
-export const INTEGRATION_TYPES = ["google_sheets", "instagram"] as const;
+export const INTEGRATION_TYPES = ["google_sheets", "instagram", "kodexa_scout"] as const;
 export type IntegrationType = (typeof INTEGRATION_TYPES)[number];
 
 export const INTEGRATION_LABELS: Record<IntegrationType, string> = {
   google_sheets: "Google Sheets",
   instagram: "Instagram",
+  kodexa_scout: "Kodexa Scout",
 };
 
 const mappingTarget = z.union([z.enum(["name", "email", "phone", "note", "ignore"]), z.string().regex(/^cf:[a-z0-9]{8,40}$/i)]);

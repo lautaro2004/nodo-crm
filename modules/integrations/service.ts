@@ -13,6 +13,7 @@ import {
 } from "@/modules/integrations/config";
 import { leadCustomFields, retrySheetsEvent } from "@/modules/integrations/sheets";
 import { disconnectInstagram, retryInstagramEvent } from "@/modules/integrations/instagram";
+import { retryScoutEvent } from "@/modules/integrations/scout";
 
 // Gestión de integraciones desde la UI (Configuración → Integraciones).
 // Todo scopeado por businessId de la sesión; nunca devuelve secretos.
@@ -39,6 +40,11 @@ export interface IntegrationView {
   stats: { processed: number; failed: number; last24h: number };
 }
 
+export function scoutEndpoint(id: string): string {
+  const base = process.env.BETTER_AUTH_URL || "http://localhost:3000";
+  return new URL(`/api/integrations/scout/${id}/ingest`, base).toString();
+}
+
 export function sheetsEndpoint(id: string): string {
   const base = process.env.BETTER_AUTH_URL || "http://localhost:3000";
   return new URL(`/api/integrations/sheets/${id}/ingest`, base).toString();
@@ -62,7 +68,7 @@ function toView(i: NonNullable<Row>, stats: IntegrationView["stats"]): Integrati
     lastErrorAt: i.lastErrorAt?.toISOString() ?? null,
     lastError: i.lastError,
     hasSecret: !!i.secretEnc,
-    endpoint: i.type === "google_sheets" ? sheetsEndpoint(i.id) : null,
+    endpoint: i.type === "google_sheets" ? sheetsEndpoint(i.id) : i.type === "kodexa_scout" ? scoutEndpoint(i.id) : null,
     createdAt: i.createdAt.toISOString(),
     stats,
   };
@@ -118,10 +124,28 @@ export async function createSheetsIntegration(businessId: string, userId: string
   return { id: integration.id, secret, endpoint: sheetsEndpoint(integration.id) };
 }
 
+export const MAX_SCOUT_INTEGRATIONS = 3;
+
+/** Crea la conexión de Kodexa Scout (queda activa). El secreto se devuelve UNA sola vez. */
+export async function createScoutIntegration(businessId: string, userId: string, name: string) {
+  if (!isEncryptionConfigured()) throw new Error("encryption_not_configured");
+  const count = await prisma.leadIntegration.count({ where: { businessId, type: "kodexa_scout" } });
+  if (count >= MAX_SCOUT_INTEGRATIONS) throw new Error("too_many_integrations");
+  const integration = await prisma.leadIntegration.create({
+    data: { businessId, type: "kodexa_scout", name, status: "pending", connectedById: userId, config: {} },
+  });
+  const secret = newSecret();
+  await prisma.leadIntegration.update({
+    where: { id: integration.id },
+    data: { secretEnc: sealSecret(secret, integrationAad(businessId, integration.id)), status: "active" },
+  });
+  return { id: integration.id, secret, endpoint: scoutEndpoint(integration.id) };
+}
+
 /** Rota el secreto: el anterior deja de funcionar en el acto. */
 export async function rotateSheetsSecret(businessId: string, id: string) {
   const integration = await getOwned(businessId, id);
-  if (integration.type !== "google_sheets") throw new Error("invalid_input");
+  if (integration.type !== "google_sheets" && integration.type !== "kodexa_scout") throw new Error("invalid_input");
   const secret = newSecret();
   await prisma.leadIntegration.update({ where: { id }, data: { secretEnc: sealSecret(secret, integrationAad(businessId, id)) } });
   return { secret };
@@ -148,6 +172,8 @@ export async function updateIntegration(
         if (target.startsWith("cf:") && !cfIds.has(target.slice(3))) throw new Error("invalid_config");
       }
       nextConfig = { ...parseSheetsConfig(integration.config), ...parsed.data };
+    } else if (integration.type === "kodexa_scout") {
+      throw new Error("invalid_config");
     } else {
       const parsed = instagramConfigPatchSchema.safeParse(patch.config);
       if (!parsed.success) throw new Error("invalid_config");
@@ -205,6 +231,10 @@ export async function retryEvent(businessId: string, eventId: string) {
     data: { status: "received", attempts: { increment: 1 }, error: null, receivedAt: new Date() },
   });
   if (claimed.count === 0) throw new Error("event_not_retryable");
+  if (integration.type === "kodexa_scout") {
+    const r = await retryScoutEvent(integration, event);
+    return { status: r.status, error: r.error ?? null };
+  }
   if (integration.type === "google_sheets") {
     const r = await retrySheetsEvent(integration, event);
     return { status: r.status, error: r.error ?? null };

@@ -63,3 +63,12 @@ El negocio siempre sale de la integración resuelta en el servidor, nunca del pa
 | `INSTAGRAM_REDIRECT_URI` | Opcional; por defecto `BETTER_AUTH_URL` + `/api/integrations/instagram/callback`. |
 | `INSTAGRAM_GRAPH_VERSION` | Opcional (por defecto `v26.0`). |
 | `CRON_SECRET` | Ya existente; para la renovación de tokens. |
+
+## Kodexa Scout (envío manual desde Scout)
+
+Tipo de integración `kodexa_scout`. Scout envía a pedido ("Enviar a Nodo") los leads que revisó a `POST /api/integrations/scout/<id>/ingest`, firmado como Google Sheets (`X-Nodo-Timestamp` + `X-Nodo-Signature = HMAC-SHA256(secreto, "<timestamp>.<cuerpo>")`, ventana de 5 minutos, 50 leads por request).
+
+- Idempotente: el ID del lead de Scout es el `externalId` del evento y el `sourceRef` del lead (`source = kodexa_scout`). Reenviar no duplica.
+- Mismas reglas de dedupe que el resto (email / teléfono últimos 10 dígitos, nunca por nombre). El contexto (sitio web, categoría, zona, dirección, notas de Scout) va en la actividad "Enviado desde Kodexa Scout".
+- Se crea desde Configuración → Integraciones → Kodexa Scout; el secreto se muestra una sola vez y se copia al `.env` de Scout (`NODO_INGEST_URL`, `NODO_INGEST_SECRET`).
+- El workspace, estado inicial y responsable los resuelve `createLead` como para cualquier otra fuente. No hay sincronización de vuelta hacia Scout.
