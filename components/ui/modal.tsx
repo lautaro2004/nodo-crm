@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 import { XIcon } from "@/components/ui/icons";
 
@@ -38,9 +39,14 @@ export function Modal({
   const busyRef = useRef(busy);
   onCloseRef.current = onClose;
   busyRef.current = busy;
+  // Se dibuja en <body> (portal): si el Modal se abre desde un ancestro con
+  // backdrop-filter/transform (la barra superior, p. ej.), un `fixed` quedaría
+  // atrapado dentro de ese ancestro y la ventana se vería cortada o fuera de lugar.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !mounted) return;
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const panel = panelRef.current;
     // Foco inicial: el primer control marcado con autoFocus/data-autofocus,
@@ -81,11 +87,11 @@ export function Modal({
       document.body.style.overflow = overflow;
       previouslyFocused?.focus?.({ preventScroll: true });
     };
-  }, [open]);
+  }, [open, mounted]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div aria-hidden onClick={() => !busy && onClose()} className="animate-overlay-in absolute inset-0 bg-slate-900/30 backdrop-blur-[3px]" />
       <div
@@ -123,6 +129,7 @@ export function Modal({
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

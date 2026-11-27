@@ -18,6 +18,7 @@ export const LEAD_COLUMNS: ColumnDef[] = [
   { key: "contact", label: "Contacto" },
   { key: "company", label: "Empresa" },
   { key: "status", label: "Estado" },
+  { key: "tags", label: "Etiquetas" },
   { key: "owner", label: "Responsable" },
   { key: "source", label: "Origen" },
   { key: "lastFollowUp", label: "Último seguimiento" },
@@ -25,7 +26,7 @@ export const LEAD_COLUMNS: ColumnDef[] = [
   { key: "created", label: "Creado" },
   { key: "updated", label: "Actualizado" },
 ];
-export const LEAD_DEFAULT_COLUMNS = ["name", "contact", "status", "owner", "source", "lastFollowUp"];
+export const LEAD_DEFAULT_COLUMNS = ["name", "contact", "status", "tags", "owner", "source", "lastFollowUp"];
 
 export const OPPORTUNITY_COLUMNS: ColumnDef[] = [
   { key: "title", label: "Título", locked: true },

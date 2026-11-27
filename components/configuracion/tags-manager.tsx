@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { Badge, Button, Card, InlineAlert, Input, Spinner } from "@/components/ui/primitives";
+import { Button, Card, InlineAlert, Input, Spinner } from "@/components/ui/primitives";
+import { tagBadgeClass } from "@/lib/tag-colors";
 import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useToast } from "@/components/ui/toast";
 import { readApiError } from "@/lib/error-messages";
@@ -69,7 +70,10 @@ export function TagsManager({ tags }: { tags: Tag[] }) {
       </form>
       <div className="flex flex-wrap gap-2">
         {tags.map((t) => (
-          <Badge key={t.id} className={busy === `del:${t.id}` ? "opacity-60" : undefined}>
+          <span
+            key={t.id}
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${tagBadgeClass(t)} ${busy === `del:${t.id}` ? "opacity-60" : ""}`}
+          >
             {t.name}
             <button
               type="button"
@@ -80,7 +84,7 @@ export function TagsManager({ tags }: { tags: Tag[] }) {
             >
               {busy === `del:${t.id}` ? <Spinner className="h-3 w-3" /> : "×"}
             </button>
-          </Badge>
+          </span>
         ))}
         {tags.length === 0 && <p className="text-sm text-slate-400">Todavía no hay etiquetas.</p>}
       </div>

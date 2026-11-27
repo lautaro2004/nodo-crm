@@ -9,6 +9,7 @@ import { TrashIcon } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import { errorMessage } from "@/lib/error-messages";
 import type { RecordNoun } from "@/components/records/use-delete-records";
+import { BulkTagsModal, type TagOption } from "@/components/records/bulk-tags-modal";
 
 // Menú "Acciones masivas" de la barra de selección: asignar propietario,
 // actualizar estado/etapa y eliminar. Las opciones salen del servidor y cada
@@ -24,6 +25,9 @@ interface Options {
   owners: Option[];
   statuses: (Option & { requiresReason: boolean; reasonOptions: string[] })[];
   pipelines: { id: string; name: string; stages: Option[] }[];
+  /** null = este tipo de registro no se etiqueta. */
+  tags: TagOption[] | null;
+  canCreateTags: boolean;
 }
 
 const NO_OWNER = "__none__";
@@ -61,6 +65,7 @@ export function BulkActionsMenu({
   const [reason, setReason] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [tagMode, setTagMode] = useState<"add" | "remove" | null>(null);
 
   const loadOptions = useCallback(async () => {
     setLoadError(false);
@@ -184,6 +189,12 @@ export function BulkActionsMenu({
           )}
           {options?.kinds.includes("status") && <MenuItem onClick={() => open("status")}>Actualizar estado</MenuItem>}
           {options?.kinds.includes("stage") && <MenuItem onClick={() => open("stage")}>Cambiar etapa</MenuItem>}
+          {options?.tags && (
+            <>
+              <MenuItem onClick={() => { setMenuOpen(false); setTagMode("add"); }}>Agregar etiquetas</MenuItem>
+              <MenuItem onClick={() => { setMenuOpen(false); setTagMode("remove"); }}>Quitar etiquetas</MenuItem>
+            </>
+          )}
           {canDelete && (
             <>
               <div className="my-1 h-px bg-slate-100" />
@@ -203,6 +214,18 @@ export function BulkActionsMenu({
           )}
         </div>
       )}
+
+      <BulkTagsModal
+        mode={tagMode}
+        entityType={entityType}
+        ids={ids}
+        noun={noun}
+        tags={options?.tags ?? []}
+        canCreate={!!options?.canCreateTags}
+        onClose={() => setTagMode(null)}
+        onCreated={(tag) => setOptions((o) => (o && o.tags ? { ...o, tags: [...o.tags, tag].sort((a, b) => a.label.localeCompare(b.label, "es")) } : o))}
+        onDone={() => onUpdated([])}
+      />
 
       <Modal
         open={action !== null}

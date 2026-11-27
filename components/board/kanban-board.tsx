@@ -157,7 +157,7 @@ export function KanbanBoard<T extends BoardItem>({
                 {!canDrop && <p className="mt-1 pl-[18px] text-[11px] text-slate-400">Solo lectura</p>}
               </header>
 
-              <div className="flex min-h-24 flex-1 flex-col gap-2 px-2 pb-2">
+              <div className="flex min-h-24 max-h-[max(24rem,calc(100dvh_-_20rem))] flex-1 flex-col gap-2 overflow-y-auto overscroll-contain px-2 pb-2">
                 {cards.map((item) => {
                   const movable = item.movable !== false;
                   const saving = savingIds.has(item.id);
@@ -174,14 +174,14 @@ export function KanbanBoard<T extends BoardItem>({
                         setDragId(null);
                         setOverColumn(null);
                       }}
-                      className={`group rounded-xl border border-slate-200/80 bg-white p-3 shadow-[var(--shadow-card)] transition-[box-shadow,opacity,border-color] ${
+                      className={`group rounded-xl border border-slate-200/80 bg-white p-2.5 shadow-[var(--shadow-card)] transition-[box-shadow,opacity,border-color] ${
                         movable ? "cursor-grab hover:border-slate-300 hover:shadow-[0_6px_16px_-8px_rgb(32_33_36/0.25)] active:cursor-grabbing" : ""
                       } ${dragId === item.id ? "opacity-50" : ""} ${saving ? "opacity-70" : ""}`}
                       aria-busy={saving}
                     >
                       {renderCard(item)}
                       {movable && (
-                        <label className="mt-2 flex items-center gap-1.5 border-t border-slate-100 pt-2 text-[11px] text-slate-400">
+                        <label className="mt-1.5 flex items-center gap-1.5 border-t border-slate-100 pt-1.5 text-[11px] text-slate-400">
                           <span className="shrink-0">Mover a</span>
                           <select
                             value={item.columnId}

@@ -6,6 +6,7 @@ import { LEAD_COLUMNS, customColumns, resolveColumns } from "@/lib/views/columns
 import { formatCustomValue } from "@/lib/custom-fields";
 import { listCustomFieldDefinitions } from "@/modules/custom-fields/service";
 import { loadCustomCells } from "@/modules/custom-fields/columns";
+import { listTagsForEntities } from "@/modules/tags/service";
 import { listLeads } from "@/modules/leads/service";
 import { parseLeadFilters } from "@/modules/leads/filters";
 import { findStatusOption, listStatusOptions } from "@/modules/status-definitions/service";
@@ -31,6 +32,7 @@ export async function GET(request: Request) {
   const allColumns = [...LEAD_COLUMNS, ...customColumns(definitions)];
   const cols = resolveColumns(allColumns, allColumns.map((c) => c.key), sp.get("cols"));
   const custom = await loadCustomCells(ctx.businessId, definitions, cols, leads.map((x) => x.id));
+  const tagMap = cols.includes("tags") ? await listTagsForEntities(ctx.businessId, "lead", leads.map((x) => x.id)) : new Map<string, { name: string }[]>();
 
   // "contact" se separa en dos columnas en el CSV (email y teléfono).
   const header: string[] = [];
@@ -49,6 +51,8 @@ export async function GET(request: Request) {
           return [l.company?.name];
         case "status":
           return [findStatusOption(statuses, l.status).label];
+        case "tags":
+          return [(tagMap.get(l.id) ?? []).map((t) => t.name).join(", ")];
         case "owner":
           return [l.ownerId ? names.get(l.ownerId) : ""];
         case "source":

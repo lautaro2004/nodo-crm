@@ -30,6 +30,7 @@ import { listUpcomingEvents } from "@/modules/calendar/service";
 import { RelatedTasksList } from "@/components/tasks/related-tasks-list";
 import { ConvertLeadAction } from "@/components/leads/convert-lead-action";
 import { LEAD_SOURCE_LABELS } from "@/lib/labels";
+import { mapsUrl, parseOriginNote, safeWebUrl, siteHost, whatsappInfo } from "@/lib/contact-links";
 
 export default async function LeadDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const ctx = await resolveWorkspaceContext();
@@ -69,6 +70,14 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
     incomingLinks(ctx.businessId, "lead", id, (t) => can(access, t, "view")),
   ]);
   const memberNameById = new Map(members.map((m) => [m.userId, m.name || m.email]));
+
+  // Datos del negocio que Kodexa Scout deja en la nota de origen (sitio web,
+  // categoría, zona, dirección): se muestran en la ficha en vez de quedar
+  // enterrados en el historial. Se toma el envío más reciente.
+  const scoutNote = activities.filter((a) => a.type === "scout_lead").sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
+  const origin = parseOriginNote(scoutNote?.body);
+  const site = safeWebUrl(origin.website);
+  const whatsapp = whatsappInfo(lead.phone);
 
   return (
     <div>
@@ -117,11 +126,48 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
               </div>
               <div>
                 <dt className="text-slate-500">Email</dt>
-                <dd className="mt-0.5 text-slate-900">{lead.email ?? "—"}</dd>
+                <dd className="mt-0.5 break-all text-slate-900">
+                  {lead.email ? (
+                    <a href={`mailto:${lead.email}`} className="hover:text-brand-700 hover:underline">
+                      {lead.email}
+                    </a>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
               </div>
               <div>
                 <dt className="text-slate-500">Teléfono</dt>
-                <dd className="mt-0.5 text-slate-900">{lead.phone ?? "—"}</dd>
+                <dd className="mt-0.5 flex flex-wrap items-center gap-2 text-slate-900">
+                  {lead.phone ? (
+                    <a href={`tel:${lead.phone.replace(/[^\d+]/g, "")}`} className="hover:text-brand-700 hover:underline">
+                      {lead.phone}
+                    </a>
+                  ) : (
+                    "—"
+                  )}
+                  {whatsapp &&
+                    (whatsapp.likelyMobile ? (
+                      <a
+                        href={whatsapp.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full bg-emerald-700 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-800"
+                      >
+                        WhatsApp <span aria-hidden>↗</span>
+                      </a>
+                    ) : (
+                      <a
+                        href={whatsapp.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="No podemos saber si este número tiene WhatsApp: si no lo tiene, WhatsApp te lo avisa."
+                        className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
+                      >
+                        Probar WhatsApp <span aria-hidden>↗</span>
+                      </a>
+                    ))}
+                </dd>
               </div>
               <div>
                 <dt className="text-slate-500">Origen</dt>
@@ -139,6 +185,50 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
                   )}
                 </dd>
               </div>
+              {site && (
+                <div>
+                  <dt className="text-slate-500">Sitio web</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={site}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 break-all font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800"
+                    >
+                      {siteHost(site)} <span aria-hidden>↗</span>
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {origin.category && (
+                <div>
+                  <dt className="text-slate-500">Categoría</dt>
+                  <dd className="mt-0.5 text-slate-900">{origin.category}</dd>
+                </div>
+              )}
+              {origin.zone && (
+                <div>
+                  <dt className="text-slate-500">Zona</dt>
+                  <dd className="mt-0.5 text-slate-900">{origin.zone}</dd>
+                </div>
+              )}
+              {origin.address && (
+                <div>
+                  <dt className="text-slate-500">Dirección</dt>
+                  <dd className="mt-0.5 text-slate-900">
+                    {origin.address}{" "}
+                    <a href={mapsUrl(origin.address)} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs font-medium text-brand-700 hover:underline">
+                      Ver en el mapa ↗
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {origin.notes && (
+                <div className="col-span-2">
+                  <dt className="text-slate-500">Notas de Scout</dt>
+                  <dd className="mt-0.5 whitespace-pre-line text-slate-900">{origin.notes}</dd>
+                </div>
+              )}
             </dl>
 
             <div className="mt-4 flex flex-wrap items-center gap-4">

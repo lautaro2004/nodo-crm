@@ -6,6 +6,8 @@ import { KanbanBoard, patchMove, type BoardColumn } from "@/components/board/kan
 import { LEAD_SOURCE_LABELS } from "@/lib/labels";
 import { useReasonPrompt } from "@/components/status/reason-prompt";
 import { RecordCheckbox } from "@/components/records/selection";
+import { TagChips } from "@/components/tags/tag-chips";
+import type { TagSummary } from "@/lib/tag-colors";
 
 interface StatusOption {
   key: string;
@@ -26,6 +28,7 @@ interface LeadCard {
   ownerName: string | null;
   createdAt: Date;
   lastFollowUpAt?: Date | null;
+  tags?: TagSummary[];
 }
 
 // Kanban de Leads: columnas = estados configurados del Workspace, en su
@@ -92,19 +95,21 @@ export function LeadBoard({ statuses, leads }: { statuses: StatusOption[]; leads
                 </span>
               )}
             </div>
-            {l.company && <p className="mt-0.5 truncate text-xs text-slate-500">{l.company.name}</p>}
-            {(l.email || l.phone) && <p className="mt-1 truncate text-xs text-slate-500">{l.phone ?? l.email}</p>}
-            {l.lastFollowUpAt === null && !closedKeys.has(l.status) && (
-              <p className="mt-1.5 inline-flex rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-inset ring-amber-200">
-                Sin seguimiento
-              </p>
+            {(l.company || l.email || l.phone) && (
+              <p className="mt-0.5 truncate text-xs text-slate-500">{[l.company?.name, l.phone ?? l.email].filter(Boolean).join(" · ")}</p>
             )}
-            <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+            {l.tags && l.tags.length > 0 && <TagChips tags={l.tags} max={3} className="mt-1.5" />}
+            <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-500">
               <span className="truncate" title="Responsable">
                 {l.ownerName ?? <span className="text-slate-400">Sin responsable</span>}
               </span>
-              <span className="shrink-0 tabular-nums" title={`Origen: ${LEAD_SOURCE_LABELS[l.source ?? "manual"] ?? l.source}`}>
-                {new Date(l.createdAt).toLocaleDateString("es-AR", { day: "2-digit", month: "short" })}
+              <span className="flex shrink-0 items-center gap-1.5">
+                {l.lastFollowUpAt === null && !closedKeys.has(l.status) && (
+                  <span className="rounded bg-amber-50 px-1 py-px text-[10px] font-medium text-amber-800 ring-1 ring-inset ring-amber-200">Sin seguimiento</span>
+                )}
+                <span className="tabular-nums" title={`Origen: ${LEAD_SOURCE_LABELS[l.source ?? "manual"] ?? l.source}`}>
+                  {new Date(l.createdAt).toLocaleDateString("es-AR", { day: "2-digit", month: "short" })}
+                </span>
               </span>
             </div>
           </div>

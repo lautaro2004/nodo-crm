@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { resolveWorkspaceContext } from "@/lib/workspace";
 import { listCompanies } from "@/modules/companies/service";
-import { listTags } from "@/modules/tags/service";
+import { listTags, listTagsForEntities } from "@/modules/tags/service";
+import { TagChips } from "@/components/tags/tag-chips";
 import { listWorkspaceMembers } from "@/modules/business/members";
 import { PageHeader, Card, Button, EmptyState } from "@/components/ui/primitives";
 import { SearchFilterBar } from "@/components/dashboard/search-filter-bar";
@@ -35,6 +36,7 @@ export default async function CompaniesPage({
   ]);
   const members = await listWorkspaceMembers(ctx.businessId);
   const ownerName = new Map(members.map((m) => [m.userId, m.name || m.email]));
+  const tagMap = await listTagsForEntities(ctx.businessId, "company", companies.map((c) => c.id));
 
   return (
     <div>
@@ -77,6 +79,7 @@ export default async function CompaniesPage({
                   <th className="px-4 py-3">Nombre</th>
                   <th className="px-4 py-3">Teléfono</th>
                   <th className="px-4 py-3">Estado</th>
+                  <th className="px-4 py-3">Etiquetas</th>
                   <th className="hidden px-4 py-3 lg:table-cell">Responsable</th>
                   <th className="hidden px-4 py-3 xl:table-cell">Última actualización</th>
                   <th className="px-4 py-3">Creada</th>
@@ -95,6 +98,9 @@ export default async function CompaniesPage({
                     <td className="px-4 py-3 text-slate-600">{c.phone ?? "—"}</td>
                     <td className="px-4 py-3">
                       <StatusBadge label={findStatusOption(statusOptions, c.status).label} color={findStatusOption(statusOptions, c.status).color} />
+                    </td>
+                    <td className="px-4 py-3">
+                      {(tagMap.get(c.id) ?? []).length > 0 ? <TagChips tags={tagMap.get(c.id) ?? []} max={3} className="max-w-64" /> : <span className="text-slate-400">—</span>}
                     </td>
                     <td className="hidden px-4 py-3 text-slate-600 lg:table-cell">{c.ownerId ? (ownerName.get(c.ownerId) ?? "—") : "Sin asignar"}</td>
                     <td className="hidden px-4 py-3 text-slate-500 xl:table-cell">{c.updatedAt.toLocaleDateString("es-AR")}</td>

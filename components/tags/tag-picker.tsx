@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { Badge, Button, Select, Spinner } from "@/components/ui/primitives";
+import { Button, Select, Spinner } from "@/components/ui/primitives";
 import { readApiError } from "@/lib/error-messages";
+import { tagBadgeClass } from "@/lib/tag-colors";
 
 interface TagOption {
   id: string;
   name: string;
+  color?: string | null;
 }
 
 export function TagPicker({
@@ -65,7 +67,10 @@ export function TagPicker({
     <div>
       <div className="flex flex-wrap gap-1.5">
         {assigned.map((t) => (
-          <Badge key={t.id} className={busy === `un:${t.id}` ? "opacity-60" : undefined}>
+          <span
+            key={t.id}
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${tagBadgeClass(t)} ${busy === `un:${t.id}` ? "opacity-60" : ""}`}
+          >
             {t.name}
             <button
               type="button"
@@ -76,7 +81,7 @@ export function TagPicker({
             >
               {busy === `un:${t.id}` ? <Spinner className="h-3 w-3" /> : "×"}
             </button>
-          </Badge>
+          </span>
         ))}
         {assigned.length === 0 && <span className="text-sm text-slate-400">Sin etiquetas</span>}
       </div>

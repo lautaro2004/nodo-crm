@@ -8,6 +8,8 @@ import { Card, Table, Th, Td } from "@/components/ui/primitives";
 import { StatusBadge } from "@/components/status/status-badge";
 import { LEAD_COLUMNS } from "@/lib/views/columns";
 import { LEAD_SOURCE_LABELS } from "@/lib/labels";
+import { TagChips } from "@/components/tags/tag-chips";
+import type { TagSummary } from "@/lib/tag-colors";
 import { SelectAllHeader, SelectCell, SelectableRow } from "@/components/records/selection";
 
 interface LeadRow {
@@ -39,9 +41,11 @@ export function LeadTable({
   columns,
   statusOf,
   ownerName,
+  tagsOf,
   custom,
 }: {
   leads: LeadRow[];
+  tagsOf?: (id: string) => TagSummary[];
   custom?: CustomCells;
   columns: string[];
   statusOf: (key: string) => { label: string; color: string | null };
@@ -73,6 +77,10 @@ export function LeadTable({
     status: (l) => {
       const s = statusOf(l.status);
       return <StatusBadge label={s.label} color={s.color} />;
+    },
+    tags: (l) => {
+      const tags = tagsOf?.(l.id) ?? [];
+      return tags.length > 0 ? <TagChips tags={tags} max={3} className="max-w-64" /> : <span className="text-slate-400">—</span>;
     },
     owner: (l) => (l.ownerId ? <span className="text-slate-700">{ownerName(l.ownerId) ?? "—"}</span> : <span className="text-slate-400">Sin asignar</span>),
     source: (l) =>

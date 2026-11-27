@@ -20,6 +20,8 @@ import { ListPreferenceSync } from "@/components/views/list-preference-sync";
 import { NoAccess } from "@/components/team/admin-only";
 import { RECORD_NOUNS } from "@/lib/record-nouns";
 import { RecordSelection, SelectAllBar } from "@/components/records/selection";
+import { listTagsForEntities } from "@/modules/tags/service";
+import type { TagSummary } from "@/lib/tag-colors";
 
 const SORT_OPTIONS = [
   { value: "recent", label: "Más recientes" },
@@ -46,6 +48,11 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   const columns = resolveColumns(allColumns, LEAD_DEFAULT_COLUMNS, typeof sp.cols === "string" ? sp.cols : undefined);
   const custom =
     display === "list" ? await loadCustomCells(ctx.businessId, toolbar.customFieldDefs, columns, leads.map((l) => l.id)) : undefined;
+  // Etiquetas de los leads visibles (solo si se van a mostrar: Kanban o columna activa).
+  const tagMap =
+    display === "kanban" || columns.includes("tags")
+      ? await listTagsForEntities(ctx.businessId, "lead", leads.map((l) => l.id))
+      : new Map<string, TagSummary[]>();
   const hasFilters = Object.keys(sp).some((k) => !["display", "cols", "sort", "view"].includes(k));
 
   return (
@@ -126,6 +133,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                   ownerName: l.ownerId ? (names.get(l.ownerId) ?? null) : null,
                   createdAt: l.createdAt,
                   lastFollowUpAt: l.lastFollowUpAt,
+                  tags: tagMap.get(l.id) ?? [],
                 }))}
               />
             </>
@@ -135,6 +143,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
               columns={columns}
               statusOf={(key) => findStatusOption(toolbar.leadStatuses, key)}
               ownerName={(id) => names.get(id)}
+              tagsOf={(id) => tagMap.get(id) ?? []}
               custom={custom}
             />
           )}
