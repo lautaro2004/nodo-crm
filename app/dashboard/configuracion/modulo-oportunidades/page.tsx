@@ -22,7 +22,7 @@ export default async function ModuleLabelSettingsPage() {
         description="Adaptá el nombre y el ícono a tu negocio — el resto de Nodo sigue funcionando igual."
         backHref="/dashboard/configuracion"
       />
-      <Card className="p-4">
+      <Card className="p-5">
         <ModuleLabelForm moduleLabel={moduleLabel} />
       </Card>
     </div>

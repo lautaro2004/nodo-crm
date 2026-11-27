@@ -22,7 +22,7 @@ function money(amount: number, currency: string): string {
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-slate-100 py-2.5 text-sm last:border-0">
-      <dt className="text-slate-500">{label}</dt>
+      <dt className="text-xs font-medium text-slate-500">{label}</dt>
       <dd className="text-right font-medium text-slate-900">{children}</dd>
     </div>
   );
@@ -76,8 +76,8 @@ export default async function SubscriptionPage() {
           </p>
         )}
 
-        <Card className="p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">Tu plan</h2>
+        <Card className="p-5">
+          <h2 className="display mb-1 text-[15px] font-bold text-slate-900">Tu plan</h2>
           <dl>
             <Row label="Plan">{overview.planName ?? "Sin plan"}</Row>
             <Row label="Estado">{status ? <Badge variant={status.variant}>{status.label}</Badge> : <Badge>Sin suscripción</Badge>}</Row>
@@ -86,8 +86,8 @@ export default async function SubscriptionPage() {
           </dl>
         </Card>
 
-        <Card className="p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">Usuarios de Nodo</h2>
+        <Card className="p-5">
+          <h2 className="display mb-1 text-[15px] font-bold text-slate-900">Usuarios de Nodo</h2>
           <dl>
             <Row label="En uso">
               {overview.seatsUsed}
@@ -103,7 +103,7 @@ export default async function SubscriptionPage() {
         </Card>
 
         {plans.length > 0 && !(isOwner && !overview.hasPaidSubscription) && (
-          <Card className="p-4">
+          <Card className="p-5">
             <h2 className="mb-2 text-sm font-semibold text-slate-900">Planes disponibles</h2>
             <ul className="divide-y divide-slate-100 text-sm">
               {plans.map((p) => (
@@ -127,12 +127,12 @@ export default async function SubscriptionPage() {
         )}
 
         {isOwner && !overview.hasPaidSubscription && plans.length > 0 && (
-          <Card className="p-4">
+          <Card className="p-5">
             <CheckoutPanel plans={plans} nexoPlans={nexoPlans} comboPct={comboDiscountPercent()} />
           </Card>
         )}
         {isOwner && overview.hasPaidSubscription && (
-          <Card className="p-4">
+          <Card className="p-5">
             <h2 className="mb-2 text-sm font-semibold text-slate-900">Usuarios extra</h2>
             {overview.planId && overview.extraUnitPrice && overview.listCurrency && overview.includedUsers ? (
               <ExtraUsersForm
@@ -165,7 +165,7 @@ export default async function SubscriptionPage() {
           </Card>
         )}
         {isOwner && overview.hasPaidSubscription && (
-          <Card className="p-4">
+          <Card className="p-5">
             <CancelSubscription />
           </Card>
         )}

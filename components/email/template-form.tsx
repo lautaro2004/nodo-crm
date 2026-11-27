@@ -136,7 +136,7 @@ export function TemplateForm({ templateId, initial }: { templateId?: string; ini
                 type="button"
                 title={v.label}
                 onClick={() => insertVariable(v.key)}
-                className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-50"
+                className="rounded-md border border-slate-200 bg-surface px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-50"
               >
                 {`{{${v.key}}}`}
               </button>

@@ -41,7 +41,7 @@ export default async function InvitationPage({ params }: { params: Promise<{ tok
     const summary = (
       <>
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-slate-400">Invitación</p>
-        <h1 className="mt-1 text-xl font-semibold tracking-tight text-slate-900">Sumate a {state.businessName}</h1>
+        <h1 className="mt-1 display text-[22px] font-bold text-slate-900">Sumate a {state.businessName}</h1>
         <p className="mt-2 text-sm text-slate-600">
           {state.inviterName ? `${state.inviterName} te invitó` : "Te invitaron"} como <strong>{ROLE_LABELS[state.role]}</strong> con acceso a{" "}
           {state.products.map((p) => PRODUCT_LABELS[p]).join(" y ")}.

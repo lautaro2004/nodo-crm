@@ -14,7 +14,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <Logo />
         </div>
         <div className="glass rounded-[var(--radius-glass)] p-8">
-          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Iniciar sesión</h1>
+          <h1 className="display text-[22px] font-bold text-slate-900">Iniciar sesión</h1>
           <p className="mt-1 text-sm text-slate-500">Entrá a tu Workspace de Nodo.</p>
           <div className="mt-6">
             <AuthForm mode="login" next={safeNext(next)} defaultEmail={email} />

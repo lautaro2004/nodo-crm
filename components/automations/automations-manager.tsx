@@ -160,7 +160,7 @@ export function AutomationsManager({
     <div className="space-y-6">
       {error && <InlineAlert onDismiss={() => setError(null)}>{error}</InlineAlert>}
       {!canManage && (
-        <p className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">
+        <p className="rounded-xl border border-slate-200 bg-surface px-4 py-3 text-sm text-slate-600">
           Solo los dueños o administradores del espacio pueden crear o modificar reglas. Podés ver las reglas activas y su historial.
         </p>
       )}
@@ -175,7 +175,7 @@ export function AutomationsManager({
               setWorkflow(workflow === "new" ? null : "new");
             }}
             aria-expanded={workflow === "new"}
-            className={`rounded-2xl border p-4 text-left transition-colors ${workflow === "new" ? "border-brand-300 bg-brand-50/60" : "border-slate-200/80 bg-white hover:border-slate-300"}`}
+            className={`rounded-2xl border p-4 text-left transition-colors ${workflow === "new" ? "border-brand-300 bg-brand-50/60" : "border-slate-200/80 bg-surface hover:border-slate-300"}`}
           >
             <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
               <ZapIcon className="h-4 w-4 text-brand-600" />
@@ -193,7 +193,7 @@ export function AutomationsManager({
               }}
               aria-expanded={creating === t}
               className={`rounded-2xl border p-4 text-left transition-colors ${
-                creating === t ? "border-brand-300 bg-brand-50/60" : "border-slate-200/80 bg-white hover:border-slate-300"
+                creating === t ? "border-brand-300 bg-brand-50/60" : "border-slate-200/80 bg-surface hover:border-slate-300"
               }`}
             >
               <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
@@ -235,7 +235,7 @@ export function AutomationsManager({
 
       <Card className="overflow-hidden">
         <div className="border-b border-slate-100 px-5 py-3">
-          <h2 className="text-sm font-semibold text-slate-900">Reglas</h2>
+          <h2 className="display text-[15px] font-bold text-slate-900">Reglas</h2>
         </div>
         {rules.length === 0 ? (
           <p className="px-5 py-8 text-center text-sm text-slate-500">Todavía no hay reglas. Elegí un tipo arriba para crear la primera.</p>
@@ -307,7 +307,7 @@ export function AutomationsManager({
         <div className="border-b border-slate-100 px-5 py-3">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Últimas ejecuciones</h2>
+              <h2 className="display text-[15px] font-bold text-slate-900">Últimas ejecuciones</h2>
               <p className="text-xs text-slate-500">Cada regla corre una sola vez por evento; las omitidas indican que la condición ya no se cumplía al ejecutar.</p>
             </div>
             <div className="flex gap-2">
@@ -555,7 +555,7 @@ function Checks({ options, selected, onToggle }: { options: Option[]; selected: 
           aria-pressed={selected.includes(o.value)}
           onClick={() => onToggle(o.value)}
           className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
-            selected.includes(o.value) ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+            selected.includes(o.value) ? "border-slate-900 bg-slate-900 text-slate-50" : "border-slate-200 bg-surface text-slate-700 hover:border-slate-300"
           }`}
         >
           {o.label}

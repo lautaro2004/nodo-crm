@@ -77,7 +77,7 @@ export function OnboardingForm({ needsBusinessName }: { needsBusinessName: boole
         <Logo />
       </div>
       <Card className="p-8">
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900">Bienvenido a Nodo</h1>
+        <h1 className="display text-[22px] font-bold text-slate-900">Bienvenido a Nodo</h1>
         <p className="mt-1 text-sm text-slate-500">
           {step === "industry" ? "Un par de datos para dejar tu Workspace listo." : "Podés cambiar esta selección cuando quieras desde Configuración."}
         </p>

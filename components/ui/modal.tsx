@@ -93,7 +93,7 @@ export function Modal({
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div aria-hidden onClick={() => !busy && onClose()} className="animate-overlay-in absolute inset-0 bg-slate-900/30 backdrop-blur-[3px]" />
+      <div aria-hidden onClick={() => !busy && onClose()} className="animate-overlay-in absolute inset-0 bg-ink/30 backdrop-blur-[3px]" />
       <div
         ref={panelRef}
         role="dialog"
@@ -102,12 +102,12 @@ export function Modal({
         aria-describedby={description ? descId : undefined}
         aria-busy={busy || undefined}
         tabIndex={-1}
-        className={`animate-dialog-in relative max-h-[calc(100dvh-2rem)] w-full overflow-y-auto ${maxWidth} rounded-[var(--radius-glass)] border border-white/70 bg-white/95 p-6 shadow-[var(--shadow-lift)] outline-none supports-[backdrop-filter]:bg-white/85 supports-[backdrop-filter]:backdrop-blur-xl`}
+        className={`animate-dialog-in relative max-h-[calc(100dvh-2rem)] w-full overflow-y-auto ${maxWidth} rounded-[var(--radius-glass)] border border-[var(--glass-border)] bg-surface/95 p-6 shadow-[var(--shadow-lift)] outline-none supports-[backdrop-filter]:bg-surface/85 supports-[backdrop-filter]:backdrop-blur-xl`}
       >
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             {title && (
-              <h2 id={titleId} className="text-base font-semibold text-slate-900">
+              <h2 id={titleId} className="display text-[17px] font-bold text-slate-900">
                 {title}
               </h2>
             )}

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { listCrmPlans } from "@/modules/billing/plans";
 import { LandingNavbar } from "@/components/landing/navbar";
 import { LandingHero } from "@/components/landing/hero";
+import { ForceLight } from "@/components/landing/force-light";
 import {
   LandingCta,
   LandingFaq,
@@ -37,7 +38,8 @@ async function loadPlans() {
 export default async function Home() {
   const plans = await loadPlans();
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#fbfbfa]">
+      <ForceLight />
       <LandingNavbar />
       <main className="flex-1">
         <LandingHero />

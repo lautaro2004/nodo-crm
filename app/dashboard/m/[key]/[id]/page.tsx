@@ -64,7 +64,7 @@ export default async function RecordDetailPage({ params, searchParams }: { param
         <div className="space-y-6 lg:col-span-2 2xl:col-span-3">
           <Card className="p-4 sm:p-6">
             <div className="mb-4 flex items-center gap-2">
-              <h2 className="text-sm font-semibold text-slate-900">Datos</h2>
+              <h2 className="display text-[15px] font-bold text-slate-900">Datos</h2>
               {record.archivedAt && <Badge>Archivado</Badge>}
             </div>
             {editable ? (
@@ -84,8 +84,8 @@ export default async function RecordDetailPage({ params, searchParams }: { param
 
         <div className="space-y-6">
           {opportunities.length > 0 && (
-            <Card className="p-4">
-              <h2 className="mb-3 text-sm font-semibold text-slate-900">Oportunidades</h2>
+            <Card className="p-5">
+              <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Oportunidades</h2>
               <ul className="space-y-2 text-sm">
                 {opportunities.map((o) => (
                   <li key={o.id} className="flex items-center justify-between gap-2">

@@ -88,7 +88,7 @@ export function ColorSelect({
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-8 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:border-slate-300 disabled:opacity-50"
+        className="inline-flex h-8 items-center gap-2 rounded-lg border border-slate-200 bg-surface px-2.5 text-xs font-medium text-slate-700 hover:border-slate-300 disabled:opacity-50"
       >
         <span className={`h-3 w-3 rounded-full ${c.dot}`} />
         {c.label}

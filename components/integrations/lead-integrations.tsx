@@ -222,7 +222,7 @@ function InstagramCard({ integration, configured, onChanged }: { integration: In
             </svg>
           </span>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Instagram</h2>
+            <h2 className="display text-[15px] font-bold text-slate-900">Instagram</h2>
             <p className="mt-0.5 max-w-lg text-sm text-slate-500">
               Los mensajes directos que recibe tu cuenta profesional entran como leads. Una persona = un lead; los mensajes siguientes quedan en su historial.
             </p>
@@ -321,7 +321,7 @@ function Toggle({ checked, onChange, label, disabled, busy }: { checked: boolean
       <input type="checkbox" className="peer sr-only" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
       <span
         aria-hidden
-        className="relative h-5 w-9 shrink-0 rounded-full bg-slate-300 transition-colors duration-200 peer-checked:bg-brand-500 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2 peer-disabled:opacity-60 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-200 peer-checked:after:translate-x-4"
+        className="relative h-5 w-9 shrink-0 rounded-full bg-slate-300 transition-colors duration-200 peer-checked:bg-brand-500 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2 peer-disabled:opacity-60 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-surface after:shadow after:transition-transform after:duration-200 peer-checked:after:translate-x-4"
       />
       <span>{label}</span>
       {busy && <Spinner className="h-3.5 w-3.5 text-slate-400" />}
@@ -488,7 +488,7 @@ function SheetsSection({
           </svg>
         </span>
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">Google Sheets</h2>
+          <h2 className="display text-[15px] font-bold text-slate-900">Google Sheets</h2>
           <p className="mt-0.5 max-w-lg text-sm text-slate-500">
             Cada fila nueva de una planilla (por ejemplo, las respuestas de un formulario) entra como lead. La planilla puede ser privada: un script dentro de ella
             envía las filas firmadas a Nodo.
@@ -586,7 +586,7 @@ function SecretModal({ reveal, onClose }: { reveal: { name: string; secret: stri
                   readOnly
                   value={script}
                   rows={10}
-                  className="mt-2 w-full animate-fade-in rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-700"
+                  className="mt-2 w-full animate-fade-in rounded-xl border border-slate-200 bg-surface p-3 font-mono text-[11px] text-slate-700"
                 />
               )}
             </Step>
@@ -640,7 +640,7 @@ function SecretModal({ reveal, onClose }: { reveal: { name: string; secret: stri
               fila, así se envía al instante.
             </p>
             <div className="flex items-start gap-2">
-              <pre className="min-w-0 flex-1 overflow-x-auto rounded-lg bg-white p-2 font-mono text-[11px] text-slate-700">{formSnippet}</pre>
+              <pre className="min-w-0 flex-1 overflow-x-auto rounded-lg bg-surface p-2 font-mono text-[11px] text-slate-700">{formSnippet}</pre>
               <Button type="button" size="sm" variant="secondary" onClick={() => copy(formSnippet, "Línea")}>
                 Copiar
               </Button>
@@ -927,7 +927,7 @@ function MappingEditor({ item, customFields: initialFields, onSaved }: { item: I
       {error && <InlineAlert onDismiss={() => setError(null)}>{error}</InlineAlert>}
       {headers.length === 0 ? (
         <p className="text-sm text-slate-600">
-          Todavía no conocemos las columnas. Ejecutá <code className="rounded bg-white px-1">{APPS_SCRIPT_FUNCTIONS.test}</code> en el editor de Apps Script, o
+          Todavía no conocemos las columnas. Ejecutá <code className="rounded bg-surface px-1">{APPS_SCRIPT_FUNCTIONS.test}</code> en el editor de Apps Script, o
           agregalas a mano.
         </p>
       ) : (
@@ -1105,7 +1105,7 @@ function ScoutSection({ items, enabled, onChanged }: { items: IntegrationItem[];
           </svg>
         </span>
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">Kodexa Scout</h2>
+          <h2 className="display text-[15px] font-bold text-slate-900">Kodexa Scout</h2>
           <p className="mt-0.5 max-w-lg text-sm text-slate-500">
             Los negocios que revisás en Scout y elegís con «Enviar a Nodo» entran como leads. Reenviar el mismo negocio no lo duplica, y no hay sincronización de
             vuelta hacia Scout.
@@ -1177,7 +1177,7 @@ function ScoutSection({ items, enabled, onChanged }: { items: IntegrationItem[];
               aria-label="Variables para el .env de Scout"
               value={envBlock}
               rows={3}
-              className="w-full rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-700"
+              className="w-full rounded-xl border border-slate-200 bg-surface p-3 font-mono text-[11px] text-slate-700"
               onFocus={(e) => e.currentTarget.select()}
             />
             <div className="flex justify-end gap-2">

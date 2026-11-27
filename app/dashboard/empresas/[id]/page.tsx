@@ -80,7 +80,7 @@ export default async function CompanyDetailPage({
 
       {justCreated && (canCreateLead || canCreateContact) && (
         <Card className="mb-6 p-4">
-          <h2 className="text-sm font-semibold text-slate-900">¿Querés crear un lead o contacto desde acá?</h2>
+          <h2 className="display text-[15px] font-bold text-slate-900">¿Querés crear un lead o contacto desde acá?</h2>
           <p className="mt-1 text-sm text-slate-500">Te llevamos al formulario con los datos de la empresa ya cargados. Los podés editar antes de guardar.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {canCreateLead && (
@@ -99,21 +99,21 @@ export default async function CompanyDetailPage({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 2xl:grid-cols-4">
         <div className="space-y-6 lg:col-span-2 2xl:col-span-3">
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Información</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Información</h2>
             <dl className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <dt className="text-slate-500">Estado</dt>
+                <dt className="text-xs font-medium text-slate-500">Estado</dt>
                 <dd className="mt-0.5">
                   <StatusBadge label={status.label} color={status.color} />
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Teléfono</dt>
+                <dt className="text-xs font-medium text-slate-500">Teléfono</dt>
                 <dd className="mt-0.5 text-slate-900">{company.phone ?? "—"}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Creada</dt>
+                <dt className="text-xs font-medium text-slate-500">Creada</dt>
                 <dd className="mt-0.5 text-slate-900">{company.createdAt.toLocaleDateString("es-AR")}</dd>
               </div>
             </dl>
@@ -127,8 +127,8 @@ export default async function CompanyDetailPage({
 
           <RelatedGroups groups={relatedGroups} emptyText={null} />
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Relaciones</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Relaciones</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 text-sm">
               <RelationList title="Contactos" items={company.contacts.map((c) => ({ id: c.id, label: c.name }))} basePath="/dashboard/contactos" />
               <RelationList title="Leads" items={company.leads.map((l) => ({ id: l.id, label: l.name }))} basePath="/dashboard/leads" />
@@ -140,19 +140,19 @@ export default async function CompanyDetailPage({
             </div>
           </Card>
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Tareas relacionadas</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Tareas relacionadas</h2>
             <RelatedTasksList tasks={company.tasks} />
           </Card>
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Próximas actividades</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Próximas actividades</h2>
             <RelatedEventsList events={upcomingEvents} entity="companyId" entityId={id} returnTo={`/dashboard/empresas/${id}`} />
           </Card>
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">Actividad</h2>
+          <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Actividad</h2>
           <AddActivityForm relatedType="company" relatedId={id} />
           <ActivityFeed activities={activities} memberNameById={memberNameById} />
         </div>

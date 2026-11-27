@@ -104,7 +104,7 @@ export function StatusDefinitionsManager({ statuses }: { statuses: StatusDef[] }
       {error && <InlineAlert onDismiss={() => setError(null)}>{error}</InlineAlert>}
 
       <Card className="p-5">
-        <h2 className="text-sm font-semibold text-slate-900">Nuevo estado</h2>
+        <h2 className="display text-[15px] font-bold text-slate-900">Nuevo estado</h2>
         <p className="mt-1 text-xs text-slate-500">
           Los estados de Oportunidades son las etapas de cada pipeline (Oportunidades → Gestionar pipelines). Acá se configuran los de
           Leads y Empresas.
@@ -143,7 +143,7 @@ export function StatusDefinitionsManager({ statuses }: { statuses: StatusDef[] }
         return (
           <Card key={t} className="overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
-              <h2 className="text-sm font-semibold text-slate-900">Estados de {RELATED_TYPE_LABELS[t]}</h2>
+              <h2 className="display text-[15px] font-bold text-slate-900">Estados de {RELATED_TYPE_LABELS[t]}</h2>
               <span className="text-xs text-slate-400">{items.length} estados · el orden define las columnas del Kanban</span>
             </div>
             {items.length === 0 ? (
@@ -307,7 +307,7 @@ function StatusRules({
             onChange={(e) => setOptions(e.target.value)}
             rows={4}
             placeholder={"Precio\nSin respuesta\nEligió a la competencia"}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
+            className="w-full rounded-xl border border-slate-200 bg-surface px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
           />
         </div>
       )}

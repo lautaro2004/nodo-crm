@@ -33,9 +33,9 @@ export async function CustomFieldsCard({
   const relationLabels = Object.fromEntries(Array.from(labels.entries()).map(([k, v]) => [k, v]));
 
   return (
-    <Card className="p-4">
+    <Card className="p-5">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-slate-900">Campos personalizados</h2>
+        <h2 className="display text-[15px] font-bold text-slate-900">Campos personalizados</h2>
         {canManage && (
           <Link href="/dashboard/configuracion/campos-personalizados" className="text-xs text-slate-500 hover:text-brand-700">
             Administrar campos

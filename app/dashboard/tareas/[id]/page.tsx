@@ -65,7 +65,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 2xl:grid-cols-4">
         <div className="space-y-6 lg:col-span-2 2xl:col-span-3">
-          <Card className="p-4">
+          <Card className="p-5">
             <div className="flex flex-wrap items-center gap-4">
               <div>
                 <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Estado</p>
@@ -92,11 +92,11 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
 
             <div className="mt-4 grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 text-sm sm:grid-cols-3">
               <div>
-                <dt className="text-slate-500">Inicio</dt>
+                <dt className="text-xs font-medium text-slate-500">Inicio</dt>
                 <dd className="mt-0.5 text-slate-900">{task.startDate ? task.startDate.toLocaleDateString("es-AR") : "—"}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Vencimiento</dt>
+                <dt className="text-xs font-medium text-slate-500">Vencimiento</dt>
                 <dd className="mt-0.5 text-slate-900">
                   {task.dueAt
                     ? `${task.dueAt.toLocaleDateString("es-AR")} ${task.dueAt.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })}`
@@ -104,7 +104,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Completada</dt>
+                <dt className="text-xs font-medium text-slate-500">Completada</dt>
                 <dd className="mt-0.5 text-slate-900">{task.completedAt ? task.completedAt.toLocaleDateString("es-AR") : "—"}</dd>
               </div>
               <div>
@@ -141,8 +141,8 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
           <CustomFieldsCard entityId={id} fields={customFields} canManage={canAdminister(access, "fields")} readOnly={!canEdit} />
           <RelatedGroups groups={relatedGroups} emptyText={null} />
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Relacionado con</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Relacionado con</h2>
             <div className="flex flex-wrap gap-2 text-sm">
               <RelatedChip label="Empresa" href={task.company && `/dashboard/empresas/${task.company.id}`} name={task.company?.name} />
               <RelatedChip label="Contacto" href={task.contact && `/dashboard/contactos/${task.contact.id}`} name={task.contact?.name} />
@@ -158,14 +158,14 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
             </div>
           </Card>
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Archivos</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Archivos</h2>
             <TaskAttachments taskId={id} attachments={attachments} />
           </Card>
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">Comentarios e historial</h2>
+          <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Comentarios e historial</h2>
           <TaskCommentForm taskId={id} />
           <ActivityFeed activities={activities} memberNameById={memberNameById} />
         </div>
@@ -177,7 +177,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
 function RelatedChip({ label, href, name }: { label: string; href?: string | null; name?: string }) {
   if (!href || !name) return null;
   return (
-    <Link href={href} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-700 hover:bg-slate-50">
+    <Link href={href} className="rounded-full border border-slate-200 bg-surface px-3 py-1 text-slate-700 hover:bg-slate-50">
       <span className="text-slate-400">{label}:</span> {name}
     </Link>
   );

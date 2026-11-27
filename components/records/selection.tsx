@@ -93,12 +93,12 @@ export function RecordSelection({
       {(canDelete || canEdit) && n > 0 && <div aria-hidden className="h-20" />}
       {(canDelete || canEdit) && n > 0 && (
         <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4" role="region" aria-label="Acciones sobre la selección">
-          <div className="pointer-events-auto flex max-w-full animate-fade-in flex-wrap items-center justify-center gap-2 rounded-2xl bg-slate-900 py-2 pl-4 pr-2 text-sm text-white shadow-xl shadow-slate-900/20">
+          <div className="pointer-events-auto flex max-w-full animate-fade-in flex-wrap items-center justify-center gap-2 rounded-2xl bg-slate-900 py-2 pl-4 pr-2 text-sm text-slate-50 shadow-xl shadow-ink/20">
             <span className="font-medium tabular-nums" aria-live="polite">
               {n} {n === 1 ? `${noun.one} seleccionad${noun.feminine ? "a" : "o"}` : `${noun.many} seleccionad${noun.feminine ? "as" : "os"}`}
             </span>
             {n < ids.length && (
-              <button type="button" className="rounded-lg px-2 py-1 text-slate-300 hover:bg-white/10 hover:text-white" onClick={() => setAll(true)} disabled={busy}>
+              <button type="button" className="rounded-lg px-2 py-1 text-slate-300 hover:bg-surface/10 hover:text-slate-50" onClick={() => setAll(true)} disabled={busy}>
                 Seleccionar {ids.length === 1 ? "el visible" : `los ${ids.length} visibles`}
               </button>
             )}
@@ -124,7 +124,7 @@ export function RecordSelection({
             )}
             <button
               type="button"
-              className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-50"
+              className="rounded-lg p-1.5 text-slate-300 hover:bg-surface/10 hover:text-slate-50 disabled:opacity-50"
               onClick={() => setAll(false)}
               disabled={busy}
               aria-label="Quitar selección"
@@ -195,7 +195,7 @@ export function SelectAllHeader({ plain = false }: { /** Encabezado sin fondo (t
   const s = useSelection();
   if (!s?.enabled) return null;
   return (
-    <th className={`w-10 pl-4 pr-0 text-left ${plain ? "py-3" : "bg-slate-50/70 py-2.5"}`}>
+    <th className={`w-10 pl-4 pr-0 text-left ${plain ? "py-3" : "bg-slate-50/60 py-3"}`}>
       <SelectAllCheckbox />
     </th>
   );
@@ -217,7 +217,7 @@ export function SelectableRow({ id, className, children }: { id: string; classNa
   const s = useSelection();
   const on = !!s?.enabled && s.selected.has(id);
   return (
-    <tr className={`${className ?? ""} ${on ? "bg-brand-50/60 hover:bg-brand-50/80" : ""}`} aria-selected={s?.enabled ? on : undefined}>
+    <tr className={`${className ?? ""} ${on ? "bg-brand-50/70 hover:bg-brand-50" : ""}`} aria-selected={s?.enabled ? on : undefined}>
       {children}
     </tr>
   );

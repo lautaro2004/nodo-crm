@@ -33,7 +33,7 @@ export function ListPageSkeleton() {
         <Skeleton className="h-10 w-24 rounded-xl" />
         <Skeleton className="h-10 w-40 rounded-xl" />
       </div>
-      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-surface">
         <div className="flex gap-4 border-b border-slate-100 bg-slate-50/70 px-4 py-3">
           {[32, 20, 16, 16].map((w, i) => (
             <Skeleton key={i} className="h-3" style={{ width: `${w}%` }} />
@@ -59,7 +59,7 @@ export function DetailPageSkeleton() {
       <Header actions={2} />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
+          <div className="rounded-2xl border border-slate-200/80 bg-surface p-4">
             <Skeleton className="mb-4 h-4 w-28" />
             <div className="grid grid-cols-2 gap-4">
               {Array.from({ length: 6 }).map((_, i) => (
@@ -70,7 +70,7 @@ export function DetailPageSkeleton() {
               ))}
             </div>
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
+          <div className="rounded-2xl border border-slate-200/80 bg-surface p-4">
             <Skeleton className="mb-4 h-4 w-24" />
             <Skeleton className="mb-2 h-16 w-full" />
             <Skeleton className="h-16 w-full" />
@@ -78,7 +78,7 @@ export function DetailPageSkeleton() {
         </div>
         <div className="space-y-6">
           {Array.from({ length: 2 }).map((_, i) => (
-            <div key={i} className="rounded-2xl border border-slate-200/80 bg-white p-4">
+            <div key={i} className="rounded-2xl border border-slate-200/80 bg-surface p-4">
               <Skeleton className="mb-4 h-4 w-24" />
               <Skeleton className="mb-2 h-10 w-full" />
               <Skeleton className="h-10 w-full" />

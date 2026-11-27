@@ -57,13 +57,13 @@ const BRICK_CUSTOMIZATION = {
     style: {
       theme: "flat",
       customVariables: {
-        baseColor: "#fb6e1a",
-        buttonTextColor: "#202124",
-        textPrimaryColor: "#202124",
-        textSecondaryColor: "#5f6368",
+        baseColor: "#315fe8",
+        buttonTextColor: "#ffffff",
+        textPrimaryColor: "#111214",
+        textSecondaryColor: "#777b84",
         formBackgroundColor: "#ffffff",
         inputBackgroundColor: "#ffffff",
-        outlinePrimaryColor: "#fb6e1a",
+        outlinePrimaryColor: "#315fe8",
         borderRadiusSmall: "8px",
         borderRadiusMedium: "10px",
         borderRadiusLarge: "14px",
@@ -255,7 +255,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
 
   // ── Resumen de contratación ─────────────────────────────────────────────
   const summary = (
-    <aside className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[var(--shadow-card)]" aria-label="Resumen de contratación">
+    <aside className="rounded-2xl border border-slate-200 bg-surface p-4 shadow-[var(--shadow-card)]" aria-label="Resumen de contratación">
       <h3 className="text-sm font-semibold text-slate-900">Resumen</h3>
       <dl className="mt-3 space-y-2 text-sm">
         <Row label="Plan" value={plan.name} />
@@ -277,7 +277,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
             {quote.converted && quote.rate ? <Row label="Dólar oficial BNA (venta)" value={ars.format(quote.rate)} /> : null}
             <div className="flex items-baseline justify-between gap-3 pt-1">
               <dt className="font-medium text-slate-900">Total en pesos</dt>
-              <dd className="text-right text-xl font-semibold tracking-tight text-slate-900 tabular-nums">
+              <dd className="text-right display text-[22px] font-bold text-slate-900 tabular-nums">
                 {ars.format(quote.arsAmount)}
                 <span className="text-sm font-normal text-slate-500"> / {perLabel}</span>
               </dd>
@@ -347,7 +347,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
               >
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${
-                    active ? "border-brand-500 bg-brand-500 text-slate-900" : s.id < step ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white"
+                    active ? "border-brand-500 bg-brand-500 text-slate-900" : s.id < step ? "border-slate-900 bg-slate-900 text-slate-50" : "border-slate-300 bg-surface"
                   }`}
                 >
                   {s.id < step ? "✓" : s.id}
@@ -365,7 +365,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
         <section key="step-1" className="nodo-step space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-slate-900">Elegí cómo crecer con Nodo.</h2>
+              <h2 className="display text-[22px] font-bold text-slate-900">Elegí cómo crecer con Nodo.</h2>
               <p className="mt-1 text-sm text-slate-500">Un plan que acompaña el tamaño de tu equipo.</p>
             </div>
             {canMonth && canYear && (
@@ -378,7 +378,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
                     aria-checked={interval === value}
                     onClick={() => setInterval(value)}
                     className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                      interval === value ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                      interval === value ? "bg-surface text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     {value === "month" ? "Mensual" : "Anual"}
@@ -403,14 +403,14 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
                   onClick={() => setPlanId(p.id)}
                   className={`relative flex min-h-[132px] flex-col rounded-2xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                     selected
-                      ? "border-brand-500 bg-white shadow-[var(--shadow-card)] ring-2 ring-brand-200"
-                      : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-[var(--shadow-card)]"
+                      ? "border-brand-500 bg-surface shadow-[var(--shadow-card)] ring-2 ring-brand-200"
+                      : "border-slate-200 bg-surface hover:border-slate-300 hover:shadow-[var(--shadow-card)]"
                   }`}
                 >
                   <span
                     aria-hidden
                     className={`absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full border text-[11px] transition-colors ${
-                      selected ? "border-brand-500 bg-brand-500 text-slate-900" : "border-slate-300 bg-white text-transparent"
+                      selected ? "border-brand-500 bg-brand-500 text-white" : "border-slate-300 bg-surface text-transparent"
                     }`}
                   >
                     ✓
@@ -447,7 +447,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
           <button
             type="button"
             onClick={() => setStep(2)}
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-semibold text-slate-900 transition-colors hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 sm:w-auto"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 sm:w-auto"
           >
             Continuar con {plan.name}
           </button>
@@ -458,14 +458,14 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
       {step === 2 && (
         <section key="step-2" className="nodo-step space-y-5">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-slate-900">Armá tu contratación.</h2>
+            <h2 className="display text-[22px] font-bold text-slate-900">Armá tu contratación.</h2>
             <p className="mt-1 text-sm text-slate-500">Sumá usuarios o Nexo y revisá el resumen antes de pagar.</p>
           </div>
 
           <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
             <div className="space-y-5">
               {extraUnit ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                <div className="rounded-2xl border border-slate-200 bg-surface p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p id="extra-users-label" className="text-sm font-semibold text-slate-900">
@@ -479,7 +479,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
                       <button
                         type="button"
                         aria-label="Quitar un usuario extra"
-                        className="h-11 w-11 rounded-xl border border-slate-300 bg-white text-lg text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40"
+                        className="h-11 w-11 rounded-xl border border-slate-300 bg-surface text-lg text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40"
                         disabled={extraUsers <= 0}
                         onClick={() => setExtraUsers((n) => Math.max(0, n - 1))}
                       >
@@ -491,7 +491,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
                       <button
                         type="button"
                         aria-label="Sumar un usuario extra"
-                        className="h-11 w-11 rounded-xl border border-slate-300 bg-white text-lg text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40"
+                        className="h-11 w-11 rounded-xl border border-slate-300 bg-surface text-lg text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40"
                         disabled={extraUsers >= 500}
                         onClick={() => setExtraUsers((n) => Math.min(500, n + 1))}
                       >
@@ -504,7 +504,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
               ) : null}
 
               {nexoPlans.length > 0 && (
-                <fieldset className="rounded-2xl border border-slate-200 bg-white p-4">
+                <fieldset className="rounded-2xl border border-slate-200 bg-surface p-4">
                   <legend className="sr-only">Sumar Nexo</legend>
                   <p className="text-sm font-semibold text-slate-900">Sumar Nexo</p>
                   <p className="text-xs text-slate-500">
@@ -521,7 +521,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
                           aria-checked={selected}
                           onClick={() => setWithNexo(opt.id)}
                           className={`min-h-11 rounded-xl border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
-                            selected ? "border-brand-500 bg-brand-50 text-slate-900 ring-1 ring-brand-300" : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                            selected ? "border-brand-500 bg-brand-50 text-slate-900 ring-1 ring-brand-300" : "border-slate-200 bg-surface text-slate-600 hover:border-slate-300"
                           }`}
                         >
                           {opt.id ? `+ ${opt.name}` : opt.name}
@@ -540,7 +540,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-surface px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               Cambiar plan
             </button>
@@ -551,7 +551,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
                 setError(null);
                 setStep(3);
               }}
-              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-semibold text-slate-900 transition-colors hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
+              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
             >
               {quote ? `Continuar al pago · ${ars.format(quote.arsAmount)}` : "Calculando importe…"}
             </button>
@@ -563,7 +563,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
       {step === 3 && quote && (
         <section key="step-3" className="nodo-step space-y-5">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-slate-900">Completá tu contratación.</h2>
+            <h2 className="display text-[22px] font-bold text-slate-900">Completá tu contratación.</h2>
             <p className="mt-1 text-sm text-slate-500">Tu pago se procesa de forma segura mediante Mercado Pago.</p>
           </div>
 
@@ -606,7 +606,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
             </div>
           )}
 
-          <div className="relative rounded-2xl border border-slate-200 bg-white p-3 shadow-[var(--shadow-card)] sm:p-5">
+          <div className="relative rounded-2xl border border-slate-200 bg-surface p-3 shadow-[var(--shadow-card)] sm:p-5">
             <CardPayment
               key={quote.arsAmount}
               initialization={initialization}
@@ -615,14 +615,14 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
               onError={handleBrickError}
             />
             {submitting && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-2xl bg-white/85 text-sm text-slate-700" role="status">
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-2xl bg-surface/85 text-sm text-slate-700" role="status">
                 <span className="h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-brand-500" aria-hidden />
                 Procesando el pago…
               </div>
             )}
           </div>
 
-          <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600">
+          <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-surface px-4 py-3 text-xs text-slate-600">
             <span aria-hidden className="mt-0.5 text-base">🔒</span>
             <p>
               Los datos de tu tarjeta los recibe y procesa Mercado Pago directamente: Nodo nunca los ve ni los guarda. Podés cancelar la suscripción cuando quieras.
@@ -637,7 +637,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
 function Row({ label, value, tone }: { label: string; value: string; tone?: "good" }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <dt className="text-slate-500">{label}</dt>
+      <dt className="text-xs font-medium text-slate-500">{label}</dt>
       <dd className={`text-right font-medium tabular-nums ${tone === "good" ? "text-emerald-700" : "text-slate-900"}`}>{value}</dd>
     </div>
   );

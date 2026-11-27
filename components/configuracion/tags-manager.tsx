@@ -60,7 +60,7 @@ export function TagsManager({ tags }: { tags: Tag[] }) {
   }
 
   return (
-    <Card className="p-4">
+    <Card className="p-5">
       {error && <InlineAlert onDismiss={() => setError(null)}>{error}</InlineAlert>}
       <form onSubmit={createTag} className="mb-4 flex gap-2">
         <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nueva etiqueta…" aria-label="Nombre de la etiqueta" />

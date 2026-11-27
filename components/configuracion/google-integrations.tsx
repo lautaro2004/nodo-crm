@@ -117,7 +117,7 @@ export function GoogleIntegrations() {
         </p>
       )}
 
-      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-surface">
         {FEATURES.map((f) => {
           const on = status.features[f.key];
           return (

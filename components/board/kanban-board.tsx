@@ -139,17 +139,18 @@ export function KanbanBoard<T extends BoardItem>({
                 const item = items.find((i) => i.id === id);
                 if (item) move(item, column.id);
               }}
-              className={`flex w-[17.5rem] shrink-0 snap-start flex-col rounded-2xl border transition-colors sm:w-72 ${
-                isOver ? "border-brand-300 bg-brand-50/70" : "border-slate-200/70 bg-slate-100/60"
+              className={`relative flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border transition-[background-color,border-color,box-shadow] duration-200 sm:w-[18.5rem] ${
+                isOver ? "border-brand-300 bg-brand-50/80 shadow-[0_0_0_4px_rgb(49_95_232/0.08)]" : "border-slate-200/60 bg-slate-100/55"
               }`}
             >
-              <header className="px-3 pt-3 pb-2">
+              <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${color.bar} opacity-80`} />
+              <header className="px-3.5 pt-3.5 pb-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-slate-800">
                     <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-full ${color.dot}`} />
                     <span className="truncate">{column.label}</span>
                   </h3>
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold tabular-nums text-slate-600 ring-1 ring-slate-200/80">
+                  <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] font-semibold tabular-nums text-slate-600 shadow-[var(--shadow-card)] ring-1 ring-slate-200/70">
                     {cards.length}
                   </span>
                 </div>
@@ -174,14 +175,14 @@ export function KanbanBoard<T extends BoardItem>({
                         setDragId(null);
                         setOverColumn(null);
                       }}
-                      className={`group rounded-xl border border-slate-200/80 bg-white p-2.5 shadow-[var(--shadow-card)] transition-[box-shadow,opacity,border-color] ${
-                        movable ? "cursor-grab hover:border-slate-300 hover:shadow-[0_6px_16px_-8px_rgb(32_33_36/0.25)] active:cursor-grabbing" : ""
-                      } ${dragId === item.id ? "opacity-50" : ""} ${saving ? "opacity-70" : ""}`}
+                      className={`group animate-content-in rounded-[14px] border border-slate-200/70 bg-surface p-3 shadow-[var(--shadow-card)] transition-[box-shadow,opacity,border-color,transform] duration-200 ${
+                        movable ? "cursor-grab hover:-translate-y-px hover:border-slate-300/80 hover:shadow-[var(--shadow-lift)] active:cursor-grabbing" : ""
+                      } ${dragId === item.id ? "scale-[0.98] opacity-40 ring-2 ring-brand-500/40" : ""} ${saving ? "animate-pulse opacity-70" : ""}`}
                       aria-busy={saving}
                     >
                       {renderCard(item)}
                       {movable && (
-                        <label className="mt-1.5 flex items-center gap-1.5 border-t border-slate-100 pt-1.5 text-[11px] text-slate-400">
+                        <label className="mt-2 flex items-center gap-1.5 border-t border-slate-100 pt-2 text-[11px] text-slate-400 opacity-70 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
                           <span className="shrink-0">Mover a</span>
                           <select
                             value={item.columnId}
@@ -202,7 +203,7 @@ export function KanbanBoard<T extends BoardItem>({
                 })}
                 {cards.length === 0 && (
                   <div
-                    className={`flex flex-1 items-center justify-center rounded-xl border border-dashed px-3 py-6 text-center text-xs ${
+                    className={`flex flex-1 items-center justify-center rounded-[14px] border border-dashed px-3 py-6 text-center text-xs transition-colors ${
                       isOver ? "border-brand-300 text-brand-700" : "border-slate-300/70 text-slate-400"
                     }`}
                   >

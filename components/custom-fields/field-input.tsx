@@ -95,7 +95,7 @@ export function FieldInput({
               aria-pressed={on}
               onClick={() => onChange((on ? selected.filter((s) => s !== o) : [...selected, o]).join(", "))}
               className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition-colors ${
-                on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-white text-slate-600 ring-slate-200 hover:ring-slate-300"
+                on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-surface text-slate-600 ring-slate-200 hover:ring-slate-300"
               }`}
             >
               {o}

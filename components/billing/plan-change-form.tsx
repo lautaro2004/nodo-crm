@@ -101,7 +101,7 @@ export function PlanChangeForm({ plans, nexoPlans, comboPct, currentPlanId, curr
       <div className="flex flex-wrap items-end gap-3">
         <label className="text-xs text-slate-600">
           Plan
-          <select className="mt-1 block rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm" value={planId} onChange={(e) => setPlanId(e.target.value)}>
+          <select className="mt-1 block rounded-lg border border-slate-300 bg-surface px-2 py-2 text-sm" value={planId} onChange={(e) => setPlanId(e.target.value)}>
             {candidates.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name} · {p.users} usuario{p.users === 1 ? "" : "s"}
@@ -113,7 +113,7 @@ export function PlanChangeForm({ plans, nexoPlans, comboPct, currentPlanId, curr
         {nexoPlans.length > 0 && (
           <label className="text-xs text-slate-600">
             Nexo{comboPct > 0 ? ` (combo −${comboPct}%)` : ""}
-            <select className="mt-1 block rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm" value={withNexo} onChange={(e) => setWithNexo(e.target.value)}>
+            <select className="mt-1 block rounded-lg border border-slate-300 bg-surface px-2 py-2 text-sm" value={withNexo} onChange={(e) => setWithNexo(e.target.value)}>
               <option value="">Sin Nexo</option>
               {nexoPlans.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -132,7 +132,7 @@ export function PlanChangeForm({ plans, nexoPlans, comboPct, currentPlanId, curr
               max={500}
               value={extra}
               onChange={(e) => setExtra(Math.max(0, Math.min(500, Math.trunc(Number(e.target.value) || 0))))}
-              className="mt-1 block w-28 rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm"
+              className="mt-1 block w-28 rounded-lg border border-slate-300 bg-surface px-2 py-2 text-sm"
             />
           </label>
         ) : null}
@@ -140,7 +140,7 @@ export function PlanChangeForm({ plans, nexoPlans, comboPct, currentPlanId, curr
           type="button"
           onClick={() => void confirm()}
           disabled={unchanged || saving || !quote || totalUsers < seatsInUse}
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
+          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-slate-50 disabled:opacity-40"
         >
           {saving ? "Guardando…" : "Confirmar cambio de plan"}
         </button>

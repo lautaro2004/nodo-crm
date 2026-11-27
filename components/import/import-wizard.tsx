@@ -209,8 +209,8 @@ export function ImportWizard({ customModules = [] }: { customModules?: CustomMod
   return (
     <div className="max-w-4xl space-y-6">
       {step === "module" && (
-        <Card className="p-4">
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">1. Elegí qué querés importar</h2>
+        <Card className="p-5">
+          <h2 className="display mb-4 text-[15px] font-bold text-slate-900">1. Elegí qué querés importar</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {MODULES.map((m) => (
               <button
@@ -239,8 +239,8 @@ export function ImportWizard({ customModules = [] }: { customModules?: CustomMod
       )}
 
       {step === "upload" && moduleDef && (
-        <Card className="p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">2. Subí el archivo — {moduleDef.label}</h2>
+        <Card className="p-5">
+          <h2 className="display mb-1 text-[15px] font-bold text-slate-900">2. Subí el archivo — {moduleDef.label}</h2>
           <p className="mb-4 text-xs text-slate-500">CSV o XLSX, hasta 5&nbsp;MB y 2000 filas.</p>
           <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 p-10 text-center hover:border-brand-300">
             <UploadIcon className="h-6 w-6 text-slate-400" />
@@ -263,8 +263,8 @@ export function ImportWizard({ customModules = [] }: { customModules?: CustomMod
       )}
 
       {step === "map" && sheet && moduleDef && (
-        <Card className="p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">3. Mapeá las columnas</h2>
+        <Card className="p-5">
+          <h2 className="display mb-1 text-[15px] font-bold text-slate-900">3. Mapeá las columnas</h2>
           <p className="mb-4 text-xs text-slate-500">
             {sheet.headers.length} columnas · {sheet.rows.length} filas detectadas en el archivo.
           </p>
@@ -349,8 +349,8 @@ export function ImportWizard({ customModules = [] }: { customModules?: CustomMod
       )}
 
       {step === "preview" && preview && moduleDef && (
-        <Card className="p-4">
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">4. Preview</h2>
+        <Card className="p-5">
+          <h2 className="display mb-4 text-[15px] font-bold text-slate-900">4. Preview</h2>
           <div className="mb-4 grid grid-cols-3 gap-3 text-center">
             <div className="rounded-lg bg-slate-50 p-3">
               <p className="text-2xl font-semibold text-slate-900">{preview.results.length}</p>
@@ -414,8 +414,8 @@ export function ImportWizard({ customModules = [] }: { customModules?: CustomMod
       )}
 
       {step === "result" && result && (
-        <Card className="p-4">
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">Importación completada</h2>
+        <Card className="p-5">
+          <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Importación completada</h2>
           <div className="mb-4 grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
             <div className="rounded-lg bg-slate-50 p-3">
               <p className="text-xl font-semibold text-slate-900">{result.totalRows}</p>

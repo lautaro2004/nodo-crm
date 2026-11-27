@@ -70,7 +70,7 @@ export function RecordTable({
         </thead>
         <tbody>
           {records.map((r) => (
-            <SelectableRow key={r.id} id={r.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/80">
+            <SelectableRow key={r.id} id={r.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/70">
               <SelectCell id={r.id} label={r.title || "registro"} />
               {columns.map((c) => (
                 <Td key={c}>{cell[c] ? cell[c](r) : <CustomCell custom={custom} columnKey={c} entityId={r.id} />}</Td>

@@ -197,7 +197,7 @@ export function SelectMenu({
             openMenu();
           }
         }}
-        className={`flex w-full items-center gap-2 rounded-xl border bg-white px-3 text-left text-slate-900 shadow-[var(--shadow-card)] transition-[border-color,box-shadow,background-color] duration-150 ${height} ${
+        className={`flex w-full items-center gap-2 rounded-xl border bg-surface px-3 text-left text-slate-900 shadow-[var(--shadow-card)] transition-[border-color,box-shadow,background-color] duration-150 ${height} ${
           open ? "border-brand-500 ring-4 ring-brand-500/15" : "border-slate-200 hover:border-slate-300"
         } focus-visible:border-brand-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 aria-busy:cursor-progress`}
       >
@@ -241,7 +241,7 @@ export function SelectMenu({
               aria-label="Buscar opción"
               aria-controls={listId}
               aria-activedescendant={visible[active] ? `${baseId}-opt-${active}` : undefined}
-              className="mb-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15"
+              className="mb-1 w-full rounded-lg border border-slate-200 bg-surface px-2.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15"
             />
           )}
           <ul

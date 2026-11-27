@@ -35,7 +35,7 @@ export default async function IntegrationsPage() {
         </section>
         <section>
           <SectionTitle>Google (Gmail y Calendar)</SectionTitle>
-          <Card className="p-4">
+          <Card className="p-5">
             <GoogleIntegrations />
           </Card>
         </section>

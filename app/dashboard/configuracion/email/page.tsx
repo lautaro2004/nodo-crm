@@ -15,7 +15,7 @@ export default async function EmailSettingsPage() {
   return (
     <div>
       <PageHeader title="Email" description="Remitente y proveedor con los que este negocio envía correos desde el CRM." backHref="/dashboard/configuracion" />
-      <Card className="p-4">
+      <Card className="p-5">
         <EmailSettingsForm
           status={status}
           initial={{ provider: settings?.provider ?? "sandbox", fromEmail: settings?.fromEmail ?? "", fromName: settings?.fromName ?? "" }}

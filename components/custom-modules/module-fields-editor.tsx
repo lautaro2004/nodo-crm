@@ -100,9 +100,9 @@ export function ModuleFieldsEditor({
   }
 
   return (
-    <Card className="p-4">
+    <Card className="p-5">
       <div className="mb-3">
-        <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
+        <h2 className="display text-[15px] font-bold text-slate-900">{title}</h2>
         <p className="text-xs text-slate-500">
           {intro ?? (
             <>

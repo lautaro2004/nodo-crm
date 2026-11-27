@@ -177,7 +177,7 @@ export function BulkActionsMenu({
         Acciones masivas <span aria-hidden>▴</span>
       </Button>
       {menuOpen && (
-        <div role="menu" aria-label="Acciones masivas" className="absolute bottom-full left-0 z-50 mb-2 w-56 rounded-xl border border-slate-200 bg-white p-1 text-slate-800 shadow-xl">
+        <div role="menu" aria-label="Acciones masivas" className="absolute bottom-full left-0 z-50 mb-2 w-56 rounded-xl border border-slate-200 bg-surface p-1 text-slate-800 shadow-xl">
           {!options && !loadError && <p className="px-3 py-2 text-sm text-slate-500">Cargando…</p>}
           {loadError && (
             <button type="button" className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50" onClick={() => void loadOptions()}>
@@ -261,7 +261,7 @@ export function BulkActionsMenu({
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   maxLength={200}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base sm:text-sm"
+                  className="w-full rounded-lg border border-slate-300 bg-surface px-3 py-2.5 text-base sm:text-sm"
                   placeholder="Motivo"
                   aria-label="Motivo"
                 />

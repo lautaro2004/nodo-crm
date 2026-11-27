@@ -75,14 +75,27 @@ export function OpportunityBoard({
             {(o.company || o.contact) && (
               <p className="mt-0.5 truncate text-xs text-slate-500">{[o.company?.name, o.contact?.name].filter(Boolean).join(" · ")}</p>
             )}
-            <div className="mt-2 flex items-center justify-between gap-2">
-              {o.amount !== null ? <p className="text-sm font-semibold tabular-nums text-slate-800">{money(o.amount)}</p> : <span className="text-xs text-slate-400">Sin valor</span>}
-              <span className="truncate text-[11px] text-slate-500" title="Responsable">
-                {o.ownerName ?? <span className="text-slate-400">Sin responsable</span>}
-              </span>
+            <div className="mt-2.5 flex items-center justify-between gap-2">
+              {o.amount !== null ? (
+                <p className="display text-[15px] font-bold tabular-nums text-slate-900">{money(o.amount)}</p>
+              ) : (
+                <span className="text-xs text-slate-400">Sin valor</span>
+              )}
+              {o.ownerName ? (
+                <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-slate-500" title={`Responsable: ${o.ownerName}`}>
+                  <span aria-hidden className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[9.5px] font-semibold text-slate-50">
+                    {o.ownerName.trim()[0]?.toUpperCase()}
+                  </span>
+                  <span className="truncate">{o.ownerName.split(" ")[0]}</span>
+                </span>
+              ) : (
+                <span className="truncate text-[11px] text-slate-400" title="Responsable">
+                  Sin responsable
+                </span>
+              )}
             </div>
             {idle >= stalledDays && (
-              <p className="mt-2 inline-flex items-center gap-1 rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-inset ring-amber-200">
+              <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-inset ring-amber-200">
                 Sin movimiento hace {idle} días
               </p>
             )}

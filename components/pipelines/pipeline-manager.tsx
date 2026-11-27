@@ -113,8 +113,8 @@ export function PipelineManager({ pipelines }: { pipelines: Pipeline[] }) {
   return (
     <div className="space-y-6">
       {error && <InlineAlert onDismiss={() => setError(null)}>{error}</InlineAlert>}
-      <Card className="p-4">
-        <h2 className="mb-3 text-sm font-semibold text-slate-900">Nuevo pipeline</h2>
+      <Card className="p-5">
+        <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Nuevo pipeline</h2>
         <div className="flex gap-2">
           <Input
             value={newPipelineName}
@@ -130,7 +130,7 @@ export function PipelineManager({ pipelines }: { pipelines: Pipeline[] }) {
       {pipelines.map((pipeline) => (
         <Card key={pipeline.id} className="p-4">
           <div className="mb-3 flex items-center gap-2">
-            <h2 className="text-sm font-semibold text-slate-900">{pipeline.name}</h2>
+            <h2 className="display text-[15px] font-bold text-slate-900">{pipeline.name}</h2>
             {pipeline.isDefault && <Badge>Default</Badge>}
           </div>
 

@@ -100,7 +100,7 @@ export function NotificationBell() {
         onClick={toggle}
         aria-label={unread > 0 ? `Notificaciones (${unread} sin leer)` : "Notificaciones"}
         aria-expanded={open}
-        className="relative flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition-[background-color,color,transform] hover:bg-slate-900/[0.05] hover:text-slate-800 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        className="relative flex h-9 w-9 items-center justify-center text-slate-500 transition-[background-color,color,transform] hover:bg-slate-900/[0.05] hover:text-slate-800 active:scale-95 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
       >
         <BellIcon className="h-5 w-5" />
         {unread > 0 && (

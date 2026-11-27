@@ -30,7 +30,7 @@ export async function sendInvitationEmail(input: {
 <div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:520px;margin:0 auto;color:#202124">
   <p style="font-size:15px">Hola,</p>
   <p style="font-size:15px">${esc(input.inviterName ?? "El equipo")} te invitó a sumarte a <strong>${esc(input.businessName)}</strong> como <strong>${esc(ROLE_LABELS[input.role])}</strong>, con acceso a ${esc(products)}.</p>
-  <p style="margin:28px 0"><a href="${esc(input.link)}" style="background:#fb6e1a;color:#202124;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px;display:inline-block">Aceptar invitación</a></p>
+  <p style="margin:28px 0"><a href="${esc(input.link)}" style="background:#315fe8;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px;display:inline-block">Aceptar invitación</a></p>
   <p style="font-size:13px;color:#55585d">El link vence en 7 días. Si no esperabas esta invitación, podés ignorar este email.</p>
   <p style="font-size:12px;color:#75746f;word-break:break-all">${esc(input.link)}</p>
 </div>`;

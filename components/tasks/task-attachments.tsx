@@ -105,7 +105,7 @@ export function TaskAttachments({ taskId, attachments }: { taskId: string; attac
         accept=".pdf,.doc,.docx,.xls,.xlsx,.zip,image/*"
         onChange={handleFileChange}
         disabled={uploading}
-        className="text-sm text-slate-600 file:mr-3 file:rounded-lg file:border file:border-slate-200 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-50"
+        className="text-sm text-slate-600 file:mr-3 file:rounded-lg file:border file:border-slate-200 file:bg-surface file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-50"
       />
       {uploading && <p className="mt-1 text-xs text-slate-400">Subiendo…</p>}
       {error && <p className="mt-1 text-sm text-red-600">{error}</p>}

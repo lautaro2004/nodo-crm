@@ -176,7 +176,7 @@ export function BulkTagsModal({
               maxLength={40}
               placeholder="Nueva etiqueta (ej.: Inmobiliaria)"
               aria-label="Nombre de la nueva etiqueta"
-              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base sm:text-sm"
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-surface px-3 py-2.5 text-base sm:text-sm"
             />
             <Button variant="secondary" onClick={() => void create()} disabled={!newName.trim()} loading={creating}>
               Crear

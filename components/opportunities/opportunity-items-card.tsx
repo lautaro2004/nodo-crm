@@ -77,8 +77,8 @@ export function OpportunityItemsCard({
   if (items.length === 0 && (!open || modules.length === 0)) {
     if (modules.length === 0 && open) {
       return (
-        <Card className="p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">Productos</h2>
+        <Card className="p-5">
+          <h2 className="display mb-1 text-[15px] font-bold text-slate-900">Productos</h2>
           <p className="text-sm text-slate-500">
             Para sumar productos, creá un módulo con un campo de precio (por ejemplo con la plantilla “Productos”) en{" "}
             <Link href="/dashboard/modulos" className="text-brand-700 hover:underline">
@@ -95,9 +95,9 @@ export function OpportunityItemsCard({
   const diff = amount === null ? null : Math.round((total - amount) * 100) / 100;
 
   return (
-    <Card className="p-4">
+    <Card className="p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-slate-900">Productos</h2>
+        <h2 className="display text-[15px] font-bold text-slate-900">Productos</h2>
         {!open && <span className="text-xs text-slate-500">Oportunidad cerrada: precios e importes históricos, no se recalculan.</span>}
       </div>
 

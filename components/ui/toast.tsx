@@ -92,7 +92,7 @@ function Toast({ item, onDismiss }: { item: ToastItem; onDismiss: () => void }) 
       aria-live={item.tone === "error" ? "assertive" : "polite"}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className={`animate-toast-in pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border border-slate-200/80 bg-white/95 px-4 py-3 shadow-[var(--shadow-lift)] ring-4 ${TONE[item.tone].ring} supports-[backdrop-filter]:bg-white/85 supports-[backdrop-filter]:backdrop-blur-xl`}
+      className={`animate-toast-in pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border border-slate-200/80 bg-surface/95 px-4 py-3 shadow-[var(--shadow-lift)] ring-4 ${TONE[item.tone].ring} supports-[backdrop-filter]:bg-surface/85 supports-[backdrop-filter]:backdrop-blur-xl`}
     >
       <span aria-hidden className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${TONE[item.tone].dot}`} />
       <div className="min-w-0 flex-1">

@@ -56,12 +56,12 @@ export function HelpButton() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Pedir ayuda"
-        className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+        className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-900/[0.05] hover:text-slate-900"
       >
         <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-semibold">
           ?
         </span>
-        <span className="hidden sm:inline">Ayuda</span>
+        <span className="hidden xl:inline">Ayuda</span>
       </button>
       <Modal
         open={open}
@@ -76,7 +76,7 @@ export function HelpButton() {
             <button
               type="button"
               onClick={close}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-semibold text-slate-900 hover:bg-brand-400"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-semibold text-white hover:bg-brand-600"
             >
               Listo
             </button>
@@ -89,7 +89,7 @@ export function HelpButton() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 maxLength={120}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base sm:text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-surface px-3 py-2.5 text-base sm:text-sm"
                 placeholder="Ej.: No puedo guardar un lead"
               />
             </label>
@@ -102,7 +102,7 @@ export function HelpButton() {
                 minLength={10}
                 maxLength={2000}
                 rows={5}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base sm:text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-surface px-3 py-2.5 text-base sm:text-sm"
                 placeholder="Qué intentabas hacer, qué esperabas y qué viste."
               />
             </label>
@@ -117,14 +117,14 @@ export function HelpButton() {
                 type="button"
                 onClick={close}
                 disabled={busy}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-surface px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={busy || message.trim().length < 10}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-semibold text-slate-900 hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-semibold text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {busy ? "Enviando…" : "Enviar pedido"}
               </button>

@@ -82,7 +82,7 @@ export function ModulesAdmin({ modules, templates, max }: { modules: ModuleRow[]
       <Card className="p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Nuevo módulo</h2>
+            <h2 className="display text-[15px] font-bold text-slate-900">Nuevo módulo</h2>
             <p className="text-xs text-slate-500">Arrancá de una plantilla (se puede editar todo después) o en blanco.</p>
           </div>
           <span className="text-xs text-slate-400">

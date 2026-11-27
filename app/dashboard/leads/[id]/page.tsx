@@ -111,21 +111,21 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 2xl:grid-cols-4">
         <div className="space-y-6 lg:col-span-2 2xl:col-span-3">
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Información</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Información</h2>
             <dl className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <dt className="text-slate-500">Último seguimiento</dt>
+                <dt className="text-xs font-medium text-slate-500">Último seguimiento</dt>
                 <dd className={`mt-0.5 ${lead.lastFollowUpAt ? "text-slate-900" : "text-amber-700"}`}>
                   {lead.lastFollowUpAt ? lead.lastFollowUpAt.toLocaleDateString("es-AR") : "Sin seguimiento registrado"}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Creado</dt>
+                <dt className="text-xs font-medium text-slate-500">Creado</dt>
                 <dd className="mt-0.5 text-slate-900">{lead.createdAt.toLocaleDateString("es-AR")}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Email</dt>
+                <dt className="text-xs font-medium text-slate-500">Email</dt>
                 <dd className="mt-0.5 break-all text-slate-900">
                   {lead.email ? (
                     <a href={`mailto:${lead.email}`} className="hover:text-brand-700 hover:underline">
@@ -137,7 +137,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Teléfono</dt>
+                <dt className="text-xs font-medium text-slate-500">Teléfono</dt>
                 <dd className="mt-0.5 flex flex-wrap items-center gap-2 text-slate-900">
                   {lead.phone ? (
                     <a href={`tel:${lead.phone.replace(/[^\d+]/g, "")}`} className="hover:text-brand-700 hover:underline">
@@ -170,11 +170,11 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Origen</dt>
+                <dt className="text-xs font-medium text-slate-500">Origen</dt>
                 <dd className="mt-0.5 text-slate-900">{LEAD_SOURCE_LABELS[lead.source ?? "manual"] ?? lead.source}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Empresa</dt>
+                <dt className="text-xs font-medium text-slate-500">Empresa</dt>
                 <dd className="mt-0.5">
                   {lead.company ? (
                     <Link href={`/dashboard/empresas/${lead.company.id}`} className="text-slate-900 underline">
@@ -187,7 +187,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
               </div>
               {site && (
                 <div>
-                  <dt className="text-slate-500">Sitio web</dt>
+                  <dt className="text-xs font-medium text-slate-500">Sitio web</dt>
                   <dd className="mt-0.5">
                     <a
                       href={site}
@@ -202,19 +202,19 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
               )}
               {origin.category && (
                 <div>
-                  <dt className="text-slate-500">Categoría</dt>
+                  <dt className="text-xs font-medium text-slate-500">Categoría</dt>
                   <dd className="mt-0.5 text-slate-900">{origin.category}</dd>
                 </div>
               )}
               {origin.zone && (
                 <div>
-                  <dt className="text-slate-500">Zona</dt>
+                  <dt className="text-xs font-medium text-slate-500">Zona</dt>
                   <dd className="mt-0.5 text-slate-900">{origin.zone}</dd>
                 </div>
               )}
               {origin.address && (
                 <div>
-                  <dt className="text-slate-500">Dirección</dt>
+                  <dt className="text-xs font-medium text-slate-500">Dirección</dt>
                   <dd className="mt-0.5 text-slate-900">
                     {origin.address}{" "}
                     <a href={mapsUrl(origin.address)} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs font-medium text-brand-700 hover:underline">
@@ -225,7 +225,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
               )}
               {origin.notes && (
                 <div className="col-span-2">
-                  <dt className="text-slate-500">Notas de Scout</dt>
+                  <dt className="text-xs font-medium text-slate-500">Notas de Scout</dt>
                   <dd className="mt-0.5 whitespace-pre-line text-slate-900">{origin.notes}</dd>
                 </div>
               )}
@@ -269,21 +269,21 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
           <RelatedGroups groups={relatedGroups} emptyText={null} />
 
           {nexoAppointment && (
-            <Card className="p-4">
-              <h2 className="mb-3 text-sm font-semibold text-slate-900">Origen — Nexo</h2>
+            <Card className="p-5">
+              <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Origen — Nexo</h2>
               <dl className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <dt className="text-slate-500">Servicio reservado</dt>
+                  <dt className="text-xs font-medium text-slate-500">Servicio reservado</dt>
                   <dd className="mt-0.5 text-slate-900">{nexoAppointment.serviceName}</dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Fecha de reserva</dt>
+                  <dt className="text-xs font-medium text-slate-500">Fecha de reserva</dt>
                   <dd className="mt-0.5 text-slate-900">
                     {nexoAppointment.date} · {nexoAppointment.startTime}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Estado del turno en Nexo</dt>
+                  <dt className="text-xs font-medium text-slate-500">Estado del turno en Nexo</dt>
                   <dd className="mt-0.5">
                     <Badge>{nexoAppointment.status}</Badge>
                   </dd>
@@ -296,11 +296,11 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
           )}
 
           {lead.convertedAt && (
-            <Card className="p-4">
-              <h2 className="mb-3 text-sm font-semibold text-slate-900">Convertido en</h2>
+            <Card className="p-5">
+              <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Convertido en</h2>
               <dl className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <dt className="text-slate-500">Contacto</dt>
+                  <dt className="text-xs font-medium text-slate-500">Contacto</dt>
                   <dd className="mt-0.5">
                     {lead.convertedContact ? (
                       <Link href={`/dashboard/contactos/${lead.convertedContact.id}`} className="text-slate-900 underline">
@@ -312,7 +312,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Oportunidad</dt>
+                  <dt className="text-xs font-medium text-slate-500">Oportunidad</dt>
                   <dd className="mt-0.5">
                     {lead.convertedOpportunity ? (
                       <Link href={`/dashboard/oportunidades/${lead.convertedOpportunity.id}`} className="text-slate-900 underline">
@@ -328,19 +328,19 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
             </Card>
           )}
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Tareas relacionadas</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Tareas relacionadas</h2>
             <RelatedTasksList tasks={lead.tasks} />
           </Card>
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Próximas actividades</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Próximas actividades</h2>
             <RelatedEventsList events={upcomingEvents} entity="leadId" entityId={id} returnTo={`/dashboard/leads/${id}`} />
           </Card>
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">Historial</h2>
+          <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Historial</h2>
           <AddActivityForm relatedType="lead" relatedId={id} />
           <ActivityFeed activities={activities} memberNameById={memberNameById} />
         </div>

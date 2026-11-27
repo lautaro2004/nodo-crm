@@ -117,7 +117,7 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
                 href={`/dashboard/oportunidades?${next.toString()}`}
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex h-8 items-center rounded-full px-3.5 text-sm font-medium transition-colors ${
-                  active ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                  active ? "bg-slate-900 text-slate-50" : "border border-slate-200 bg-surface text-slate-600 hover:border-slate-300 hover:text-slate-900"
                 }`}
               >
                 {p.name}

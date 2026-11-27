@@ -65,7 +65,7 @@ function ExternalChip({ event }: { event: GridExternal }) {
     <>
       <span className="font-medium">{event.allDay ? "Todo el día" : timeLabel(event.startsAt)}</span>{" "}
       <span className="break-words">{event.title}</span>
-      <span className="ml-1 rounded bg-white/70 px-1 text-[10px] font-medium text-emerald-700">Google</span>
+      <span className="ml-1 rounded bg-surface/70 px-1 text-[10px] font-medium text-emerald-700">Google</span>
     </>
   );
   const className = "block rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs leading-snug text-emerald-900";
@@ -133,12 +133,12 @@ export function CalendarGrid({
               return <div key={key} className="hidden min-h-24 bg-slate-50 md:block" />;
             }
             return (
-              <div key={key} className={`min-h-24 space-y-1 p-1.5 ${outside ? "bg-slate-50" : "bg-white"}`}>
+              <div key={key} className={`min-h-24 space-y-1 p-1.5 ${outside ? "bg-slate-50" : "bg-surface"}`}>
                 <div className="flex items-center justify-between">
                   <Link
                     href={dayHref(key)}
                     className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-xs ${
-                      key === todayKey ? "bg-brand-500 font-semibold text-slate-900" : "text-slate-600 hover:bg-slate-100"
+                      key === todayKey ? "bg-brand-500 font-semibold text-white" : "text-slate-600 hover:bg-slate-100"
                     }`}
                   >
                     <span className="md:hidden">{weekdayShort(key)} </span>
@@ -178,7 +178,7 @@ export function CalendarGrid({
         const tasks = tasksByDay.get(key) ?? [];
         const external = externalByDay?.get(key) ?? [];
         return (
-          <div key={key} className="min-h-28 rounded-xl border border-slate-200 bg-white p-3">
+          <div key={key} className="min-h-28 rounded-xl border border-slate-200 bg-surface p-3">
             <div className="mb-2 flex items-center justify-between">
               <Link
                 href={dayHref(key)}

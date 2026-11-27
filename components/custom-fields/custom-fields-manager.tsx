@@ -88,8 +88,8 @@ export function CustomFieldsManager({ definitions }: { definitions: Definition[]
 
   return (
     <div className="space-y-6">
-      <Card className="p-4">
-        <h2 className="mb-3 text-sm font-semibold text-slate-900">Nuevo campo personalizado</h2>
+      <Card className="p-5">
+        <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Nuevo campo personalizado</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div>
             <Label>Entidad</Label>

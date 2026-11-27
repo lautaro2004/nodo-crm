@@ -145,7 +145,7 @@ export function RecordSearchBox({
         />
       )}
       {open && showInput && (
-        <ul role="listbox" className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
+        <ul role="listbox" className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-slate-200 bg-surface p-1 shadow-lg">
           {loading && options.length === 0 && <li className="px-3 py-2 text-sm text-slate-400">Buscando…</li>}
           {!loading && options.length === 0 && <li className="px-3 py-2 text-sm text-slate-400">Sin resultados</li>}
           {options.map((o) => {

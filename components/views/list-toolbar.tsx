@@ -207,7 +207,7 @@ export function ListToolbar({
         {canExport && (
         <a
           href={`${exportPath}?${exportQs.toString()}`}
-          className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-[var(--shadow-card)] hover:border-slate-300"
+          className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-surface px-3 text-sm font-medium text-slate-700 shadow-[var(--shadow-card)] hover:border-slate-300"
           title="Exportar CSV con los filtros actuales"
         >
           <DownloadIcon className="h-4 w-4" />
@@ -223,7 +223,7 @@ export function ListToolbar({
               href={displayHref(d)}
               aria-current={display === d ? "page" : undefined}
               className={`inline-flex h-8 items-center gap-1.5 rounded-[10px] px-3 text-sm font-medium transition-colors ${
-                display === d ? "bg-white text-slate-900 shadow-[0_1px_2px_rgb(32_33_36/0.08),0_0_0_1px_rgb(32_33_36/0.04)]" : "text-slate-500 hover:text-slate-800"
+                display === d ? "bg-surface text-slate-900 shadow-[0_1px_2px_rgb(17_18_20/0.08),0_0_0_1px_rgb(17_18_20/0.04)]" : "text-slate-500 hover:text-slate-800"
               }`}
             >
               {d === "list" ? <ListIcon className="h-4 w-4" /> : <KanbanIcon className="h-4 w-4" />}
@@ -237,7 +237,7 @@ export function ListToolbar({
       {(chips.length > 0 || activeView) && (
         <div className="flex flex-wrap items-center gap-1.5">
           {activeView && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-2.5 py-1 text-xs font-medium text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-50">
               <BookmarkIcon className="h-3 w-3" />
               {activeView.name}
               {viewDirty && <span className="text-slate-300">· modificada</span>}
@@ -248,7 +248,7 @@ export function ListToolbar({
               key={chip.key}
               type="button"
               onClick={() => setParams(Object.fromEntries(chip.params.map((p) => [p, undefined])))}
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700 hover:border-slate-300"
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-surface px-2.5 py-1 text-xs text-slate-700 hover:border-slate-300"
               aria-label={`Quitar filtro ${chip.label}`}
             >
               {chip.label}
@@ -526,7 +526,7 @@ function Chip({ selected, onClick, children }: { selected: boolean; onClick: () 
       aria-pressed={selected}
       onClick={onClick}
       className={`rounded-full border px-2.5 py-1 text-xs font-medium transition-colors ${
-        selected ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+        selected ? "border-slate-900 bg-slate-900 text-slate-50" : "border-slate-200 bg-surface text-slate-700 hover:border-slate-300"
       }`}
     >
       {children}
@@ -569,7 +569,7 @@ function ColumnPicker({ columns, visible: initial, onChange: commit }: { columns
           const on = visible.includes(c.key);
           const idx = visible.indexOf(c.key);
           return (
-            <li key={c.key} className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-white/70">
+            <li key={c.key} className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-surface/70">
               <input
                 id={`col-${c.key}`}
                 type="checkbox"
@@ -777,7 +777,7 @@ function ViewLink({ href, active, hint, onClick, children }: { href: string; act
       <Link
         href={href}
         onClick={onClick}
-        className={`block rounded-lg px-2 py-1.5 ${active ? "bg-slate-900 text-white" : "text-slate-800 hover:bg-white/80"}`}
+        className={`block rounded-lg px-2 py-1.5 ${active ? "bg-slate-900 text-slate-50" : "text-slate-800 hover:bg-surface/80"}`}
       >
         <span className="block font-medium">{children}</span>
         {hint && <span className={`block text-[11px] ${active ? "text-slate-300" : "text-slate-500"}`}>{hint}</span>}
@@ -789,7 +789,7 @@ function ViewLink({ href, active, hint, onClick, children }: { href: string; act
 function ViewRow({ view, href, active, onClick, onDelete }: { view: SavedViewItem; href: string; active: boolean; onClick: () => void; onDelete: () => void }) {
   return (
     <li className="flex items-center gap-1">
-      <Link href={href} onClick={onClick} className={`flex-1 rounded-lg px-2 py-1.5 font-medium ${active ? "bg-slate-900 text-white" : "text-slate-800 hover:bg-white/80"}`}>
+      <Link href={href} onClick={onClick} className={`flex-1 rounded-lg px-2 py-1.5 font-medium ${active ? "bg-slate-900 text-slate-50" : "text-slate-800 hover:bg-surface/80"}`}>
         {view.name}
       </Link>
       {view.canEdit && (

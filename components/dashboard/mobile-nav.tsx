@@ -30,7 +30,7 @@ export function MobileNav({
         type="button"
         aria-label="Abrir menú"
         onClick={() => setOpen(true)}
-        className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 lg:hidden"
+        className="-ml-1.5 rounded-xl p-2 text-slate-500 transition-colors hover:bg-slate-900/[0.05] hover:text-slate-900 lg:hidden"
       >
         <MenuIcon className="h-5 w-5" />
       </button>

@@ -97,14 +97,14 @@ export function ExtraUsersForm({ planId, interval, currentExtra, includedUsers, 
             max={500}
             value={extra}
             onChange={(e) => setExtra(Math.max(minExtra, Math.min(500, Math.trunc(Number(e.target.value) || 0))))}
-            className="mt-1 block w-32 rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm"
+            className="mt-1 block w-32 rounded-lg border border-slate-300 bg-surface px-2 py-2 text-sm"
           />
         </label>
         <button
           type="button"
           onClick={() => void confirm()}
           disabled={!changed || saving || !quote}
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
+          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-slate-50 disabled:opacity-40"
         >
           {saving ? "Guardando…" : "Confirmar cambio"}
         </button>

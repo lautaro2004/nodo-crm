@@ -205,7 +205,7 @@ export function WorkflowBuilder({
           {config.actions.map((a, i) => (
             <li key={i} className="rounded-xl border border-slate-200 p-3">
               <div className="mb-2 flex flex-wrap items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">{i + 1}</span>
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-slate-50">{i + 1}</span>
                 <Select
                   aria-label="Tipo de acción"
                   value={a.type}
@@ -274,7 +274,7 @@ export function MatchToggle({ value, onChange }: { value: "all" | "any"; onChang
   return (
     <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs" role="group" aria-label="Combinar condiciones">
       {(["all", "any"] as const).map((m) => (
-        <button key={m} type="button" onClick={() => onChange(m)} aria-pressed={value === m} className={`rounded-md px-2 py-1 font-medium ${value === m ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"}`}>
+        <button key={m} type="button" onClick={() => onChange(m)} aria-pressed={value === m} className={`rounded-md px-2 py-1 font-medium ${value === m ? "bg-surface text-slate-900 shadow-sm" : "text-slate-500"}`}>
           {m === "all" ? "Todas (Y)" : "Alguna (O)"}
         </button>
       ))}
@@ -438,7 +438,7 @@ function ValueInput({
                 type="button"
                 aria-pressed={on}
                 onClick={() => onChange((on ? selected.filter((s) => s !== o.value) : [...selected, o.value]).join(","))}
-                className={`rounded-full px-2 py-0.5 text-xs ring-1 ring-inset ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-white text-slate-600 ring-slate-200"}`}
+                className={`rounded-full px-2 py-0.5 text-xs ring-1 ring-inset ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-surface text-slate-600 ring-slate-200"}`}
               >
                 {o.label}
               </button>
@@ -487,7 +487,7 @@ function UserMultiSelect({ members, value, onChange }: { members: BuilderMeta["m
             type="button"
             aria-pressed={on}
             onClick={() => onChange(on ? value.filter((u) => u !== m.userId) : [...value, m.userId])}
-            className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-white text-slate-600 ring-slate-200"}`}
+            className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-surface text-slate-600 ring-slate-200"}`}
           >
             {m.name}
           </button>
@@ -588,7 +588,7 @@ function ActionEditor({
                     type="button"
                     aria-pressed={on}
                     onClick={() => onChange({ ...action, fields: on ? action.fields.filter((x) => x !== f.key) : [...action.fields, f.key] })}
-                    className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-white text-slate-600 ring-slate-200"}`}
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-surface text-slate-600 ring-slate-200"}`}
                   >
                     {f.label}
                   </button>

@@ -69,19 +69,19 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 2xl:grid-cols-4">
         <div className="space-y-6 lg:col-span-2 2xl:col-span-3">
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Información</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Información</h2>
             <dl className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <dt className="text-slate-500">Email</dt>
+                <dt className="text-xs font-medium text-slate-500">Email</dt>
                 <dd className="mt-0.5 text-slate-900">{contact.email ?? "—"}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Teléfono</dt>
+                <dt className="text-xs font-medium text-slate-500">Teléfono</dt>
                 <dd className="mt-0.5 text-slate-900">{contact.phone ?? "—"}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Empresa</dt>
+                <dt className="text-xs font-medium text-slate-500">Empresa</dt>
                 <dd className="mt-0.5">
                   {contact.company ? (
                     <Link href={`/dashboard/empresas/${contact.company.id}`} className="text-slate-900 underline">
@@ -104,8 +104,8 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
           <RelatedGroups groups={relatedGroups} emptyText={null} />
 
           {contact.convertedFromLeads.length > 0 && (
-            <Card className="p-4">
-              <h2 className="mb-3 text-sm font-semibold text-slate-900">Origen</h2>
+            <Card className="p-5">
+              <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Origen</h2>
               <ul className="space-y-1 text-sm">
                 {contact.convertedFromLeads.map((lead) => (
                   <li key={lead.id} className="text-slate-700">
@@ -120,8 +120,8 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
           )}
 
           {contact.opportunities.length > 0 && (
-            <Card className="p-4">
-              <h2 className="mb-3 text-sm font-semibold text-slate-900">Oportunidades relacionadas</h2>
+            <Card className="p-5">
+              <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Oportunidades relacionadas</h2>
               <ul className="space-y-1 text-sm">
                 {contact.opportunities.map((o) => (
                   <li key={o.id}>
@@ -135,19 +135,19 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
             </Card>
           )}
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Tareas relacionadas</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Tareas relacionadas</h2>
             <RelatedTasksList tasks={contact.tasks} />
           </Card>
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Próximas actividades</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Próximas actividades</h2>
             <RelatedEventsList events={upcomingEvents} entity="contactId" entityId={id} returnTo={`/dashboard/contactos/${id}`} />
           </Card>
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">Actividad</h2>
+          <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Actividad</h2>
           <AddActivityForm relatedType="contact" relatedId={id} />
           <ActivityFeed activities={activities} memberNameById={memberNameById} />
         </div>

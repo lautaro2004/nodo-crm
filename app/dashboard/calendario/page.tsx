@@ -142,7 +142,7 @@ export default async function CalendarPage({
           </Link>
           <h2 className="ml-2 text-base font-semibold capitalize text-slate-900">{titleFor(view, anchor, days)}</h2>
         </div>
-        <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5">
+        <div className="inline-flex rounded-lg border border-slate-200 bg-surface p-0.5">
           {VIEWS.map((v) => (
             <Link
               key={v.key}

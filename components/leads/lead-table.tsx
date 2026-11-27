@@ -116,7 +116,7 @@ export function LeadTable({
         </thead>
         <tbody>
           {leads.map((l) => (
-            <SelectableRow key={l.id} id={l.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/80">
+            <SelectableRow key={l.id} id={l.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/70">
               <SelectCell id={l.id} label={l.name} />
               {columns.map((c) => (
                 <Td key={c}>{cell[c] ? cell[c](l) : custom ? <CustomCell custom={custom} columnKey={c} entityId={l.id} /> : null}</Td>

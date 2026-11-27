@@ -84,7 +84,7 @@ export function AccessManager({
             type="button"
             aria-current={tab === k ? "page" : undefined}
             onClick={() => setTab(k)}
-            className={`inline-flex h-8 items-center rounded-full px-3.5 text-sm font-medium ${tab === k ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-600 hover:text-slate-900"}`}
+            className={`inline-flex h-8 items-center rounded-full px-3.5 text-sm font-medium ${tab === k ? "bg-slate-900 text-slate-50" : "border border-slate-200 bg-surface text-slate-600 hover:text-slate-900"}`}
           >
             {label}
           </button>
@@ -136,7 +136,7 @@ function PolicyMatrix({ policy, modules, onChange }: { policy: AccessPolicy; mod
       <div className="overflow-x-auto rounded-xl border border-slate-100">
         <table className="w-full min-w-[44rem] text-sm">
           <thead>
-            <tr className="border-b border-slate-100 bg-slate-50 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
+            <tr className="border-b border-slate-100 bg-slate-50/60 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
               <th className="px-3 py-2">Módulo</th>
               {MODULE_ACTIONS.map((a) => (
                 <th key={a} className="px-2 py-2 text-center">
@@ -530,7 +530,7 @@ function TeamsTab({ teams, members }: { teams: TeamRow[]; members: MemberRow[] }
         Los equipos definen qué ve cada persona cuando su alcance es «Los de su equipo»: los registros de sus compañeros de equipo y, si es responsable, también los de todos los sub-equipos.
       </p>
       {error && <p className="text-sm text-red-600">{error}</p>}
-      <Card className="p-4">
+      <Card className="p-5">
         {teams.length === 0 ? <p className="text-sm text-slate-500">Todavía no hay equipos. Ejemplo: Dirección → Ventas → (Vendedor 1, Vendedor 2).</p> : <Tree parentId={null} depth={0} />}
         <Button type="button" size="sm" className="mt-3" onClick={() => setEditing("new")}>
           Nuevo equipo
@@ -634,7 +634,7 @@ function TeamForm({
                 type="button"
                 aria-pressed={on}
                 onClick={() => setMemberIds(on ? memberIds.filter((u) => u !== m.userId) : [...memberIds, m.userId])}
-                className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-white text-slate-600 ring-slate-200"}`}
+                className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-surface text-slate-600 ring-slate-200"}`}
               >
                 {m.name || m.email}
               </button>

@@ -34,7 +34,7 @@ export function DashboardTabs({ active, defaultId, dashboards }: { active: strin
       href={`/dashboard/informes?panel=${id}`}
       aria-current={active === id ? "page" : undefined}
       className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors ${
-        active === id ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+        active === id ? "bg-slate-900 text-slate-50" : "border border-slate-200 bg-surface text-slate-600 hover:border-slate-300 hover:text-slate-900"
       }`}
     >
       {label}
@@ -497,7 +497,7 @@ function WidgetEditor({
                   aria-pressed={on}
                   disabled={!on && w.columns.length >= 8}
                   onClick={() => set({ columns: on ? w.columns.filter((c) => c !== f.key) : [...w.columns, f.key] })}
-                  className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset disabled:opacity-40 ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-white text-slate-600 ring-slate-200"}`}
+                  className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset disabled:opacity-40 ${on ? "bg-brand-50 text-brand-800 ring-brand-300" : "bg-surface text-slate-600 ring-slate-200"}`}
                 >
                   {f.label}
                 </button>

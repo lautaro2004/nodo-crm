@@ -42,8 +42,8 @@ export default async function SettingsPage() {
       <PageHeader title="Configuración" />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Card className="p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">Tu negocio</h2>
+        <Card className="p-5">
+          <h2 className="display mb-1 text-[15px] font-bold text-slate-900">Tu negocio</h2>
           <p className="text-sm text-slate-600">{workspace.business.name}</p>
           <p className="mt-1 text-xs text-slate-500">Tu rol: {ROLE_LABELS[ctx.role]}</p>
           <p className="mt-1 text-xs text-slate-400">
@@ -51,7 +51,7 @@ export default async function SettingsPage() {
           </p>
         </Card>
 
-        <Card className="p-4">
+        <Card className="p-5">
           <h2 className="mb-2 text-sm font-semibold text-slate-900">Módulos activos</h2>
           {isAdmin ? (
             <ModulesToggle activeModules={workspace.activeModules} opportunityLabelPlural={moduleLabel.labelPlural} />
@@ -61,7 +61,7 @@ export default async function SettingsPage() {
         </Card>
 
         <Card className="p-4 lg:col-span-2">
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">Personalización</h2>
+          <h2 className="display mb-1 text-[15px] font-bold text-slate-900">Personalización</h2>
           {/* Módulos, Automatizaciones e Integraciones tienen sección propia
               en el menú ("Construir"); acá quedan los ajustes de base. */}
           <p className="mb-3 text-xs text-slate-500">

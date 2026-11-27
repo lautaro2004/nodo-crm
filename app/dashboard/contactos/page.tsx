@@ -57,7 +57,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
           <Card className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-slate-100 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
+                <tr className="border-b border-slate-100 bg-slate-50/60 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
                   <SelectAllHeader plain />
                   <th className="px-4 py-3">Nombre</th>
                   <th className="px-4 py-3">Email</th>
@@ -70,7 +70,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
               </thead>
               <tbody>
                 {contacts.map((c) => (
-                  <SelectableRow key={c.id} id={c.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50">
+                  <SelectableRow key={c.id} id={c.id} className="border-b border-slate-100/80 transition-colors last:border-0 hover:bg-slate-50/70">
                     <SelectCell id={c.id} label={c.name} />
                     <td className="px-4 py-3">
                       <Link href={`/dashboard/contactos/${c.id}`} className="font-medium text-slate-900 hover:underline">

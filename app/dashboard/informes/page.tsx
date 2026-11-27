@@ -268,7 +268,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         </Section>
       </div>
 
-      <details className="mt-8 rounded-2xl border border-slate-200/80 bg-white/70 p-4 text-sm text-slate-600">
+      <details className="mt-8 rounded-2xl border border-slate-200/80 bg-surface/70 p-4 text-sm text-slate-600">
         <summary className="cursor-pointer font-medium text-slate-800">Cómo se calcula</summary>
         <ul className="mt-3 list-disc space-y-1 pl-5">
           <li>Las métricas de leads usan los leads <strong>creados</strong> en el período (y los filtros de responsable y origen), con su estado actual.</li>

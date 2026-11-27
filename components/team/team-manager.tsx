@@ -107,7 +107,7 @@ export function TeamManager({
             {notice.emailSent ? "Le mandamos un email." : "El email no se pudo enviar (Resend no está configurado): compartile el link."}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <code className="min-w-0 flex-1 truncate rounded-lg bg-white px-2 py-1.5 text-xs text-slate-700 ring-1 ring-emerald-200">{notice.link}</code>
+            <code className="min-w-0 flex-1 truncate rounded-lg bg-surface px-2 py-1.5 text-xs text-slate-700 ring-1 ring-emerald-200">{notice.link}</code>
             <Button type="button" size="sm" variant="secondary" onClick={() => copy(notice.link)}>
               {copied ? "¡Copiado!" : "Copiar link"}
             </Button>
@@ -125,7 +125,7 @@ export function TeamManager({
       )}
 
       <Card className="p-5">
-        <h2 className="text-sm font-semibold text-slate-900">Invitar a alguien</h2>
+        <h2 className="display text-[15px] font-bold text-slate-900">Invitar a alguien</h2>
         <form onSubmit={invite} className="mt-4 grid gap-4 md:grid-cols-[1fr_12rem] md:items-start">
           <div>
             <Label htmlFor="invite-email">Email</Label>
@@ -179,7 +179,7 @@ export function TeamManager({
 
       <Card className="overflow-hidden">
         <div className="border-b border-slate-100 px-5 py-3">
-          <h2 className="text-sm font-semibold text-slate-900">Miembros ({members.length})</h2>
+          <h2 className="display text-[15px] font-bold text-slate-900">Miembros ({members.length})</h2>
         </div>
         <ul className="divide-y divide-slate-100">
           {members.map((m) => {
@@ -187,7 +187,7 @@ export function TeamManager({
             const editable = m.userId !== me.userId && canManage(me.role, r);
             return (
               <li key={m.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-slate-50">
                   {(m.name || m.email)[0]?.toUpperCase()}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -263,7 +263,7 @@ export function TeamManager({
 
       <Card className="overflow-hidden">
         <div className="border-b border-slate-100 px-5 py-3">
-          <h2 className="text-sm font-semibold text-slate-900">Invitaciones pendientes ({invitations.length})</h2>
+          <h2 className="display text-[15px] font-bold text-slate-900">Invitaciones pendientes ({invitations.length})</h2>
         </div>
         {invitations.length === 0 ? (
           <p className="px-5 py-6 text-sm text-slate-500">No hay invitaciones pendientes.</p>
@@ -318,7 +318,7 @@ export function TeamManager({
         )}
       </Card>
 
-      <details className="rounded-2xl border border-slate-200/80 bg-white/70 p-4 text-sm text-slate-600">
+      <details className="rounded-2xl border border-slate-200/80 bg-surface/70 p-4 text-sm text-slate-600">
         <summary className="cursor-pointer font-medium text-slate-800">Qué puede hacer cada rol</summary>
         <ul className="mt-3 list-disc space-y-1 pl-5">
           <li>

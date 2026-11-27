@@ -31,14 +31,14 @@ export function CancelSubscription() {
 
   return (
     <div>
-      <h2 className="text-sm font-semibold text-slate-900">Cancelar suscripción</h2>
+      <h2 className="display text-[15px] font-bold text-slate-900">Cancelar suscripción</h2>
       {!confirming ? (
         <>
           <p className="mt-1 text-sm text-slate-600">Se corta el débito automático en Mercado Pago.</p>
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="mt-3 inline-flex min-h-11 items-center rounded-xl border border-red-200 bg-white px-4 text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
+            className="mt-3 inline-flex min-h-11 items-center rounded-xl border border-red-200 bg-surface px-4 text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
           >
             Cancelar suscripción
           </button>
@@ -59,7 +59,7 @@ export function CancelSubscription() {
                 setConfirming(false);
                 setError(null);
               }}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-surface px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
             >
               Mantener suscripción
             </button>

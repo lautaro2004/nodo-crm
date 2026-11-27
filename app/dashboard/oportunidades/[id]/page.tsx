@@ -86,21 +86,21 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 2xl:grid-cols-4">
         <div className="space-y-6 lg:col-span-2 2xl:col-span-3">
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Información</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Información</h2>
             <dl className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <dt className="text-slate-500">Valor</dt>
+                <dt className="text-xs font-medium text-slate-500">Valor</dt>
                 <dd className="mt-0.5 text-slate-900">
                   {opportunity.amount !== null ? `$${opportunity.amount.toLocaleString("es-AR")}` : "—"}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Pipeline</dt>
+                <dt className="text-xs font-medium text-slate-500">Pipeline</dt>
                 <dd className="mt-0.5 text-slate-900">{opportunity.pipeline.name}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Etapa</dt>
+                <dt className="text-xs font-medium text-slate-500">Etapa</dt>
                 <dd className="mt-0.5">
                   <StatusSelect
                     apiPath={`/api/opportunities/${id}`}
@@ -112,7 +112,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Contacto</dt>
+                <dt className="text-xs font-medium text-slate-500">Contacto</dt>
                 <dd className="mt-0.5">
                   {opportunity.contact ? (
                     <Link href={`/dashboard/contactos/${opportunity.contact.id}`} className="text-slate-900 underline">
@@ -159,8 +159,8 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
           <RelatedGroups groups={relatedGroups} emptyText={null} />
 
           {opportunity.convertedFromLead && (
-            <Card className="p-4">
-              <h2 className="mb-3 text-sm font-semibold text-slate-900">Origen</h2>
+            <Card className="p-5">
+              <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Origen</h2>
               <p className="text-sm text-slate-700">
                 Lead convertido:{" "}
                 <Link href={`/dashboard/leads/${opportunity.convertedFromLead.id}`} className="text-slate-900 underline">
@@ -170,19 +170,19 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
             </Card>
           )}
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Tareas relacionadas</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Tareas relacionadas</h2>
             <RelatedTasksList tasks={opportunity.tasks} />
           </Card>
 
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Próximas actividades</h2>
+          <Card className="p-5">
+            <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Próximas actividades</h2>
             <RelatedEventsList events={upcomingEvents} entity="opportunityId" entityId={id} returnTo={`/dashboard/oportunidades/${id}`} />
           </Card>
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">Historial</h2>
+          <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Historial</h2>
           <AddActivityForm relatedType="opportunity" relatedId={id} />
           <ActivityFeed activities={activities} memberNameById={memberNameById} />
         </div>

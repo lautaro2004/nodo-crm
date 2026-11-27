@@ -1,69 +1,166 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   Nodo — tokens visuales
-   Mismo lenguaje que Kodexa Studio (kodexa-studio/app/globals.css):
-   base clara y cálida, grafito para texto, naranja Kodexa como acento,
-   glassmorphism SOLO en superficies flotantes (navegación, overlays,
-   menús). Tablas, formularios y tarjetas de Kanban son sólidas: en una
-   herramienta de trabajo diario la legibilidad va primero.
+   Nodo — sistema de diseño (identidad Kodexa)
 
-   Decisión: en vez de renombrar cientos de clases, se redefinen dos
-   escalas de Tailwind:
-   - `slate-*`  → neutros cálidos (paper → ink). Toda la UI existente que
-     usa slate para fondos/bordes/texto hereda la paleta Kodexa sin tocar
-     cada componente. Los colores semánticos (emerald/amber/red/sky/…) NO
-     se tocan: siguen comunicando éxito, atención y error.
-   - `brand-*`  → naranja Kodexa (reemplaza al índigo previo).
+   Paleta: blanco cálido de fondo, grafito para texto y superficies
+   oscuras, azul cobalto (#315FE8) SOLO como acento (acciones, estados
+   activos, selección, gráficos). La interfaz es predominantemente
+   blanca/grafito/gris. Vidrio solo en superficies flotantes
+   (navegación, overlays, menús); tablas, formularios y tarjetas de
+   trabajo son sólidas.
 
-   Contraste: el naranja de logo (#fb6e1a, brand-500) NO alcanza 4.5:1
-   como texto sobre blanco. Reglas:
-   - Botón primario: fondo brand-500 + texto ink (slate-900) → 5.8:1.
-   - Texto/enlaces en naranja: brand-700 (#b9460a) → 5.8:1.
+   Cómo funciona (sin renombrar cientos de clases):
+   - `slate-*`  → escala neutra Kodexa (paper → ink). Toda la UI que usa
+     slate para fondos/bordes/texto la hereda.
+   - `brand-*`  → cobalto Kodexa (reemplaza al naranja previo).
+   - `surface`  → superficie de tarjetas/inputs (blanco puro en claro).
+   - `ink`      → grafito fijo (no se invierte en modo oscuro).
+   - Modo oscuro: la clase `.dark` en <html> redefine las MISMAS
+     variables (neutros invertidos, superficies grafito, semánticos en
+     tintes oscuros). Los componentes no necesitan variantes `dark:`.
+
+   Contraste: cobalto #315FE8 sobre blanco = 5.3:1 (AA como texto) y
+   blanco sobre cobalto = 5.3:1 → botón primario con texto blanco.
    ───────────────────────────────────────────────────────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+/* Sidebar de escritorio contraída (atributo en <html>, ver app/layout.tsx). */
+@custom-variant collapsed (&:where([data-sidebar="collapsed"] .nodo-sidebar, [data-sidebar="collapsed"] .nodo-sidebar *));
+
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-slate-50: #fafaf8;
-  --color-slate-100: #f2f2ef;
-  --color-slate-200: #e7e6e2;
-  --color-slate-300: #d5d4cf;
-  --color-slate-400: #a4a39e;
-  --color-slate-500: #75746f;
-  --color-slate-600: #55585d;
-  --color-slate-700: #3f4145;
-  --color-slate-800: #2c2d30;
-  --color-slate-900: #202124;
-  --color-slate-950: #141517;
+  /* Neutros Kodexa */
+  --color-slate-50: #f7f7f5;
+  --color-slate-100: #efefec;
+  --color-slate-200: #e4e4e0;
+  --color-slate-300: #d2d2cd;
+  --color-slate-400: #a2a5ab;
+  --color-slate-500: #777b84;
+  --color-slate-600: #5b5e66;
+  --color-slate-700: #3e4046;
+  --color-slate-800: #26272b;
+  --color-slate-900: #111214;
+  --color-slate-950: #08090a;
 
-  --color-brand-50: #fff6ef;
-  --color-brand-100: #ffead9;
-  --color-brand-200: #ffd2b3;
-  --color-brand-300: #ffb98f;
-  --color-brand-400: #fd9452;
-  --color-brand-500: #fb6e1a;
-  --color-brand-600: #e45c0c;
-  --color-brand-700: #b9460a;
-  --color-brand-800: #933a0e;
-  --color-brand-900: #77310f;
+  /* Cobalto Kodexa */
+  --color-brand-50: #eff3fe;
+  --color-brand-100: #dfe7fd;
+  --color-brand-200: #c3d2fb;
+  --color-brand-300: #9ab3f7;
+  --color-brand-400: #6889f0;
+  --color-brand-500: #315fe8;
+  --color-brand-600: #2a52d4;
+  --color-brand-700: #2447bd;
+  --color-brand-800: #1f3c9c;
+  --color-brand-900: #1c3379;
+
+  --color-surface: #ffffff;
+  --color-ink: #111214;
+  --color-paper: #f7f7f5;
 
   --radius-glass: 1.25rem;
-  --shadow-glass: 0 1px 0 rgb(255 255 255 / 0.85) inset, 0 18px 40px -24px rgb(32 33 36 / 0.28), 0 2px 6px rgb(32 33 36 / 0.04);
-  --shadow-card: 0 1px 2px rgb(32 33 36 / 0.04), 0 1px 1px rgb(32 33 36 / 0.02);
-  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 24px 48px -20px rgb(32 33 36 / 0.3), 0 4px 10px rgb(32 33 36 / 0.06);
+  --shadow-glass: 0 1px 0 rgb(255 255 255 / 0.85) inset, 0 18px 40px -24px rgb(17 18 20 / 0.28), 0 2px 6px rgb(17 18 20 / 0.04);
+  --shadow-card: 0 1px 2px rgb(17 18 20 / 0.04), 0 1px 1px rgb(17 18 20 / 0.02);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 24px 48px -20px rgb(17 18 20 / 0.24), 0 4px 10px rgb(17 18 20 / 0.05);
+  --shadow-brand: 0 1px 0 rgb(255 255 255 / 0.22) inset, 0 6px 16px -6px rgb(49 95 232 / 0.55), 0 1px 2px rgb(17 18 20 / 0.1);
 
-  /* Movimiento — única fuente de duraciones y curvas (ver "Movimiento"
-     más abajo). Controles 150–200 ms; superficies grandes 250–300 ms.
-     Curvas "ease-out" largas (sin rebote), al estilo de las de Apple. */
+  /* Movimiento — única fuente de duraciones y curvas. Controles
+     150–200 ms; superficies grandes 250–300 ms. Curvas ease-out largas,
+     sin rebote, al estilo de las de Apple. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 300ms;
-  /* `transition-*` de Tailwind sin duración explícita usa estos valores. */
   --default-transition-duration: 150ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Variables de vidrio/fondo (no son colores de Tailwind: las usan las
+   utilidades de abajo). */
+:root {
+  color-scheme: light;
+  --glass-bg: rgb(255 255 255 / 0.66);
+  --glass-bg-solid: rgb(255 255 255 / 0.94);
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-edge: rgb(17 18 20 / 0.06);
+  --bar-bg: rgb(247 247 245 / 0.72);
+  --bar-bg-solid: rgb(247 247 245 / 0.95);
+  --menu-bg: rgb(255 255 255 / 0.9);
+  --menu-bg-solid: rgb(255 255 255 / 0.98);
+  --glow-brand: rgb(49 95 232 / 0.07);
+  --glow-ink: rgb(17 18 20 / 0.035);
+}
+
+/* ── Modo oscuro ───────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+  --color-slate-50: #111214;
+  --color-slate-100: #1b1c1f;
+  --color-slate-200: #27292d;
+  --color-slate-300: #36383d;
+  --color-slate-400: #61646b;
+  --color-slate-500: #8f939b;
+  --color-slate-600: #a9acb3;
+  --color-slate-700: #c8cacd;
+  --color-slate-800: #e3e3df;
+  --color-slate-900: #f7f7f5;
+  --color-slate-950: #ffffff;
+
+  --color-brand-50: #141c33;
+  --color-brand-100: #19244a;
+  --color-brand-200: #23336a;
+  --color-brand-300: #34509f;
+  --color-brand-400: #4a74f0;
+  --color-brand-500: #3d6bf0;
+  --color-brand-600: #5b82f3;
+  --color-brand-700: #8ea9f8;
+  --color-brand-800: #b3c6fb;
+  --color-brand-900: #d3defd;
+
+  --color-surface: #18191c;
+  --color-paper: #111214;
+
+  /* Semánticos: fondos en tintes oscuros, textos en tintes claros. */
+  --color-red-50: #2a1416; --color-red-100: #3a1a1d; --color-red-200: #5a2529;
+  --color-red-700: #f3a3a3; --color-red-800: #f7bdbd; --color-red-900: #fbd5d5;
+  --color-red-600: #f06a6a;
+  --color-emerald-50: #0f2219; --color-emerald-100: #133024; --color-emerald-200: #1d4a37;
+  --color-emerald-700: #7fdbb1; --color-emerald-800: #a3e8c8; --color-emerald-900: #c4f1dc;
+  --color-amber-50: #261d0c; --color-amber-100: #352710; --color-amber-200: #553f18;
+  --color-amber-700: #f2c66d; --color-amber-800: #f6d58f; --color-amber-900: #f9e3b3;
+  --color-sky-50: #0f1f2b; --color-sky-100: #132a3a; --color-sky-200: #1d415a;
+  --color-sky-700: #8fd0f5; --color-sky-800: #b0dff8; --color-sky-900: #cdeafb;
+  --color-blue-50: #121c33; --color-blue-100: #172548; --color-blue-200: #22366a;
+  --color-blue-700: #9ab8fa; --color-blue-800: #b8cdfb; --color-blue-900: #d4e1fd;
+  --color-violet-50: #1c1630; --color-violet-100: #251d42; --color-violet-200: #382c63;
+  --color-violet-700: #c3b2fb; --color-violet-800: #d5c9fc; --color-violet-900: #e5ddfd;
+  --color-pink-50: #2a1422; --color-pink-100: #3a1a2e; --color-pink-200: #5a2547;
+  --color-pink-700: #f5a6cf; --color-pink-800: #f8c1de; --color-pink-900: #fbd9ea;
+  --color-orange-50: #2a1a0e; --color-orange-100: #3a2312; --color-orange-200: #5a361c;
+  --color-orange-700: #f9b583; --color-orange-800: #fbcaa5; --color-orange-900: #fddcc4;
+  --color-teal-50: #0e2222; --color-teal-100: #122f2f; --color-teal-200: #1b4949;
+  --color-teal-700: #84dcd3; --color-teal-800: #a6e8e0; --color-teal-900: #c6f2ec;
+  --color-indigo-50: #161833; --color-indigo-100: #1c2048; --color-indigo-200: #29306a;
+  --color-indigo-700: #aab4fb; --color-indigo-800: #c3cbfc; --color-indigo-900: #dadffd;
+
+  --shadow-glass: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 18px 40px -20px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 24px 48px -20px rgb(0 0 0 / 0.7), 0 4px 10px rgb(0 0 0 / 0.3);
+
+  --glass-bg: rgb(27 28 31 / 0.62);
+  --glass-bg-solid: rgb(27 28 31 / 0.96);
+  --glass-border: rgb(255 255 255 / 0.07);
+  --glass-edge: rgb(255 255 255 / 0.06);
+  --bar-bg: rgb(17 18 20 / 0.7);
+  --bar-bg-solid: rgb(17 18 20 / 0.96);
+  --menu-bg: rgb(30 31 35 / 0.88);
+  --menu-bg-solid: rgb(30 31 35 / 0.98);
+  --glow-brand: rgb(61 107 240 / 0.12);
+  --glow-ink: rgb(255 255 255 / 0.02);
 }
 
 @layer base {
@@ -78,6 +175,10 @@
     background: var(--color-brand-200);
     color: var(--color-slate-900);
   }
+  /* Números de métricas, montos y tablas: cifras tabulares. */
+  .tabular-nums {
+    font-feature-settings: "tnum", "cv11";
+  }
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -88,55 +189,79 @@
       scroll-behavior: auto !important;
     }
   }
-
 }
 
-/* Fondo de la app: un brillo cálido muy suave arriba a la derecha. Le da
-   algo que "refractar" a las superficies de vidrio sin competir con el
-   contenido. Fijo, sin animación. */
+/* Fondo de la app: un brillo cobalto muy suave arriba a la derecha. Le
+   da algo que "refractar" al vidrio sin competir con el contenido. */
 @utility app-backdrop {
   background:
-    radial-gradient(60rem 28rem at 100% -10%, rgb(251 110 26 / 0.07), transparent 60%),
-    radial-gradient(40rem 24rem at -10% 0%, rgb(32 33 36 / 0.035), transparent 60%),
+    radial-gradient(64rem 30rem at 100% -12%, var(--glow-brand), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 0%, var(--glow-ink), transparent 60%),
     var(--color-slate-50);
   background-attachment: fixed;
 }
 
-/* Vidrio: navegación, topbar, menús desplegables, modales. Sin soporte de
+/* Vidrio: navegación flotante, menús, modales. Sin soporte de
    backdrop-filter se vuelve casi opaco para no perder legibilidad. */
 @utility glass {
-  background: rgb(255 255 255 / 0.92);
-  border: 1px solid rgb(255 255 255 / 0.7);
+  background: var(--glass-bg-solid);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass), 0 0 0 1px var(--glass-edge);
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(20px) saturate(1.7);
+    backdrop-filter: blur(20px) saturate(1.7);
+  }
+}
+
+/* Menús y listas desplegables: casi opacos (las opciones se leen sin
+   que se cuele el contenido de atrás). */
+@utility menu-surface {
+  background: var(--menu-bg-solid);
+  border: 1px solid var(--glass-edge);
   box-shadow: var(--shadow-glass);
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    background: rgb(255 255 255 / 0.66);
+    background: var(--menu-bg);
+    -webkit-backdrop-filter: blur(24px) saturate(1.7);
+    backdrop-filter: blur(24px) saturate(1.7);
+  }
+}
+
+/* Barra (topbar): vidrio apoyado en el borde, sin radio ni sombra. */
+@utility glass-bar {
+  background: var(--bar-bg-solid);
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background: var(--bar-bg);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
   }
 }
 
-/* Superficie de menús y listas desplegables (selects): casi opaca, porque
-   las opciones tienen que leerse sin que se cuele el contenido de atrás. */
-@utility menu-surface {
-  background: rgb(255 255 255 / 0.97);
-  border: 1px solid rgb(32 33 36 / 0.08);
-  box-shadow: var(--shadow-glass);
-  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    background: rgb(255 255 255 / 0.9);
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
-    backdrop-filter: blur(20px) saturate(1.6);
-  }
+/* Títulos con presencia: tracking cerrado, peso alto. */
+@utility display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  font-feature-settings: "ss01", "cv11";
 }
 
-/* Barra (topbar/sidebar): mismo vidrio pero sin radio ni sombra
-   flotante — se apoya en el borde. */
-@utility glass-bar {
-  background: rgb(250 250 248 / 0.94);
-  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    background: rgb(250 250 248 / 0.72);
-    -webkit-backdrop-filter: blur(16px) saturate(1.5);
-    backdrop-filter: blur(16px) saturate(1.5);
+/* Aparición escalonada de bloques del dashboard (solo transform/opacity). */
+@utility stagger {
+  & > * {
+    animation: nodo-content-in var(--duration-slow) var(--ease-out) both;
   }
+  & > *:nth-child(2) { animation-delay: 40ms; }
+  & > *:nth-child(3) { animation-delay: 80ms; }
+  & > *:nth-child(4) { animation-delay: 120ms; }
+  & > *:nth-child(5) { animation-delay: 160ms; }
+  & > *:nth-child(n + 6) { animation-delay: 200ms; }
+}
+
+/* Cambio de tema instantáneo (sin animar cada borde/fondo). */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 /* Scrollbar discreta. */
@@ -292,4 +417,125 @@
    casi sin transición). */
 @utility skeleton-delay {
   animation: nodo-fade-in var(--duration-base) var(--ease-out) 120ms both;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Web pública de Nodo (landing). Siempre en modo claro.
+   Lenguaje: blanco, grafito, cobalto; etiquetas monoespaciadas,
+   guías verticales finas, CTA grafito con esquinas, vidrio en
+   navegación y tarjetas flotantes.
+   ───────────────────────────────────────────────────────────── */
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Titular en dos tonos: segunda línea en degradé cobalto. */
+@utility text-brand-gradient {
+  background: linear-gradient(100deg, #1f3c9c 0%, #315fe8 45%, #6b8ff5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botón con esquinas (brackets), como un visor. */
+@utility corner-frame {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 0 solid var(--color-slate-900);
+    opacity: 0.55;
+    pointer-events: none;
+    transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out);
+  }
+  &::before {
+    left: -5px;
+    top: -5px;
+    border-left-width: 1.5px;
+    border-top-width: 1.5px;
+  }
+  &::after {
+    right: -5px;
+    bottom: -5px;
+    border-right-width: 1.5px;
+    border-bottom-width: 1.5px;
+  }
+  &:hover::before {
+    transform: translate(-2px, -2px);
+    opacity: 1;
+  }
+  &:hover::after {
+    transform: translate(2px, 2px);
+    opacity: 1;
+  }
+}
+
+/* Guías verticales finas de fondo (grilla editorial). */
+@utility grid-guides {
+  background-image: linear-gradient(to right, rgb(17 18 20 / 0.055) 1px, transparent 1px);
+  background-size: calc((100% - 1px) / 6) 100%;
+  background-position: 0 0;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+}
+
+/* Flotación lenta del visual del hero. */
+@keyframes nodo-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-1.2deg);
+  }
+}
+@utility float-slow {
+  animation: nodo-float 9s var(--ease-in-out) infinite;
+}
+@keyframes nodo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@utility draw-in {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: nodo-draw 1.8s var(--ease-out) both;
+}
+
+/* Aparición al entrar en pantalla (sin JS; si el navegador no soporta
+   scroll-driven animations, el contenido se ve normal). */
+@keyframes nodo-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    animation: nodo-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-slow,
+  .reveal,
+  .draw-in {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
 }

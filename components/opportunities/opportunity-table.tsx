@@ -76,7 +76,7 @@ export function OpportunityTable({
         </thead>
         <tbody>
           {opportunities.map((o) => (
-            <SelectableRow key={o.id} id={o.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/80">
+            <SelectableRow key={o.id} id={o.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/70">
               <SelectCell id={o.id} label={o.title} />
               {columns.map((c) => (
                 <Td key={c}>{cell[c] ? cell[c](o) : custom ? <CustomCell custom={custom} columnKey={c} entityId={o.id} /> : null}</Td>

@@ -69,7 +69,7 @@ export function ActivityFeed({
               return (
                 <li key={a.id} className="relative">
                   <span
-                    className={`absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-white ${ACTIVITY_TYPE_DOT_COLOR[a.type] ?? "bg-slate-400"}`}
+                    className={`absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-surface ${ACTIVITY_TYPE_DOT_COLOR[a.type] ?? "bg-slate-400"}`}
                   />
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="text-sm text-slate-900">

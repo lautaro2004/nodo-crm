@@ -13,8 +13,8 @@ export function RelatedGroups({
 }) {
   if (groups.length === 0) {
     return emptyText ? (
-      <Card className="p-4">
-        <h2 className="mb-1 text-sm font-semibold text-slate-900">Relacionados</h2>
+      <Card className="p-5">
+        <h2 className="display mb-1 text-[15px] font-bold text-slate-900">Relacionados</h2>
         <p className="text-sm text-slate-400">{emptyText}</p>
       </Card>
     ) : null;

@@ -71,7 +71,7 @@ export default async function CustomFieldsSettingsPage({ searchParams }: { searc
               href={`/dashboard/configuracion/campos-personalizados?modulo=${m.entityType}`}
               aria-current={on ? "page" : undefined}
               className={`inline-flex h-8 items-center rounded-full px-3.5 text-sm font-medium transition-colors ${
-                on ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                on ? "bg-slate-900 text-slate-50" : "border border-slate-200 bg-surface text-slate-600 hover:border-slate-300 hover:text-slate-900"
               }`}
             >
               {plural(m)}

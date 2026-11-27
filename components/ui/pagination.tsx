@@ -25,10 +25,10 @@ export function Pagination({
   };
   const from = (page - 1) * pageSize + 1;
   const to = Math.min(total, page * pageSize);
-  const btn = "inline-flex h-8 items-center rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:border-slate-300";
+  const btn = "inline-flex h-8 items-center rounded-full border border-slate-200 bg-surface px-3.5 text-sm font-medium text-slate-700 shadow-[var(--shadow-card)] transition-[border-color,color,transform] hover:border-slate-300 hover:text-slate-900 active:scale-[0.97]";
   return (
     <nav aria-label="Paginación" className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
-      <span>
+      <span className="tabular-nums">
         {from}–{to} de {total}
       </span>
       <div className="flex gap-2">

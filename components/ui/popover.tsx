@@ -56,13 +56,13 @@ export function Popover({
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border px-3 text-sm font-medium shadow-[var(--shadow-card)] transition-[border-color,box-shadow,color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
-          active || open ? "border-slate-300 bg-white text-slate-900" : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+          active || open ? "border-slate-300 bg-surface text-slate-900" : "border-slate-200 bg-surface text-slate-700 hover:border-slate-300"
         }`}
       >
         {icon}
         {label}
         {badge !== undefined && badge !== 0 && (
-          <span className="rounded-full bg-brand-500 px-1.5 text-[11px] font-semibold leading-5 text-slate-900">{badge}</span>
+          <span className="rounded-full bg-brand-500 px-1.5 text-[11px] font-semibold leading-5 text-white">{badge}</span>
         )}
       </button>
       {open && (

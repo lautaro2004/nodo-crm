@@ -85,8 +85,8 @@ export function ModuleSettings({ module: m, fields }: { module: ModuleData; fiel
 
   return (
     <div className="space-y-6">
-      <Card className="p-4">
-        <h2 className="mb-3 text-sm font-semibold text-slate-900">Datos del módulo</h2>
+      <Card className="p-5">
+        <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Datos del módulo</h2>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -128,7 +128,7 @@ export function ModuleSettings({ module: m, fields }: { module: ModuleData; fiel
                   aria-label={icon}
                   onClick={() => setForm({ ...form, icon })}
                   className={`flex h-9 w-9 items-center justify-center rounded-xl ring-1 ring-inset transition-colors [&>svg]:h-[18px] [&>svg]:w-[18px] ${
-                    form.icon === icon ? "bg-brand-50 text-brand-700 ring-brand-300" : "bg-white text-slate-500 ring-slate-200 hover:text-slate-800"
+                    form.icon === icon ? "bg-brand-50 text-brand-700 ring-brand-300" : "bg-surface text-slate-500 ring-slate-200 hover:text-slate-800"
                   }`}
                 >
                   <CustomModuleIcon iconName={icon} />
@@ -167,8 +167,8 @@ export function ModuleSettings({ module: m, fields }: { module: ModuleData; fiel
         </form>
       </Card>
 
-      <Card className="p-4">
-        <h2 className="mb-1 text-sm font-semibold text-slate-900">{m.archived ? "Módulo archivado" : "Archivar"}</h2>
+      <Card className="p-5">
+        <h2 className="display mb-1 text-[15px] font-bold text-slate-900">{m.archived ? "Módulo archivado" : "Archivar"}</h2>
         <p className="mb-3 text-xs text-slate-500">
           {m.archived
             ? "No aparece en la navegación ni admite registros nuevos. Sus datos siguen guardados."
