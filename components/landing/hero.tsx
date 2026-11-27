@@ -36,7 +36,7 @@ const COLUMNS = [
 
 // Integraciones que Nodo tiene hoy (sin logos de terceros ni clientes
 // inventados): texto en etiqueta monoespaciada.
-const CONNECTED = ["Nexo", "WhatsApp", "Instagram", "Google Sheets", "Google Calendar", "Excel / CSV"];
+const CONNECTED = ["Nexo", "WhatsApp", "Google Sheets", "Google Calendar", "Excel / CSV"];
 
 function ChromeWaves({ className = "" }: { className?: string }) {
   return (

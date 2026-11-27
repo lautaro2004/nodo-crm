@@ -19,6 +19,16 @@ import {
 export const metadata: Metadata = {
   title: "Nodo — el CRM de Kodexa",
   description: "Leads, contactos, oportunidades y el seguimiento de tu equipo en un solo lugar. Conectado con Nexo.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Nodo — el CRM de Kodexa",
+    description: "Todos tus clientes y ventas en un solo lugar. Leads, contactos, oportunidades y tu equipo, ordenados y a la vista.",
+    url: "/",
+  },
+  twitter: {
+    title: "Nodo — el CRM de Kodexa",
+    description: "Todos tus clientes y ventas en un solo lugar. Leads, contactos, oportunidades y tu equipo, ordenados y a la vista.",
+  },
 };
 
 // Los planes salen de la base: se refrescan cada 5 minutos.

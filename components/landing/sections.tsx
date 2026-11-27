@@ -382,6 +382,7 @@ export function LandingPlans({ plans }: { plans: CrmPlanOption[] }) {
 // ── Preguntas frecuentes ──────────────────────────────────────────────
 const FAQS = [
   { q: "¿Necesito tener Nexo para usar Nodo?", a: "No. Nodo funciona solo. Si además usás Nexo, las consultas y turnos entran como leads sin que hagas nada." },
+  { q: "¿Cómo se conecta WhatsApp?", a: "A través de Nexo. Nexo atiende tu WhatsApp, responde y agenda turnos, y cada conversación llega a Nodo como lead con sus datos, listo para que tu equipo le haga el seguimiento." },
   { q: "¿Puedo traer mis clientes desde Excel?", a: "Sí. Subís un .xlsx o .csv, Nodo reconoce las columnas, te deja crear los campos que falten y evita duplicados por email o teléfono." },
   { q: "¿Mis vendedores ven todo?", a: "Vos decidís. Hay roles de dueño, administrador y miembro: los miembros trabajan sus leads y oportunidades, y la configuración queda para el dueño y los administradores." },
   { q: "¿Mis datos están separados de los de otras empresas?", a: "Sí. Cada empresa tiene su espacio aislado, y las imágenes se guardan de forma privada con enlaces temporales." },

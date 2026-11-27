@@ -23,6 +23,15 @@ export const metadata: Metadata = {
     template: "%s — Nodo",
   },
   description: "El CRM de Kodexa: empresas, contactos, leads y oportunidades en un solo lugar.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://nodo.kodexa.ar"),
+  applicationName: "Nodo",
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    siteName: "Nodo — CRM de Kodexa",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
