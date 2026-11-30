@@ -61,7 +61,7 @@ const MESSAGES: Record<string, string> = {
   invalid_input: "Revisá los datos ingresados.",
   integration_not_found: "Esa integración ya no existe.",
   encryption_not_configured: "Falta configurar la clave de cifrado de integraciones en el servidor (INTEGRATIONS_ENCRYPTION_KEY).",
-  too_many_integrations: "Llegaste al máximo de conexiones de Google Sheets.",
+  too_many_integrations: "Llegaste al máximo de conexiones de este tipo.",
   integration_not_connected: "La integración no está conectada.",
   mapping_required: "Mapeá al menos una columna antes de activar la integración.",
   event_not_retryable: "Ese evento ya no se puede reintentar.",

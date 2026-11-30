@@ -5,6 +5,7 @@ import { LeadIntegrations } from "@/components/integrations/lead-integrations";
 import { integrationsEnvironment, listIntegrations } from "@/modules/integrations/service";
 import { leadCustomFields } from "@/modules/integrations/sheets";
 import { canAdminister, resolveAccess } from "@/modules/access/service";
+import { listTags } from "@/modules/tags/service";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,9 @@ export default async function IntegrationsPage() {
   const ctx = await resolveWorkspaceContext();
   if (ctx.status !== "ok") return null;
   const canManage = canAdminister(await resolveAccess(ctx.businessId, ctx.userId, ctx.role), "settings");
-  const [integrations, customFields] = canManage ? await Promise.all([listIntegrations(ctx.businessId), leadCustomFields(ctx.businessId)]) : [[], []];
+  const [integrations, customFields, tags] = canManage
+    ? await Promise.all([listIntegrations(ctx.businessId), leadCustomFields(ctx.businessId), listTags(ctx.businessId)])
+    : [[], [], []];
 
   return (
     <div>
@@ -28,6 +31,7 @@ export default async function IntegrationsPage() {
               initial={integrations}
               environment={integrationsEnvironment()}
               customFields={customFields.map((f) => ({ id: f.id, label: f.label }))}
+              tags={tags.map((t) => ({ id: t.id, name: t.name, color: t.color }))}
             />
           ) : (
             <Card className="p-4 text-sm text-slate-600">Solo los dueños o administradores del espacio pueden configurar estas integraciones.</Card>

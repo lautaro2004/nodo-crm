@@ -20,6 +20,7 @@ export const ACTIVITY_TYPE_LABELS: Record<string, string> = {
   instagram_reply: "Respuesta por Instagram",
   sheets_submission: "Registro de Google Sheets",
   scout_lead: "Enviado desde Kodexa Scout",
+  web_form_submission: "Formulario web",
 };
 
 // Color del punto en el timeline de Activity (components/activities/activity-feed.tsx)
@@ -49,6 +50,7 @@ export const ACTIVITY_TYPE_DOT_COLOR: Record<string, string> = {
   instagram_reply: "bg-fuchsia-300",
   sheets_submission: "bg-emerald-500",
   scout_lead: "bg-orange-500",
+  web_form_submission: "bg-sky-500",
 };
 
 export const RELATED_TYPE_LABELS: Record<string, string> = {
@@ -108,6 +110,8 @@ export const LEAD_SOURCE_LABELS: Record<string, string> = {
   import: "Importación",
   instagram: "Instagram",
   google_sheets: "Google Sheets",
+  kodexa_scout: "Kodexa Scout",
+  web_form: "Formulario web",
 };
 
 export const CALENDAR_EVENT_TYPE_LABELS: Record<string, string> = {

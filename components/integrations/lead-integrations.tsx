@@ -14,6 +14,9 @@ import { readApiError } from "@/lib/error-messages";
 import { APPS_SCRIPT_FILE_NAME, APPS_SCRIPT_FUNCTIONS, APPS_SCRIPT_SECRET_PROPERTY, buildAppsScript } from "@/modules/integrations/apps-script";
 import { TARGET_LABELS } from "@/modules/integrations/normalize";
 import { slugifyKey } from "@/modules/import/shared";
+import { buildFormSnippets, guessFormTarget, normalizeOrigin } from "@/modules/integrations/web-form-fields";
+import { safeWebUrl } from "@/lib/contact-links";
+import { tagBadgeClass } from "@/lib/tag-colors";
 
 // Configuración → Integraciones: captura automática de leads (Instagram y
 // Google Sheets). Solo ve estados y configuración; los tokens y secretos
@@ -22,7 +25,7 @@ import { slugifyKey } from "@/modules/import/shared";
 
 export interface IntegrationItem {
   id: string;
-  type: "google_sheets" | "instagram" | "kodexa_scout";
+  type: "google_sheets" | "instagram" | "kodexa_scout" | "web_form";
   name: string;
   status: string;
   externalUsername: string | null;
@@ -106,10 +109,12 @@ export function LeadIntegrations({
   initial,
   environment,
   customFields,
+  tags,
 }: {
   initial: IntegrationItem[];
   environment: { encryption: boolean; instagram: boolean };
   customFields: { id: string; label: string }[];
+  tags: { id: string; name: string; color: string | null }[];
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -134,6 +139,9 @@ export function LeadIntegrations({
   const instagram = items.find((i) => i.type === "instagram") ?? null;
   const sheets = items.filter((i) => i.type === "google_sheets");
   const scouts = items.filter((i) => i.type === "kodexa_scout");
+  const forms = items.filter((i) => i.type === "web_form");
+  // Instagram está en desarrollo: solo se muestra la tarjeta completa si ya había una cuenta conectada.
+  const instagramConnected = !!instagram && instagram.status !== "disconnected" && instagram.hasSecret;
 
   return (
     <div className="space-y-6">
@@ -144,9 +152,14 @@ export function LeadIntegrations({
         </InlineAlert>
       )}
       {notice && !notice.ok && <InlineAlert onDismiss={() => setNotice(null)}>{notice.text}</InlineAlert>}
-      <InstagramCard integration={instagram} configured={environment.instagram && environment.encryption} onChanged={refresh} />
+      <WebFormSection items={forms} enabled={environment.encryption} tags={tags} customFields={customFields} onChanged={refresh} />
       <SheetsSection items={sheets} enabled={environment.encryption} customFields={customFields} onChanged={refresh} />
       <ScoutSection items={scouts} enabled={environment.encryption} onChanged={refresh} />
+      {instagramConnected ? (
+        <InstagramCard integration={instagram} configured={environment.instagram && environment.encryption} onChanged={refresh} />
+      ) : (
+        <InstagramComingSoon />
+      )}
     </div>
   );
 }
@@ -821,7 +834,18 @@ function guessTarget(header: string, customFields: { id: string; label: string }
 
 const CREATE_FIELD = "__create_field__";
 
-function MappingEditor({ item, customFields: initialFields, onSaved }: { item: IntegrationItem; customFields: { id: string; label: string }[]; onSaved: () => void }) {
+function MappingEditor({
+  item,
+  customFields: initialFields,
+  onSaved,
+  kind = "sheets",
+}: {
+  item: IntegrationItem;
+  customFields: { id: string; label: string }[];
+  onSaved: () => void;
+  kind?: "sheets" | "form";
+}) {
+  const isForm = kind === "form";
   const toast = useToast();
   // Campos personalizados de leads: se pueden crear acá mismo para las
   // columnas que no tienen un campo equivalente en Nodo.
@@ -837,8 +861,9 @@ function MappingEditor({ item, customFields: initialFields, onSaved }: { item: I
     // columnas que parecen nombre, la segunda queda en "No importar".
     for (const h of config.headers ?? []) {
       if (next[h]) continue;
-      const t = guessTarget(h, customFields);
-      next[h] = t !== "ignore" && t !== "note" && Object.values(next).includes(t) ? "ignore" : t;
+      const t = isForm ? guessFormTarget(h, customFields) : guessTarget(h, customFields);
+      // En un formulario, nombre y apellido separados se juntan solos: ambos pueden ir a "Nombre".
+      next[h] = t !== "ignore" && t !== "note" && !(isForm && t === "name") && Object.values(next).includes(t) ? "ignore" : t;
     }
     return next;
   });
@@ -862,7 +887,7 @@ function MappingEditor({ item, customFields: initialFields, onSaved }: { item: I
   const usedTargets = Array.from(new Set(Object.values(mapping).filter((t) => t && t !== "ignore")));
   const labelOf = (t: string) => options.find((o) => o.value === t)?.label ?? t;
 
-  const guess = (header: string) => guessTarget(header, customFields);
+  const guess = (header: string): string => (isForm ? guessFormTarget(header, customFields) : guessTarget(header, customFields));
 
   // Crea un campo personalizado de texto con el nombre de la columna (o
   // reutiliza el que ya exista con ese nombre) y la mapea a él.
@@ -926,14 +951,18 @@ function MappingEditor({ item, customFields: initialFields, onSaved }: { item: I
     <div className="mt-4 animate-fade-in space-y-4 rounded-xl bg-slate-50 p-4">
       {error && <InlineAlert onDismiss={() => setError(null)}>{error}</InlineAlert>}
       {headers.length === 0 ? (
-        <p className="text-sm text-slate-600">
-          Todavía no conocemos las columnas. Ejecutá <code className="rounded bg-surface px-1">{APPS_SCRIPT_FUNCTIONS.test}</code> en el editor de Apps Script, o
-          agregalas a mano.
-        </p>
+        isForm ? (
+          <p className="text-sm text-slate-600">Todavía no llegó ningún envío. Mandá un formulario de prueba desde tu sitio y los campos aparecen acá, o agregalos a mano.</p>
+        ) : (
+          <p className="text-sm text-slate-600">
+            Todavía no conocemos las columnas. Ejecutá <code className="rounded bg-surface px-1">{APPS_SCRIPT_FUNCTIONS.test}</code> en el editor de Apps Script, o
+            agregalas a mano.
+          </p>
+        )
       ) : (
         <div className="space-y-2">
           <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 sm:grid-cols-[1fr_14rem_10rem]">
-            <span className="text-xs font-medium uppercase tracking-wide text-slate-500">Columna</span>
+            <span className="text-xs font-medium uppercase tracking-wide text-slate-500">{isForm ? "Campo del formulario" : "Columna"}</span>
             <span className="text-xs font-medium uppercase tracking-wide text-slate-500">Campo en Nodo</span>
             <span className="hidden text-xs font-medium uppercase tracking-wide text-slate-500 sm:block">Ejemplo</span>
             {headers.map((h) => (
@@ -968,7 +997,7 @@ function MappingEditor({ item, customFields: initialFields, onSaved }: { item: I
       )}
 
       <form onSubmit={addHeader} className="flex gap-2">
-        <Input value={newHeader} onChange={(e) => setNewHeader(e.target.value)} placeholder="Agregar columna a mano (igual que en la hoja)" className="h-8 py-1 text-xs" aria-label="Nombre de columna" />
+        <Input value={newHeader} onChange={(e) => setNewHeader(e.target.value)} placeholder={isForm ? "Agregar campo a mano (igual que en el formulario)" : "Agregar columna a mano (igual que en la hoja)"} className="h-8 py-1 text-xs" aria-label="Nombre de columna" />
         <Button type="submit" size="sm" variant="secondary" disabled={!newHeader.trim()}>
           Agregar
         </Button>
@@ -1192,5 +1221,567 @@ function ScoutSection({ items, enabled, onChanged }: { items: IntegrationItem[];
         )}
       </Modal>
     </Card>
+  );
+}
+
+// ─── Instagram (en desarrollo) ──────────────────────────────────────────
+
+function InstagramComingSoon() {
+  return (
+    <Card className="p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-slate-500" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <div>
+            <h2 className="display text-[15px] font-bold text-slate-700">Instagram</h2>
+            <p className="mt-0.5 max-w-lg text-sm text-slate-500">
+              Los mensajes directos de tu cuenta profesional entrarán como leads. Estamos terminando la conexión con Meta; mientras tanto podés capturar leads con
+              un formulario web, Google Sheets o Kodexa Scout.
+            </p>
+          </div>
+        </div>
+        <Badge variant="warning">En desarrollo</Badge>
+      </div>
+    </Card>
+  );
+}
+
+// ─── Formulario web ─────────────────────────────────────────────────────
+
+interface TagLite {
+  id: string;
+  name: string;
+  color: string | null;
+}
+interface FormReveal {
+  name: string;
+  endpoint: string;
+  secret: string | null;
+}
+
+function WebFormSection({
+  items,
+  enabled,
+  tags: initialTags,
+  customFields,
+  onChanged,
+}: {
+  items: IntegrationItem[];
+  enabled: boolean;
+  tags: TagLite[];
+  customFields: { id: string; label: string }[];
+  onChanged: () => void;
+}) {
+  const [name, setName] = useState("");
+  const [creating, setCreating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [reveal, setReveal] = useState<FormReveal | null>(null);
+  const [tags, setTags] = useState(initialTags);
+  useEffect(() => setTags(initialTags), [initialTags]);
+
+  async function create(e: React.FormEvent) {
+    e.preventDefault();
+    const value = name.trim();
+    if (!value || creating) return;
+    setCreating(true);
+    setError(null);
+    const res = await apiFetch("/api/integrations/lead-sources", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "web_form", name: value }),
+    });
+    setCreating(false);
+    if (!res.ok) return setError(await readApiError(res));
+    const body = await res.json();
+    setName("");
+    setReveal({ name: value, endpoint: body.endpoint, secret: body.secret });
+    onChanged();
+  }
+
+  return (
+    <Card className="p-5">
+      <div className="flex items-start gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white" aria-hidden>
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
+          </svg>
+        </span>
+        <div>
+          <h2 className="display text-[15px] font-bold text-slate-900">Formulario web</h2>
+          <p className="mt-0.5 max-w-lg text-sm text-slate-500">
+            Lo que completan las personas en el formulario de tu sitio o landing entra como lead. Creá una conexión por cada sitio: cada una tiene su propia URL,
+            su mapeo de campos y sus etiquetas, así sabés de dónde llegó cada lead.
+          </p>
+        </div>
+      </div>
+
+      {error && (
+        <div className="mt-4">
+          <InlineAlert onDismiss={() => setError(null)}>{error}</InlineAlert>
+        </div>
+      )}
+
+      <div className="mt-4 space-y-3">
+        {items.map((item) => (
+          <WebFormItem
+            key={item.id}
+            item={item}
+            tags={tags}
+            onTagCreated={(t) => setTags((prev) => (prev.some((p) => p.id === t.id) ? prev : [...prev, t].sort((a, b) => a.name.localeCompare(b.name, "es"))))}
+            customFields={customFields}
+            onChanged={onChanged}
+            onReveal={setReveal}
+          />
+        ))}
+      </div>
+
+      <form onSubmit={create} className="mt-4 flex flex-wrap items-end gap-2">
+        <div className="min-w-56 flex-1">
+          <Label htmlFor="form-name">Nueva conexión</Label>
+          <Input id="form-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Ej: Landing de inmobiliarias" disabled={!enabled} />
+        </div>
+        <Button type="submit" loading={creating} disabled={!enabled || !name.trim()}>
+          {creating ? "Creando…" : "Crear conexión"}
+        </Button>
+      </form>
+
+      <FormHelpModal reveal={reveal} onClose={() => setReveal(null)} />
+    </Card>
+  );
+}
+
+function WebFormItem({
+  item,
+  tags,
+  onTagCreated,
+  customFields,
+  onChanged,
+  onReveal,
+}: {
+  item: IntegrationItem;
+  tags: TagLite[];
+  onTagCreated: (tag: TagLite) => void;
+  customFields: { id: string; label: string }[];
+  onChanged: () => void;
+  onReveal: (r: FormReveal) => void;
+}) {
+  const toast = useToast();
+  const confirm = useConfirm();
+  const config = item.config as { headers?: string[]; tagIds?: string[]; allowedOrigins?: string[]; redirectUrl?: string | null };
+  const [open, setOpen] = useState(false);
+  const [mappingOpen, setMappingOpen] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [tagIds, setTagIds] = useState<string[]>(config.tagIds ?? []);
+  const [newTag, setNewTag] = useState("");
+  const [origins, setOrigins] = useState((config.allowedOrigins ?? []).join("\n"));
+  const [redirect, setRedirect] = useState(config.redirectUrl ?? "");
+
+  // Si cambia lo guardado (otro guardado, recarga), el editor lo refleja.
+  const savedKey = JSON.stringify([config.tagIds, config.allowedOrigins, config.redirectUrl]);
+  useEffect(() => {
+    setTagIds(config.tagIds ?? []);
+    setOrigins((config.allowedOrigins ?? []).join("\n"));
+    setRedirect(config.redirectUrl ?? "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savedKey]);
+
+  const savedOrigins = config.allowedOrigins ?? [];
+
+  async function call(key: string, url: string, init: RequestInit) {
+    setBusy(key);
+    setError(null);
+    const res = await apiFetch(url, init);
+    setBusy(null);
+    if (!res.ok) {
+      setError(await readApiError(res));
+      return null;
+    }
+    return res.json().catch(() => ({}));
+  }
+
+  async function patch(key: string, body: Record<string, unknown>, success: string) {
+    const ok = await call(key, `/api/integrations/lead-sources/${item.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (ok) {
+      toast.success(success);
+      onChanged();
+    }
+  }
+
+  async function copy(text: string, what: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(`${what} copiado`);
+    } catch {
+      toast.error("No se pudo copiar", "Seleccioná el texto y copialo a mano.");
+    }
+  }
+
+  function toggleTag(id: string) {
+    setTagIds((prev) => (prev.includes(id) ? prev.filter((t) => t !== id) : [...prev, id]));
+  }
+
+  async function createTag() {
+    const value = newTag.trim();
+    if (!value || busy) return;
+    const existing = tags.find((t) => t.name.trim().toLowerCase() === value.toLowerCase());
+    if (existing) {
+      setTagIds((prev) => (prev.includes(existing.id) ? prev : [...prev, existing.id]));
+      setNewTag("");
+      return;
+    }
+    const tag = await call("tag", "/api/tags", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: value }) });
+    if (!tag?.id) return;
+    onTagCreated({ id: tag.id, name: tag.name, color: tag.color ?? null });
+    setTagIds((prev) => [...prev, tag.id]);
+    setNewTag("");
+  }
+
+  function saveOrigins() {
+    const list = origins.split(/[\s,]+/).map((o) => o.trim()).filter(Boolean);
+    const bad = list.find((o) => !normalizeOrigin(o));
+    if (bad) return setError(`«${bad}» no parece un dominio. Escribilo así: misitio.com`);
+    void patch("origins", { config: { allowedOrigins: list } }, list.length ? "Sitios permitidos guardados" : "Ahora acepta envíos de cualquier sitio");
+  }
+
+  function saveRedirect() {
+    const value = redirect.trim();
+    if (value && !safeWebUrl(value)) return setError("La dirección de redirección tiene que empezar con http:// o https://");
+    void patch("redirect", { config: { redirectUrl: value || null } }, "Redirección guardada");
+  }
+
+  async function setStatus(status: "active" | "paused") {
+    await patch("status", { status }, status === "active" ? "Formulario activado" : "Formulario en pausa");
+  }
+
+  async function rotate() {
+    const ok = await confirm({
+      title: "¿Regenerar el secreto?",
+      description: "Solo lo usan los envíos desde un servidor. El anterior deja de funcionar en el acto; los formularios del sitio no se ven afectados.",
+      confirmLabel: "Regenerar",
+    });
+    if (!ok) return;
+    const body = await call("rotate", `/api/integrations/lead-sources/${item.id}/secret`, { method: "POST" });
+    if (body?.secret && item.endpoint) onReveal({ name: item.name, endpoint: item.endpoint, secret: body.secret });
+  }
+
+  async function remove() {
+    const ok = await confirm({
+      title: "¿Eliminar la conexión?",
+      description: "El formulario de ese sitio deja de enviar leads a Nodo. Los leads ya creados no se tocan.",
+      confirmLabel: "Eliminar",
+      tone: "danger",
+    });
+    if (!ok) return;
+    const body = await call("delete", `/api/integrations/lead-sources/${item.id}`, { method: "DELETE" });
+    if (body) onChanged();
+  }
+
+  const tagsDirty = JSON.stringify([...tagIds].sort()) !== JSON.stringify([...(config.tagIds ?? [])].sort());
+  const originsDirty = origins.split(/[\s,]+/).filter(Boolean).join("|") !== savedOrigins.join("|");
+  const redirectDirty = redirect.trim() !== (config.redirectUrl ?? "");
+  const appliedTags = tags.filter((t) => (config.tagIds ?? []).includes(t.id));
+
+  return (
+    <div className="rounded-xl border border-slate-200 p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm font-medium text-slate-900">{item.name}</span>
+        <StatusBadge status={item.status} />
+        {appliedTags.map((t) => (
+          <span key={t.id} className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset ${tagBadgeClass(t)}`}>
+            {t.name}
+          </span>
+        ))}
+        <span className="ml-auto text-xs text-slate-500">
+          {item.stats.processed} recibidos · {item.stats.failed} con error · último envío {timeAgo(item.lastEventAt)}
+        </span>
+      </div>
+      {item.lastError && item.stats.failed > 0 && <p className="mt-2 text-xs text-red-600">Último error: {item.lastError}</p>}
+
+      {item.endpoint && (
+        <div className="mt-3 flex gap-2">
+          <Input readOnly value={item.endpoint} aria-label={`URL del formulario ${item.name}`} className="h-8 py-1 font-mono text-xs" onFocus={(e) => e.currentTarget.select()} />
+          <Button type="button" size="sm" variant="secondary" onClick={() => copy(item.endpoint!, "URL")}>
+            Copiar
+          </Button>
+          <Button type="button" size="sm" variant="secondary" onClick={() => onReveal({ name: item.name, endpoint: item.endpoint!, secret: null })}>
+            Cómo conectarlo
+          </Button>
+        </div>
+      )}
+      {savedOrigins.length === 0 && (
+        <p className="mt-2 text-xs text-amber-700">Acepta envíos desde cualquier sitio. Recomendado: indicá abajo los dominios de tu sitio para que solo ellos puedan enviar.</p>
+      )}
+
+      {error && (
+        <div className="mt-3">
+          <InlineAlert onDismiss={() => setError(null)}>{error}</InlineAlert>
+        </div>
+      )}
+
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button size="sm" variant="secondary" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+          {open ? "Ocultar configuración" : "Configurar"}
+        </Button>
+        {item.status === "paused" ? (
+          <Button size="sm" variant="secondary" loading={busy === "status"} disabled={!!busy} onClick={() => setStatus("active")}>
+            Activar
+          </Button>
+        ) : (
+          <Button size="sm" variant="secondary" loading={busy === "status"} disabled={!!busy} onClick={() => setStatus("paused")}>
+            Pausar
+          </Button>
+        )}
+        <Button size="sm" variant="ghost" loading={busy === "rotate"} disabled={!!busy} onClick={rotate}>
+          Regenerar secreto
+        </Button>
+        <Button size="sm" variant="ghost" className="text-red-600 hover:bg-red-50 hover:text-red-700" loading={busy === "delete"} disabled={!!busy} onClick={remove}>
+          Eliminar
+        </Button>
+      </div>
+
+      {open && (
+        <div className="mt-4 animate-fade-in space-y-5 border-t border-slate-100 pt-4">
+          <section aria-labelledby={`tags-${item.id}`}>
+            <h3 id={`tags-${item.id}`} className="text-sm font-semibold text-slate-900">
+              Etiquetas automáticas
+            </h3>
+            <p className="mt-0.5 text-xs text-slate-500">Cada lead que entre por este formulario se etiqueta solo. Sirve para distinguir de qué sitio o landing llegó.</p>
+            <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Etiquetas">
+              {tags.map((t) => {
+                const on = tagIds.includes(t.id);
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => toggleTag(t.id)}
+                    aria-pressed={on}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${tagBadgeClass(t)} ${
+                      on ? "shadow-[0_0_0_2px_var(--color-brand-500)]" : "opacity-80 hover:opacity-100"
+                    }`}
+                  >
+                    {on && <span aria-hidden>✓</span>}
+                    {t.name}
+                  </button>
+                );
+              })}
+              {tags.length === 0 && <span className="text-xs text-slate-500">Todavía no hay etiquetas. Creá la primera acá abajo.</span>}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Input
+                value={newTag}
+                onChange={(e) => setNewTag(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    void createTag();
+                  }
+                }}
+                maxLength={40}
+                placeholder="Nueva etiqueta (ej.: Inmobiliaria)"
+                aria-label="Nueva etiqueta"
+                className="h-8 w-64 max-w-full py-1 text-xs"
+              />
+              <Button size="sm" variant="secondary" onClick={() => void createTag()} disabled={!newTag.trim() || !!busy} loading={busy === "tag"}>
+                Crear
+              </Button>
+              <Button size="sm" onClick={() => patch("tags", { config: { tagIds } }, "Etiquetas guardadas")} disabled={!tagsDirty || !!busy} loading={busy === "tags"}>
+                Guardar etiquetas
+              </Button>
+            </div>
+          </section>
+
+          <section aria-labelledby={`origins-${item.id}`}>
+            <h3 id={`origins-${item.id}`} className="text-sm font-semibold text-slate-900">
+              Sitios permitidos
+            </h3>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Un dominio por línea (ej. <code className="rounded bg-slate-100 px-1">misitio.com</code>). Solo esos sitios podrán enviar el formulario. Si lo dejás
+              vacío, acepta de cualquiera.
+            </p>
+            <textarea
+              value={origins}
+              onChange={(e) => setOrigins(e.target.value)}
+              rows={3}
+              aria-label="Sitios permitidos"
+              placeholder={"misitio.com\nlanding.misitio.com"}
+              className="mt-2 w-full max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs"
+            />
+            <div className="mt-1.5">
+              <Button size="sm" onClick={saveOrigins} disabled={!originsDirty || !!busy} loading={busy === "origins"}>
+                Guardar sitios
+              </Button>
+            </div>
+          </section>
+
+          <section aria-labelledby={`redirect-${item.id}`}>
+            <h3 id={`redirect-${item.id}`} className="text-sm font-semibold text-slate-900">
+              Después de enviar (opcional)
+            </h3>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Si tu formulario es un <code className="rounded bg-slate-100 px-1">&lt;form&gt;</code> HTML común, a dónde vuelve la persona (por ejemplo, tu página de
+              gracias). Sin esto, ve un mensaje de agradecimiento de Nodo.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Input
+                value={redirect}
+                onChange={(e) => setRedirect(e.target.value)}
+                placeholder="https://misitio.com/gracias"
+                aria-label="Página de agradecimiento"
+                className="h-8 w-80 max-w-full py-1 text-xs"
+              />
+              <Button size="sm" onClick={saveRedirect} disabled={!redirectDirty || !!busy} loading={busy === "redirect"}>
+                Guardar
+              </Button>
+            </div>
+          </section>
+
+          <section aria-labelledby={`mapping-${item.id}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 id={`mapping-${item.id}`} className="text-sm font-semibold text-slate-900">
+                  Campos del formulario
+                </h3>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  Nodo reconoce solo los campos comunes (nombre, email, teléfono, mensaje); lo demás va a la nota del lead. Acá podés elegir otro destino para cada campo.
+                </p>
+              </div>
+              <Button size="sm" variant="secondary" onClick={() => setMappingOpen((v) => !v)} aria-expanded={mappingOpen}>
+                {mappingOpen ? "Ocultar campos" : `Ver campos${(config.headers ?? []).length ? ` (${(config.headers ?? []).length})` : ""}`}
+              </Button>
+            </div>
+            {mappingOpen && <MappingEditor item={item} customFields={customFields} onSaved={onChanged} kind="form" />}
+          </section>
+        </div>
+      )}
+
+      <EventsPanel integration={item} />
+    </div>
+  );
+}
+
+function CodeBlock({ label, text, onCopy }: { label: string; text: string; onCopy: (text: string, what: string) => void }) {
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-medium text-slate-700">{label}</p>
+        <Button type="button" size="sm" variant="secondary" onClick={() => onCopy(text, "Código")}>
+          Copiar
+        </Button>
+      </div>
+      <pre className="mt-1 max-h-56 overflow-auto rounded-lg bg-surface p-3 font-mono text-[11px] leading-relaxed text-slate-700">{text}</pre>
+    </div>
+  );
+}
+
+function FormHelpModal({ reveal, onClose }: { reveal: FormReveal | null; onClose: () => void }) {
+  const toast = useToast();
+  const snippets = useMemo(() => (reveal ? buildFormSnippets(reveal.endpoint) : null), [reveal]);
+
+  async function copy(text: string, what: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(`${what} copiado`);
+    } catch {
+      toast.error("No se pudo copiar", "Seleccioná el texto y copialo a mano.");
+    }
+  }
+
+  return (
+    <Modal
+      open={!!reveal}
+      onClose={onClose}
+      title={reveal ? `Conectá «${reveal.name}»` : undefined}
+      description="Elegí cómo vas a enviar el formulario. Los campos se detectan solos: mandá una prueba y los vas a ver en «Configurar → Campos del formulario»."
+      maxWidth="max-w-2xl"
+    >
+      {reveal && snippets && (
+        <div className="space-y-5 text-sm">
+          <div>
+            <p className="text-xs font-medium text-slate-700">URL del formulario</p>
+            <div className="mt-1 flex gap-2">
+              <Input readOnly value={reveal.endpoint} aria-label="URL del formulario" className="h-8 py-1 font-mono text-xs" onFocus={(e) => e.currentTarget.select()} />
+              <Button type="button" size="sm" variant="secondary" onClick={() => copy(reveal.endpoint, "URL")}>
+                Copiar
+              </Button>
+            </div>
+          </div>
+
+          <section className="space-y-2">
+            <h3 className="font-semibold text-slate-900">Opción 1 · Constructor de sitios (WordPress, Elementor, Webflow, Wix, Tally…)</h3>
+            <p className="text-slate-600">
+              En los ajustes del formulario buscá <strong>Webhook</strong> (o «Enviar a una URL»), pegá la URL de arriba y dejá el método en <strong>POST</strong>. No hace
+              falta código ni secreto.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h3 className="font-semibold text-slate-900">Opción 2 · Formulario HTML</h3>
+            <p className="text-slate-600">Si tu formulario es HTML, apuntalo a la URL. Los nombres de los campos son libres: Nodo reconoce nombre, email, teléfono y mensaje.</p>
+            <CodeBlock label="HTML" text={snippets.html} onCopy={copy} />
+          </section>
+
+          <section className="space-y-2">
+            <h3 className="font-semibold text-slate-900">Opción 3 · JavaScript</h3>
+            <CodeBlock label="fetch" text={snippets.fetch} onCopy={copy} />
+            <p className="text-xs text-slate-500">
+              Si la respuesta trae <code className="rounded bg-slate-100 px-1">ok: false</code> con <code className="rounded bg-slate-100 px-1">details</code>, son los
+              datos que faltan o están mal (por ejemplo, un email inválido): mostráselos a la persona.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h3 className="font-semibold text-slate-900">Opción 4 · Desde un servidor</h3>
+            <p className="text-slate-600">
+              Para enviar desde tu backend usá el secreto como <code className="rounded bg-slate-100 px-1">Authorization: Bearer</code>. Funciona aunque hayas limitado
+              los sitios permitidos.
+            </p>
+            <CodeBlock label="curl" text={snippets.curl} onCopy={copy} />
+            {reveal.secret ? (
+              <div>
+                <p className="text-xs font-medium text-slate-700">Secreto (guardalo ahora: no se vuelve a mostrar)</p>
+                <div className="mt-1 flex gap-2">
+                  <Input readOnly value={reveal.secret} aria-label="Secreto" className="h-8 py-1 font-mono text-xs" onFocus={(e) => e.currentTarget.select()} />
+                  <Button type="button" size="sm" variant="secondary" onClick={() => copy(reveal.secret!, "Secreto")}>
+                    Copiar
+                  </Button>
+                </div>
+                <p className="mt-1 text-xs text-slate-500">Los formularios de tu sitio (opciones 1 a 3) no lo usan: nunca lo pongas en el código de una página.</p>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500">El secreto no se vuelve a mostrar. Si lo perdiste, usá «Regenerar secreto».</p>
+            )}
+          </section>
+
+          <div className="space-y-1 rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
+            <p>
+              <strong className="text-slate-800">Anti-spam:</strong> el campo oculto <code className="rounded bg-slate-100 px-1">_hp</code> tiene que quedar vacío; si un
+              robot lo completa, Nodo descarta el envío sin avisarle.
+            </p>
+            <p>
+              <strong className="text-slate-800">Página de origen:</strong> si mandás <code className="rounded bg-slate-100 px-1">_page</code> con la dirección de la
+              página, queda en el historial del lead junto con la campaña (utm) si la hay.
+            </p>
+          </div>
+
+          <div className="flex justify-end">
+            <Button type="button" onClick={onClose}>
+              {reveal.secret ? "Listo, ya lo guardé" : "Cerrar"}
+            </Button>
+          </div>
+        </div>
+      )}
+    </Modal>
   );
 }

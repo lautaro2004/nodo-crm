@@ -36,7 +36,8 @@ export type ActivityType =
   | "instagram_message"
   | "instagram_reply"
   | "sheets_submission"
-  | "scout_lead";
+  | "scout_lead"
+  | "web_form_submission";
 
 export interface CreateActivityInput {
   relatedType: RelatedType;

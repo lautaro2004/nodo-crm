@@ -8,12 +8,17 @@ import {
   instagramConfigPatchSchema,
   parseInstagramConfig,
   parseSheetsConfig,
+  parseWebFormConfig,
   sheetsConfigPatchSchema,
+  webFormConfigPatchSchema,
   type IntegrationType,
 } from "@/modules/integrations/config";
 import { leadCustomFields, retrySheetsEvent } from "@/modules/integrations/sheets";
 import { disconnectInstagram, retryInstagramEvent } from "@/modules/integrations/instagram";
 import { retryScoutEvent } from "@/modules/integrations/scout";
+import { retryWebFormEvent } from "@/modules/integrations/web-form";
+import { normalizeOrigin } from "@/modules/integrations/web-form-fields";
+import { safeWebUrl } from "@/lib/contact-links";
 
 // Gestión de integraciones desde la UI (Configuración → Integraciones).
 // Todo scopeado por businessId de la sesión; nunca devuelve secretos.
@@ -45,6 +50,11 @@ export function scoutEndpoint(id: string): string {
   return new URL(`/api/integrations/scout/${id}/ingest`, base).toString();
 }
 
+export function webFormEndpoint(id: string): string {
+  const base = process.env.BETTER_AUTH_URL || "http://localhost:3000";
+  return new URL(`/api/integrations/forms/${id}/submit`, base).toString();
+}
+
 export function sheetsEndpoint(id: string): string {
   const base = process.env.BETTER_AUTH_URL || "http://localhost:3000";
   return new URL(`/api/integrations/sheets/${id}/ingest`, base).toString();
@@ -53,7 +63,7 @@ export function sheetsEndpoint(id: string): string {
 type Row = Awaited<ReturnType<typeof prisma.leadIntegration.findFirst>> & {};
 
 function toView(i: NonNullable<Row>, stats: IntegrationView["stats"]): IntegrationView {
-  const config = i.type === "instagram" ? parseInstagramConfig(i.config) : parseSheetsConfig(i.config);
+  const config = i.type === "instagram" ? parseInstagramConfig(i.config) : i.type === "web_form" ? parseWebFormConfig(i.config) : parseSheetsConfig(i.config);
   return {
     id: i.id,
     type: i.type as IntegrationType,
@@ -68,7 +78,8 @@ function toView(i: NonNullable<Row>, stats: IntegrationView["stats"]): Integrati
     lastErrorAt: i.lastErrorAt?.toISOString() ?? null,
     lastError: i.lastError,
     hasSecret: !!i.secretEnc,
-    endpoint: i.type === "google_sheets" ? sheetsEndpoint(i.id) : i.type === "kodexa_scout" ? scoutEndpoint(i.id) : null,
+    endpoint:
+      i.type === "google_sheets" ? sheetsEndpoint(i.id) : i.type === "kodexa_scout" ? scoutEndpoint(i.id) : i.type === "web_form" ? webFormEndpoint(i.id) : null,
     createdAt: i.createdAt.toISOString(),
     stats,
   };
@@ -142,10 +153,32 @@ export async function createScoutIntegration(businessId: string, userId: string,
   return { id: integration.id, secret, endpoint: scoutEndpoint(integration.id) };
 }
 
+export const MAX_WEB_FORM_INTEGRATIONS = 20;
+
+/**
+ * Crea la conexión de un formulario web (un sitio o landing). Queda activa de
+ * inmediato: el mapeo se deduce por nombre de campo y se puede ajustar después.
+ * El secreto (opcional, para envíos desde un servidor) se devuelve UNA sola vez.
+ */
+export async function createWebFormIntegration(businessId: string, userId: string, name: string) {
+  if (!isEncryptionConfigured()) throw new Error("encryption_not_configured");
+  const count = await prisma.leadIntegration.count({ where: { businessId, type: "web_form" } });
+  if (count >= MAX_WEB_FORM_INTEGRATIONS) throw new Error("too_many_integrations");
+  const integration = await prisma.leadIntegration.create({
+    data: { businessId, type: "web_form", name, status: "pending", connectedById: userId, config: parseWebFormConfig({}) },
+  });
+  const secret = newSecret();
+  await prisma.leadIntegration.update({
+    where: { id: integration.id },
+    data: { secretEnc: sealSecret(secret, integrationAad(businessId, integration.id)), status: "active" },
+  });
+  return { id: integration.id, secret, endpoint: webFormEndpoint(integration.id) };
+}
+
 /** Rota el secreto: el anterior deja de funcionar en el acto. */
 export async function rotateSheetsSecret(businessId: string, id: string) {
   const integration = await getOwned(businessId, id);
-  if (integration.type !== "google_sheets" && integration.type !== "kodexa_scout") throw new Error("invalid_input");
+  if (integration.type !== "google_sheets" && integration.type !== "kodexa_scout" && integration.type !== "web_form") throw new Error("invalid_input");
   const secret = newSecret();
   await prisma.leadIntegration.update({ where: { id }, data: { secretEnc: sealSecret(secret, integrationAad(businessId, id)) } });
   return { secret };
@@ -172,6 +205,33 @@ export async function updateIntegration(
         if (target.startsWith("cf:") && !cfIds.has(target.slice(3))) throw new Error("invalid_config");
       }
       nextConfig = { ...parseSheetsConfig(integration.config), ...parsed.data };
+    } else if (integration.type === "web_form") {
+      const parsed = webFormConfigPatchSchema.safeParse(patch.config);
+      if (!parsed.success) throw new Error("invalid_config");
+      const next = { ...parseWebFormConfig(integration.config), ...parsed.data };
+      // Campos personalizados y etiquetas: solo los de ESTE negocio.
+      const cfIds = new Set((await leadCustomFields(businessId)).map((f) => f.id));
+      for (const target of [...Object.values(parsed.data.mapping ?? {}), ...(parsed.data.required ?? [])]) {
+        if (target.startsWith("cf:") && !cfIds.has(target.slice(3))) throw new Error("invalid_config");
+      }
+      if (parsed.data.tagIds) {
+        const unique = Array.from(new Set(parsed.data.tagIds));
+        const found = await prisma.tag.count({ where: { id: { in: unique }, businessId } });
+        if (found !== unique.length) throw new Error("invalid_config");
+        next.tagIds = unique;
+      }
+      if (parsed.data.allowedOrigins) {
+        const origins = parsed.data.allowedOrigins.map((o) => normalizeOrigin(o));
+        if (origins.some((o) => !o)) throw new Error("invalid_config");
+        next.allowedOrigins = Array.from(new Set(origins as string[]));
+      }
+      if (parsed.data.redirectUrl !== undefined) {
+        const raw = parsed.data.redirectUrl?.trim();
+        const safe = raw ? safeWebUrl(raw) : null;
+        if (raw && !safe) throw new Error("invalid_config");
+        next.redirectUrl = safe;
+      }
+      nextConfig = next;
     } else if (integration.type === "kodexa_scout") {
       throw new Error("invalid_config");
     } else {
@@ -234,6 +294,10 @@ export async function retryEvent(businessId: string, eventId: string) {
   if (integration.type === "kodexa_scout") {
     const r = await retryScoutEvent(integration, event);
     return { status: r.status, error: r.error ?? null };
+  }
+  if (integration.type === "web_form") {
+    const r = await retryWebFormEvent(integration, event);
+    return { status: r.status, error: r.errors?.join(" · ") ?? null };
   }
   if (integration.type === "google_sheets") {
     const r = await retrySheetsEvent(integration, event);
