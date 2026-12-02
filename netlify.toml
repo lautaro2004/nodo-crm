@@ -1,0 +1,5 @@
+# BETTER_AUTH_URL es la URL pública del sitio (no un secreto): aparece en el HTML
+# prerenderizado y el escaneo de secretos de Netlify cortaba el deploy por eso.
+# Solo se omite esta clave; el resto de las variables se siguen escaneando.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "BETTER_AUTH_URL"
