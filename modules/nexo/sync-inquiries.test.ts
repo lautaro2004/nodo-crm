@@ -117,7 +117,7 @@ describe("syncLeadsFromNexoInquiries", () => {
     expect(result).toEqual({ created: 0, skipped: 1, total: 1 });
   });
 
-  it("no duplica: salta las consultas que Nexo ya envió a Nodo", async () => {
+  it("no duplica: salta las consultas que Elio ya envió a Nodo", async () => {
     listNexoInquiries.mockResolvedValue([{ ...INQUIRY, nodoLeadId: "lead_9" }]);
     leadFindUnique.mockResolvedValue(null);
     expect(await syncLeadsFromNexoInquiries("biz_A")).toEqual({ created: 0, skipped: 1, total: 1 });

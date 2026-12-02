@@ -5,7 +5,7 @@ import { INVITATION_TTL_DAYS, hashInvitationToken, newInvitationToken } from "@/
 import { applyInvitationAccess, removeMemberAccessData } from "@/modules/access/service";
 import { assertCrmSeatAvailable } from "@/modules/billing/seats";
 
-// Equipo de un negocio — compartido por Nodo y Nexo (public.Membership).
+// Equipo de un negocio — compartido por Nodo y Elio (public.Membership).
 // Lo que se cambia acá vale para los dos productos: quitar a alguien lo
 // saca de ambos; `products` decide a cuál entra.
 //
@@ -15,7 +15,7 @@ import { assertCrmSeatAvailable } from "@/modules/billing/seats";
 //   admin ni al dueño; nadie se modifica a sí mismo).
 // - Solo se asignan roles por debajo del propio; "owner" nunca se asigna.
 // - Productos ofrecibles = los que el negocio tiene: Nodo (Workspace) y
-//   Nexo (nexo.Subscription). Siempre al menos uno.
+//   Elio (nexo.Subscription). Siempre al menos uno.
 // - Un usuario pertenece a un solo negocio (decisión de producto): no se
 //   invita ni se acepta si ese email ya está en otro negocio.
 
@@ -135,7 +135,7 @@ export async function updateMember(
   });
 }
 
-// Quitar a alguien del negocio: pierde acceso a Nodo Y a Nexo. Sus
+// Quitar a alguien del negocio: pierde acceso a Nodo Y a Elio. Sus
 // registros del CRM quedan "Sin asignar" (aparecen en la vista "Sin
 // responsable") y se desconecta su Google en este negocio. No se borra
 // ningún dato del negocio.

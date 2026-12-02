@@ -30,7 +30,7 @@ interface Quote {
 }
 
 // Cambio de usuarios extra de una suscripción activa (solo el dueño). El
-// precio sale de Nexo (cotización); acá solo se pide y se confirma.
+// precio sale de Elio (cotización); acá solo se pide y se confirma.
 export function ExtraUsersForm({ planId, interval, currentExtra, includedUsers, seatsInUse, extraUnitPrice, currency }: Props) {
   const router = useRouter();
   const [extra, setExtra] = React.useState(currentExtra);

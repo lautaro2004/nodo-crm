@@ -1,6 +1,6 @@
-// Cliente de la API interna de facturación de Nexo (Nexo es dueño del cobro:
+// Cliente de la API interna de facturación de Elio (Elio es dueño del cobro:
 // Mercado Pago, suscripciones, webhooks). Nodo nunca habla con Mercado Pago
-// para cobrar ni crea suscripciones: le pide a Nexo, autenticado con el
+// para cobrar ni crea suscripciones: le pide a Elio, autenticado con el
 // secreto compartido NODO_BILLING_SECRET. Solo servidor.
 export interface NexoCall {
   status: number;
@@ -24,7 +24,7 @@ export async function callNexoBilling(path: "quote" | "checkout" | "extra-users"
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     return { status: res.status, data };
   } catch (error) {
-    console.error(`[billing] No se pudo contactar a Nexo (${path}):`, error instanceof Error ? error.message : error);
+    console.error(`[billing] No se pudo contactar a Elio (${path}):`, error instanceof Error ? error.message : error);
     return { status: 502, data: { error: "NEXO_UNREACHABLE", message: "No pudimos comunicarnos con el servicio de cobro. Probá de nuevo en unos minutos." } };
   }
 }

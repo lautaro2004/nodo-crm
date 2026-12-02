@@ -122,7 +122,7 @@ const STEPS: { id: Step; label: string }[] = [
   { id: 3, label: "Pago" },
 ];
 
-// Contratación de Nodo (solo el dueño). El cobro lo hace Nexo: acá se arma el
+// Contratación de Nodo (solo el dueño). El cobro lo hace Elio: acá se arma el
 // token de tarjeta con Mercado Pago y se manda a /api/billing/checkout.
 export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: CrmPlanOption[]; nexoPlans?: NexoPlanOption[]; comboPct?: number }) {
   const router = useRouter();
@@ -131,7 +131,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
   const plan = plans.find((p) => p.id === planId) ?? plans[0];
   const [interval, setInterval] = React.useState<Interval>(plan?.monthlyPrice !== null ? "month" : "year");
   const [extraUsers, setExtraUsers] = React.useState(0);
-  // Combo: plan de Nexo a sumar ("" = solo Nodo).
+  // Combo: plan de Elio a sumar ("" = solo Nodo).
   const [withNexo, setWithNexo] = React.useState("");
   const [quote, setQuote] = React.useState<Quote | null>(null);
   const [quoteAt, setQuoteAt] = React.useState<Date | null>(null);
@@ -261,7 +261,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
         <Row label="Plan" value={plan.name} />
         <Row label="Usuarios incluidos" value={String(plan.users)} />
         {extraUsers > 0 && <Row label="Usuarios adicionales" value={`${extraUsers}${extraUnit ? ` × ${listMoney(extraUnit, plan.currency)}` : ""}`} />}
-        {nexoPlan && <Row label="Nexo" value={nexoPlan.name} />}
+        {nexoPlan && <Row label="Elio" value={nexoPlan.name} />}
         <Row label="Facturación" value={intervalLabel} />
       </dl>
       <div className="mt-3 border-t border-slate-200 pt-3 text-sm">
@@ -429,7 +429,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
                     {p.trialDays ? (
                       <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">{p.trialDays} días de prueba</span>
                     ) : null}
-                    {p.includesNexo && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">Incluye Nexo</span>}
+                    {p.includesNexo && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">Incluye Elio</span>}
                     {pExtra !== null && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">Usuario extra {listMoney(pExtra, p.currency)}</span>}
                   </span>
                 </button>
@@ -459,7 +459,7 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
         <section key="step-2" className="nodo-step space-y-5">
           <div>
             <h2 className="display text-[22px] font-bold text-slate-900">Armá tu contratación.</h2>
-            <p className="mt-1 text-sm text-slate-500">Sumá usuarios o Nexo y revisá el resumen antes de pagar.</p>
+            <p className="mt-1 text-sm text-slate-500">Sumá usuarios o Elio y revisá el resumen antes de pagar.</p>
           </div>
 
           <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
@@ -505,12 +505,12 @@ export function CheckoutPanel({ plans, nexoPlans = [], comboPct = 0 }: { plans: 
 
               {nexoPlans.length > 0 && (
                 <fieldset className="rounded-2xl border border-slate-200 bg-surface p-4">
-                  <legend className="sr-only">Sumar Nexo</legend>
-                  <p className="text-sm font-semibold text-slate-900">Sumar Nexo</p>
+                  <legend className="sr-only">Sumar Elio</legend>
+                  <p className="text-sm font-semibold text-slate-900">Sumar Elio</p>
                   <p className="text-xs text-slate-500">
-                    {comboPct > 0 ? `Contratá los dos juntos y obtené ${comboPct}% de descuento sobre la suma de ambos planes.` : "Contratá Nodo junto con Nexo."}
+                    {comboPct > 0 ? `Contratá los dos juntos y obtené ${comboPct}% de descuento sobre la suma de ambos planes.` : "Contratá Nodo junto con Elio."}
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Plan de Nexo">
+                  <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Plan de Elio">
                     {[{ id: "", name: "Solo Nodo" }, ...nexoPlans.map((p) => ({ id: p.id, name: p.name }))].map((opt) => {
                       const selected = withNexo === opt.id;
                       return (

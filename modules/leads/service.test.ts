@@ -118,7 +118,7 @@ describe("validaciones de integridad", () => {
     expect(leadUpdate).not.toHaveBeenCalled();
   });
 
-  it("'new' siempre es válido aunque no esté configurado (default + sync de Nexo)", async () => {
+  it("'new' siempre es válido aunque no esté configurado (default + sync de Elio)", async () => {
     statusDefFindFirst.mockResolvedValue(null);
     leadCreate.mockResolvedValue({ id: "lead_1" });
     await createLead("biz_1", { name: "X", status: "new" });

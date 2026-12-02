@@ -10,8 +10,8 @@ const BY_CODE: Record<string, string> = {
   INVALID_PASSWORD: "El email o la contraseña no son correctos.",
   INVALID_EMAIL: "Ingresá un email válido.",
   USER_NOT_FOUND: "El email o la contraseña no son correctos.",
-  USER_ALREADY_EXISTS: "Ya existe una cuenta con ese email. Iniciá sesión (es la misma cuenta de Nexo).",
-  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "Ya existe una cuenta con ese email. Iniciá sesión (es la misma cuenta de Nexo).",
+  USER_ALREADY_EXISTS: "Ya existe una cuenta con ese email. Iniciá sesión (es la misma cuenta de Elio).",
+  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "Ya existe una cuenta con ese email. Iniciá sesión (es la misma cuenta de Elio).",
   PASSWORD_TOO_SHORT: "La contraseña tiene que tener al menos 8 caracteres.",
   PASSWORD_TOO_LONG: "La contraseña es demasiado larga.",
   EMAIL_NOT_VERIFIED: "Tenés que verificar tu email antes de iniciar sesión.",
@@ -50,7 +50,7 @@ export function validateAuthFields(
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Ese email no parece válido.";
   if (!fields.password) errors.password = "Ingresá tu contraseña.";
   // El mínimo solo se exige al crear la cuenta: en el login no se le
-  // bloquea el acceso a quien tenga una contraseña previa (cuenta de Nexo).
+  // bloquea el acceso a quien tenga una contraseña previa (cuenta de Elio).
   else if (mode === "registro" && fields.password.length < 8) errors.password = "Usá al menos 8 caracteres.";
   return errors;
 }

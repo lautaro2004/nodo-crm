@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { syncLeadsFromNexoForAllWorkspaces } from "@/modules/nexo/sync-leads";
 
-// Sincronización automática Nexo → Nodo (turnos y consultas, incluidas las
+// Sincronización automática Elio → Nodo (turnos y consultas, incluidas las
 // detectadas por WhatsApp). Mismo patrón que los demás app/api/cron/*:
 // invocado por un scheduler externo (ver .github/workflows/sync-nexo-leads.yml),
 // protegido con CRON_SECRET — sin la variable, inutilizable en vez de

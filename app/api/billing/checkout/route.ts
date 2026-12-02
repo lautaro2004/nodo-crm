@@ -9,12 +9,12 @@ const bodySchema = z.object({
   cardTokenId: z.string().min(1),
   interval: z.enum(["month", "year"]).optional(),
   extraUsers: z.coerce.number().int().min(0).max(500).optional(),
-  // Combo: plan de Nexo a sumar (descuento sobre la suma de ambos).
+  // Combo: plan de Elio a sumar (descuento sobre la suma de ambos).
   withNexoPlanId: z.string().min(1).optional(),
 });
 
 // Contratación desde Nodo. userId y email salen de la sesión; businessId,
-// precio y monto NO se aceptan del cliente: Nexo los resuelve y valida. El
+// precio y monto NO se aceptan del cliente: Elio los resuelve y valida. El
 // token de tarjeta lo generó Mercado Pago en el navegador (nunca pasa una
 // tarjeta cruda por acá) y no se registra en ningún log.
 export async function POST(request: Request) {

@@ -29,8 +29,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 // Suscripción de Nodo. Visible para dueño y administradores; solo el dueño
-// puede contratar. El cobro, los precios y el estado los maneja Nexo: esta
-// pantalla únicamente los muestra y le pide a Nexo el checkout.
+// puede contratar. El cobro, los precios y el estado los maneja Elio: esta
+// pantalla únicamente los muestra y le pide a Elio el checkout.
 export default async function SubscriptionPage() {
   const ctx = await resolveWorkspaceContext();
   if (ctx.status !== "ok") return null;
@@ -149,7 +149,7 @@ export default async function SubscriptionPage() {
             )}
             {overview.crmPlanId && (
               <div className="mt-4 border-t border-slate-100 pt-4">
-                <h2 className="mb-2 text-sm font-semibold text-slate-900">Cambiar de plan{nexoPlans.length > 0 ? " o sumar Nexo" : ""}</h2>
+                <h2 className="mb-2 text-sm font-semibold text-slate-900">Cambiar de plan{nexoPlans.length > 0 ? " o sumar Elio" : ""}</h2>
                 <PlanChangeForm
                   plans={plans}
                   nexoPlans={nexoPlans}

@@ -28,7 +28,7 @@ export function AcceptInvitation({ token, mode, email, nodoAccess = true }: { to
       return;
     }
     if (!nodoAccess) {
-      // Solo se le dio acceso a Nexo: no tiene nada que hacer en Nodo.
+      // Solo se le dio acceso a Elio: no tiene nada que hacer en Nodo.
       setLoading(false);
       setDone(true);
       return;
@@ -47,7 +47,7 @@ export function AcceptInvitation({ token, mode, email, nodoAccess = true }: { to
   if (done) {
     return (
       <p className="mt-5 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-900 ring-1 ring-emerald-200" role="status">
-        ¡Listo! Ya sos parte del equipo. Entrá a Nexo con este mismo email y contraseña.
+        ¡Listo! Ya sos parte del equipo. Entrá a Elio con este mismo email y contraseña.
       </p>
     );
   }

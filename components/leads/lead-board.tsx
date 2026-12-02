@@ -91,7 +91,7 @@ export function LeadBoard({ statuses, leads }: { statuses: StatusOption[]; leads
               </span>
               {l.source?.startsWith("nexo_") && (
                 <span className="shrink-0 rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold text-brand-800 ring-1 ring-inset ring-brand-200">
-                  Nexo
+                  Elio
                 </span>
               )}
             </div>

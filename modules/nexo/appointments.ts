@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 // (mirror de nexo.Appointment, ver prisma/schema.prisma) — el resto de la
 // aplicación consume exclusivamente el tipo `NexoAppointment` de acá
 // abajo, nunca el tipo generado por Prisma. Esto es lo que impide que el
-// modelo de Nexo se "filtre" por toda la app (ver
+// modelo de Elio se "filtre" por toda la app (ver
 // docs/architecture/crm-fase4-nexo-leads.md, "Capa de integración").
 //
 // Contrato: solo lectura. Ninguna función de este archivo escribe en
@@ -51,9 +51,9 @@ function toDomain(row: {
 
 // Todos los turnos de ESTE negocio — no hay forma de distinguir a nivel de
 // dato un turno originado por un cliente real de uno cargado a mano por el
-// dueño desde el dashboard de Nexo (Appointment no persiste esa
+// dueño desde el dashboard de Elio (Appointment no persiste esa
 // distinción — ver auditoría en crm-fase4-nexo-leads.md). Se documenta
-// como limitación conocida, no se resuelve modificando Nexo en esta fase.
+// como limitación conocida, no se resuelve modificando Elio en esta fase.
 // `since`: solo turnos creados desde esa fecha — lo usa la sincronización
 // automática (cron) para no recorrer todo el historial en cada corrida. El
 // botón manual no lo pasa y sigue revisando todo.

@@ -9,7 +9,7 @@ import { MenuIcon, XIcon } from "@/components/ui/icons";
 const LINKS = [
   { href: "#producto", label: "Producto" },
   { href: "#como-funciona", label: "Cómo funciona" },
-  { href: "#nexo", label: "Con Nexo" },
+  { href: "#nexo", label: "Con Elio" },
   { href: "#planes", label: "Planes" },
 ];
 

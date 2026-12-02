@@ -74,7 +74,7 @@ export async function createActivity(businessId: string, input: CreateActivityIn
 
 // "Seguimiento real" de un lead: interacción registrada POR UNA PERSONA
 // (ownerId presente). Abrir la ficha no genera actividad, y los eventos
-// automáticos ("Lead creado", sync de Nexo, cambios de estado/etapa,
+// automáticos ("Lead creado", sync de Elio, cambios de estado/etapa,
 // asignaciones) no cuentan. Misma definición que usa el backfill de la
 // migración 20261017090000_views_automations.
 export const FOLLOW_UP_TYPES: ActivityType[] = ["call", "email", "meeting", "note", "comment", "event_completed"];

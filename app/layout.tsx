@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/ui/app-providers";
 
-// Misma tipografía que Nexo (Geist) — consistencia de marca entre los
+// Misma tipografía que Elio (Geist) — consistencia de marca entre los
 // productos de Kodexa, sin necesidad de compartir código entre repos.
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });

@@ -18,7 +18,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Nodo — el CRM de Kodexa",
-  description: "Leads, contactos, oportunidades y el seguimiento de tu equipo en un solo lugar. Conectado con Nexo.",
+  description: "Leads, contactos, oportunidades y el seguimiento de tu equipo en un solo lugar. Conectado con Elio.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Nodo — el CRM de Kodexa",

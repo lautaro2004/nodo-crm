@@ -1,5 +1,5 @@
-// ── Acceso por producto según la suscripción (Nexo + Nodo) ────────────────
-// Función PURA (sin Prisma ni I/O): la usan el servidor de Nexo, sus tests y
+// ── Acceso por producto según la suscripción (Elio + Nodo) ────────────────
+// Función PURA (sin Prisma ni I/O): la usan el servidor de Elio, sus tests y
 // —copiada tal cual, con los mismos tests— Nodo (crm/lib/billing-access.ts),
 // que no puede importar código de este repo. Si cambia acá, cambia allá.
 // Ver docs/architecture/facturacion-nexo-nodo.md.
@@ -21,7 +21,7 @@
 export const PRODUCTS = ["nexo", "crm"] as const;
 export type Product = (typeof PRODUCTS)[number];
 
-export const PRODUCT_LABELS: Record<Product, string> = { nexo: "Nexo", crm: "Nodo" };
+export const PRODUCT_LABELS: Record<Product, string> = { nexo: "Elio", crm: "Nodo" };
 
 export const GRACE_DAYS = 7;
 export const RENEWAL_TOLERANCE_DAYS = 3;
@@ -98,7 +98,7 @@ export function resolveProductAccess(sub: AccessSubscription | null, product: Pr
 }
 
 // ── Qué pasa al quedar "blocked", según el producto ─────────────────────
-// - Nexo: NO se bloquea. Pasa al plan gratuito (Agenda interna) como acceso
+// - Elio: NO se bloquea. Pasa al plan gratuito (Agenda interna) como acceso
 //   EFECTIVO: el plan contratado, la configuración y los datos quedan
 //   intactos y vuelven solos cuando se regulariza o se contrata de nuevo un
 //   plan que los incluya (ver nexoPlan en modules/billing/subscription.ts).

@@ -1,7 +1,7 @@
 import { resolveWorkspaceContext } from "@/lib/workspace";
 import type { GoogleScope } from "./connection";
 
-// ESPECÍFICO DE NODO (Nexo tiene su propia versión basada en la sesión de
+// ESPECÍFICO DE NODO (Elio tiene su propia versión basada en la sesión de
 // Better Auth): usuario + negocio salen de resolveWorkspaceContext(), el único
 // punto de verdad multi-tenant del CRM. Nunca desde datos del cliente.
 

@@ -43,7 +43,7 @@ type Stats = Record<string, { total: number; errors: number; blocked: number; la
 type RuleType = "assign_lead" | "lead_unattended" | "lead_status_change";
 
 const TYPE_INFO: Record<RuleType, { title: string; hint: string }> = {
-  assign_lead: { title: "Asignar leads nuevos", hint: "Reparte automáticamente los leads que entran sin responsable (manuales, importados o de Nexo)." },
+  assign_lead: { title: "Asignar leads nuevos", hint: "Reparte automáticamente los leads que entran sin responsable (manuales, importados o de Elio)." },
   lead_unattended: { title: "Alertar leads sin atención", hint: "Avisa si un lead sigue sin llamada, email, reunión o nota registrada después de N horas. Abrir la ficha no cuenta." },
   lead_status_change: { title: "Acciones por cambio de estado", hint: "Al pasar un lead a un estado: asignar, crear una tarea o avisar al responsable." },
 };

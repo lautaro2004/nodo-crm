@@ -53,7 +53,7 @@ describe("computeCrmBillingState / isCrmBlocked", () => {
     expect(isCrmBlocked({ ...state, mode: "on" })).toBe(true);
     expect(isCrmBlocked({ ...state, mode: "report" })).toBe(false);
   });
-  it("un plan solo de Nexo no habilita Nodo", async () => {
+  it("un plan solo de Elio no habilita Nodo", async () => {
     findUnique.mockResolvedValue(sub({}, { products: ["nexo"], crmMaxUsers: null }));
     const state = await computeCrmBillingState("b1", now);
     expect(state.access).toMatchObject({ access: "blocked", reason: "not_in_plan" });

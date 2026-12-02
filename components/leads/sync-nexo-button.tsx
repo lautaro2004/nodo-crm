@@ -22,14 +22,14 @@ export function SyncNexoButton() {
       return;
     }
     const data = await res.json();
-    setResult(`${data.created} lead${data.created === 1 ? "" : "s"} nuevo${data.created === 1 ? "" : "s"} desde Nexo.`);
+    setResult(`${data.created} lead${data.created === 1 ? "" : "s"} nuevo${data.created === 1 ? "" : "s"} desde Elio.`);
     router.refresh();
   }
 
   return (
     <div className="flex items-center gap-2">
       <Button type="button" variant="secondary" onClick={sync} disabled={loading}>
-        {loading ? "Sincronizando…" : "Sincronizar con Nexo"}
+        {loading ? "Sincronizando…" : "Sincronizar con Elio"}
       </Button>
       {result && <span className="text-xs text-slate-500">{result}</span>}
     </div>

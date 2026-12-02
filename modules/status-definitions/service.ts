@@ -60,7 +60,7 @@ export async function updateStatusDefinition(
 }
 
 // Claves que el propio sistema escribe sin pasar por la configuración
-// (default de createLead, sincronización con Nexo, archivar empresa,
+// (default de createLead, sincronización con Elio, archivar empresa,
 // conversión) — siempre válidas aunque el Workspace no las haya definido.
 const BUILTIN_STATUS_KEYS: Record<StatusEntityType, string[]> = {
   lead: ["new", "converted"],

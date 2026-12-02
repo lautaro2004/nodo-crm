@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { callNexoBilling } from "@/lib/nexo-billing";
 import { resolveBillingActor } from "@/modules/billing/actor";
 
-// Baja de la suscripción (solo el dueño). userId sale de la sesión; Nexo
+// Baja de la suscripción (solo el dueño). userId sale de la sesión; Elio
 // cancela el débito en Mercado Pago y refleja el estado.
 export async function POST() {
   const actor = await resolveBillingActor();

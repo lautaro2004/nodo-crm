@@ -10,7 +10,7 @@ const COLUMNS = [
     stage: "Nuevo",
     dot: "bg-sky-500",
     cards: [
-      { title: "Martina Gómez", meta: "WhatsApp · hace 2 min", tag: "Desde Nexo" },
+      { title: "Martina Gómez", meta: "WhatsApp · hace 2 min", tag: "Desde Elio" },
       { title: "Estudio Ruiz", meta: "Formulario web", tag: null },
     ],
   },
@@ -36,7 +36,7 @@ const COLUMNS = [
 
 // Integraciones que Nodo tiene hoy (sin logos de terceros ni clientes
 // inventados): texto en etiqueta monoespaciada.
-const CONNECTED = ["Nexo", "WhatsApp", "Google Sheets", "Google Calendar", "Excel / CSV"];
+const CONNECTED = ["Elio", "WhatsApp", "Google Sheets", "Google Calendar", "Excel / CSV"];
 
 function ChromeWaves({ className = "" }: { className?: string }) {
   return (
@@ -97,7 +97,7 @@ export function LandingHero() {
             <span className="text-brand-gradient">en un solo lugar.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-500 sm:text-lg">
-            Leads, contactos, oportunidades y el seguimiento de tu equipo, ordenados y a la vista. Las consultas y turnos que llegan por Nexo
+            Leads, contactos, oportunidades y el seguimiento de tu equipo, ordenados y a la vista. Las consultas y turnos que llegan por Elio
             entran solos como leads.
           </p>
           <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
@@ -128,7 +128,7 @@ export function LandingHero() {
             </span>
             <div>
               <p className="text-xs font-semibold text-slate-900">Nuevo lead desde WhatsApp</p>
-              <p className="text-[11px] text-slate-500">Nexo lo cargó en Nodo</p>
+              <p className="text-[11px] text-slate-500">Elio lo cargó en Nodo</p>
             </div>
           </div>
 

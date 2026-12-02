@@ -39,7 +39,7 @@ const MESSAGES: Record<string, string> = {
   already_member: "Esa persona ya es parte del equipo.",
   seat_limit_reached: "Tu plan no tiene más lugares para usuarios de Nodo. Sumá usuarios extra o cambiá de plan.",
   email_in_other_business: "Ese email ya pertenece a otro negocio. Por ahora cada usuario puede estar en un solo negocio: pedile que use otro email.",
-  products_required: "Elegí al menos un producto (Nodo o Nexo).",
+  products_required: "Elegí al menos un producto (Nodo o Elio).",
   product_not_available: "El negocio no tiene ese producto activo.",
   invitation_invalid: "El link de invitación no es válido.",
   invitation_expired: "La invitación venció. Pedí que te la vuelvan a enviar.",

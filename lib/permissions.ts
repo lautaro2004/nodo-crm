@@ -1,5 +1,5 @@
-// Roles del equipo (compartidos con Nexo: public.Membership.role).
-//   owner  — todo, incluido el equipo completo y (en Nexo) la facturación.
+// Roles del equipo (compartidos con Elio: public.Membership.role).
+//   owner  — todo, incluido el equipo completo y (en Elio) la facturación.
 //   admin  — configuración del CRM, automatizaciones y equipo (miembros).
 //   member — operación diaria: leads, oportunidades, empresas, contactos,
 //            tareas, calendario. No configura, no importa, no borra.
@@ -8,7 +8,7 @@ export const ROLES: Role[] = ["owner", "admin", "member"];
 
 export const ROLE_LABELS: Record<Role, string> = { owner: "Dueño", admin: "Administrador", member: "Miembro" };
 export const ROLE_HINTS: Record<Role, string> = {
-  owner: "Todo, incluida la facturación de Nexo.",
+  owner: "Todo, incluida la facturación de Elio.",
   admin: "Configura Nodo, automatizaciones y gestiona miembros.",
   member: "Trabaja con leads, oportunidades, tareas y calendario.",
 };
@@ -36,4 +36,4 @@ export function assignableRoles(actorRole: string): Role[] {
 // Productos del ecosistema Kodexa que comparten identidad y equipo.
 export const PRODUCTS = ["crm", "nexo"] as const;
 export type Product = (typeof PRODUCTS)[number];
-export const PRODUCT_LABELS: Record<Product, string> = { crm: "Nodo (CRM)", nexo: "Nexo" };
+export const PRODUCT_LABELS: Record<Product, string> = { crm: "Nodo (CRM)", nexo: "Elio" };

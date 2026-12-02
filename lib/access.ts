@@ -12,7 +12,7 @@
 //
 // La gestión del EQUIPO (invitar, cambiar rol de equipo, quitar miembros,
 // equipos y permisos) sigue siendo de dueño/administrador del negocio
-// (public.Membership.role, compartido con Nexo) — no es delegable acá
+// (public.Membership.role, compartido con Elio) — no es delegable acá
 // para que nadie pueda darse más permisos a sí mismo.
 //
 // Un rol define los permisos por defecto; cada persona puede tener

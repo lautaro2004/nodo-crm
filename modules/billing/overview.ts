@@ -3,13 +3,13 @@ import { loadCrmBillingState, type CrmBillingState } from "@/modules/billing/acc
 import { crmSeatUsage } from "@/modules/billing/seats";
 
 // Resumen de la suscripción para la pantalla del dueño/administrador. Solo
-// lectura: lo escribe Nexo (checkout, webhooks, superadmin).
+// lectura: lo escribe Elio (checkout, webhooks, superadmin).
 export interface SubscriptionOverview {
   state: CrmBillingState;
   status: string | null;
   provider: string | null;
   planId: string | null;
-  /** Si el plan actual es un combo: el plan de Nodo y el de Nexo que lo componen. */
+  /** Si el plan actual es un combo: el plan de Nodo y el de Elio que lo componen. */
   crmPlanId: string | null;
   nexoPlanId: string | null;
   isCombo: boolean;

@@ -5,8 +5,8 @@ import { z } from "zod";
 import { safeErrorMessage } from "@/modules/integrations/ingest";
 import { ingestNexoInquiry } from "@/modules/nexo/ingest-inquiry";
 
-// Llamada servidor a servidor desde Nexo cuando se guarda una consulta o un
-// interesado del asistente (ver en Nexo modules/inquiries/nodo-sync.ts).
+// Llamada servidor a servidor desde Elio cuando se guarda una consulta o un
+// interesado del asistente (ver en Elio modules/inquiries/nodo-sync.ts).
 // - Autenticación: secreto compartido NEXO_NODO_SYNC_SECRET (mismo valor en
 //   ambos sitios), comparado en tiempo constante.
 // - El body trae solo ids: los datos se leen de nexo.Inquiry, filtrando por

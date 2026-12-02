@@ -15,7 +15,7 @@ export interface SyncLeadsResult {
   total: number;
 }
 
-// Sincronización Nexo -> Nodo: crear un crm.Lead por cada nexo.Appointment
+// Sincronización Elio -> Nodo: crear un crm.Lead por cada nexo.Appointment
 // de este negocio que todavía no tenga uno. Ver
 // docs/architecture/crm-fase4-nexo-leads.md para el razonamiento completo
 // de cada decisión de abajo — resumen:
@@ -29,7 +29,7 @@ export interface SyncLeadsResult {
 // - CANCELACIÓN: esta función es CREATE-ONLY. Si el Lead ya existe, no se
 //   toca (ni status, ni datos de contacto) — nunca pisa una decisión que
 //   ya tomó un usuario del CRM sobre ese Lead. El estado actual del turno
-//   en Nexo (cancelado, reprogramado, lo que sea) se ve siempre en vivo
+//   en Elio (cancelado, reprogramado, lo que sea) se ve siempre en vivo
 //   en el detalle del Lead (ver getNexoAppointment), nunca se sincroniza
 //   ni se cachea en la fila del Lead.
 // - CLIENTE YA EXISTENTE: no se intenta deduplicar por teléfono/email
@@ -37,8 +37,8 @@ export interface SyncLeadsResult {
 //   propio. Deduplicar por cliente es la conversión Lead->Contact
 //   explícitamente pospuesta (ver Fase 3 y el pedido de esta fase).
 // - DATOS INCOMPLETOS: Appointment.customerName/customerPhone son NOT
-//   NULL en Nexo — nunca llegan vacíos acá. No hay email disponible (no
-//   existe en el modelo de Nexo, confirmado por auditoría) — el Lead
+//   NULL en Elio — nunca llegan vacíos acá. No hay email disponible (no
+//   existe en el modelo de Elio, confirmado por auditoría) — el Lead
 //   sincronizado siempre queda con email: null.
 export interface SyncOptions {
   // Ver listNexoAppointments: solo registros creados desde esta fecha.
@@ -86,7 +86,7 @@ export async function syncLeadsFromNexoAppointments(businessId: string, options:
       relatedType: "lead",
       relatedId: lead.id,
       type: "note",
-      body: `Lead creado desde una reserva en Nexo (${appointment.serviceName}, ${appointment.date} ${appointment.startTime})`,
+      body: `Lead creado desde una reserva en Elio (${appointment.serviceName}, ${appointment.date} ${appointment.startTime})`,
     });
     await runLeadCreatedAutomations(businessId, lead.id);
     await emitCreated(businessId, "lead", lead.id);
@@ -116,7 +116,7 @@ export async function syncLeadsFromNexoInquiries(businessId: string, options: Sy
       where: { businessId_source_sourceRef: { businessId, source: INQUIRY_SOURCE, sourceRef: inquiry.id } },
     });
 
-    // Ya enviada por Nexo al momento de guardarse (ver
+    // Ya enviada por Elio al momento de guardarse (ver
     // app/api/internal/nexo-inquiry), o ya hay un lead con ese email /
     // teléfono: no se duplica. Sigue siendo create-only: no se agrega
     // actividad en cada sincronización.
@@ -157,7 +157,7 @@ export interface SyncNexoResult extends SyncLeadsResult {
   inquiries: SyncLeadsResult;
 }
 
-// Única acción de usuario ("Sincronizar con Nexo"): corre ambas fuentes y
+// Única acción de usuario ("Sincronizar con Elio"): corre ambas fuentes y
 // devuelve los totales combinados más el desglose.
 export async function syncLeadsFromNexo(businessId: string, options: SyncOptions = {}): Promise<SyncNexoResult> {
   const appointments = await syncLeadsFromNexoAppointments(businessId, options);
@@ -184,8 +184,8 @@ export interface SyncAllResult {
 }
 
 // Sincronización automática para TODOS los negocios con Nodo (los que tienen
-// crm.Workspace). Un negocio que solo usa Nexo no tiene Workspace y nunca
-// entra acá: sus consultas quedan solo en Nexo → Consultas. Un error en un
+// crm.Workspace). Un negocio que solo usa Elio no tiene Workspace y nunca
+// entra acá: sus consultas quedan solo en Elio → Consultas. Un error en un
 // negocio no corta a los demás.
 export async function syncLeadsFromNexoForAllWorkspaces(now: Date = new Date()): Promise<SyncAllResult> {
   const since = new Date(now.getTime() - AUTO_SYNC_WINDOW_DAYS * 24 * 60 * 60 * 1000);
@@ -199,7 +199,7 @@ export async function syncLeadsFromNexoForAllWorkspaces(now: Date = new Date()):
       created += result.created;
     } catch (error) {
       failed++;
-      console.error(`[Nexo sync] Error sincronizando ${businessId}:`, error);
+      console.error(`[Elio sync] Error sincronizando ${businessId}:`, error);
     }
   }
 

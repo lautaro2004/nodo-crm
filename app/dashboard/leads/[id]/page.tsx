@@ -49,7 +49,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
     listActivitiesForEntity(ctx.businessId, "lead", id),
     listTagsForEntity(ctx.businessId, "lead", id),
     listTags(ctx.businessId),
-    // Lectura EN VIVO del turno de Nexo (no un valor sincronizado/cacheado)
+    // Lectura EN VIVO del turno de Elio (no un valor sincronizado/cacheado)
     // — si el turno se canceló o reprogramó después de crear el Lead, acá
     // se ve el estado real actual, nunca una copia desactualizada. Ver
     // docs/architecture/crm-fase4-nexo-leads.md, "Cancelación y
@@ -270,7 +270,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 
           {nexoAppointment && (
             <Card className="p-5">
-              <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Origen — Nexo</h2>
+              <h2 className="display mb-4 text-[15px] font-bold text-slate-900">Origen — Elio</h2>
               <dl className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <dt className="text-xs font-medium text-slate-500">Servicio reservado</dt>
@@ -283,14 +283,14 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium text-slate-500">Estado del turno en Nexo</dt>
+                  <dt className="text-xs font-medium text-slate-500">Estado del turno en Elio</dt>
                   <dd className="mt-0.5">
                     <Badge>{nexoAppointment.status}</Badge>
                   </dd>
                 </div>
               </dl>
               <p className="mt-2 text-xs text-slate-400">
-                Se lee en vivo desde Nexo — si el turno se cancela o reprograma ahí, se refleja acá al recargar la página.
+                Se lee en vivo desde Elio — si el turno se cancela o reprograma ahí, se refleja acá al recargar la página.
               </p>
             </Card>
           )}

@@ -13,7 +13,7 @@ export default async function TeamPage() {
   const header = (
     <PageHeader
       title="Equipo"
-      description="Invitá empleados, definí su rol y a qué productos acceden. Vale para Nodo y Nexo: es el mismo equipo."
+      description="Invitá empleados, definí su rol y a qué productos acceden. Vale para Nodo y Elio: es el mismo equipo."
       backHref="/dashboard/configuracion"
       backLabel="Configuración"
     />

@@ -3,7 +3,7 @@ import { loadCrmBillingState } from "@/modules/billing/access";
 
 // Límite de usuarios de Nodo (incluidos en el plan + extras contratados).
 // Cuentan: miembros con acceso a Nodo + invitaciones pendientes a Nodo (una
-// invitación reserva su lugar). Una persona con acceso a Nexo y Nodo cuenta
+// invitación reserva su lugar). Una persona con acceso a Elio y Nodo cuenta
 // UNA vez (es una sola Membership). No elimina ni desactiva a nadie: solo
 // impide NUEVAS altas cuando no queda lugar. Solo rige con
 // NODO_BILLING_ENFORCEMENT=on (ver modules/billing/access.ts).

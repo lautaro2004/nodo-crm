@@ -13,7 +13,7 @@ const bodySchema = z.object({
 });
 
 // Pedido de ayuda (cualquier persona con acceso al espacio, también con Nodo
-// pausado). userId sale de la sesión; Nexo guarda el pedido y lo muestra en
+// pausado). userId sale de la sesión; Elio guarda el pedido y lo muestra en
 // Superadmin.
 export async function POST(request: Request) {
   const ctx = await resolveWorkspaceContext();

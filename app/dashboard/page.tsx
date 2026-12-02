@@ -27,7 +27,7 @@ import {
 // Inicio de Nodo. Jerarquía (de más a menos importante):
 // 1. Pipeline abierto (monto y cantidad por etapa) + "Foco de hoy"
 //    (tareas de hoy, vencidas y oportunidades sin movimiento).
-// 2. Volumen del CRM (leads, oportunidades, empresas, contactos, Nexo).
+// 2. Volumen del CRM (leads, oportunidades, empresas, contactos, Elio).
 // 3. Agenda próxima, equipo y actividad reciente.
 // Solo datos reales del negocio: sin tendencias ni comparaciones que no
 // existan en el modelo.
@@ -205,7 +205,7 @@ export default async function DashboardHomePage() {
         <StatCard size="sm" label={`${oppPlural} abiertas`} value={metrics.openOpportunitiesCount} href="/dashboard/oportunidades" icon={<ArrowUpRightIcon />} />
         <StatCard size="sm" label="Tareas pendientes" value={metrics.pendingTasksCount} href="/dashboard/tareas" icon={<CheckSquareIcon />} />
         <StatCard size="sm" label="Empresas / Clientes" value={metrics.companiesCount} href="/dashboard/empresas" icon={<BuildingIcon />} />
-        <StatCard size="sm" label="Leads desde Nexo" value={metrics.leadsFromNexoCount} href="/dashboard/leads" icon={<ZapIcon />} />
+        <StatCard size="sm" label="Leads desde Elio" value={metrics.leadsFromNexoCount} href="/dashboard/leads" icon={<ZapIcon />} />
       </section>
 
       {/* Nivel 3: agenda, equipo y actividad */}

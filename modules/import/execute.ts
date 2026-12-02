@@ -84,7 +84,7 @@ async function createEntity(businessId: string, module: ImportModule, standard: 
   const customValues = Object.keys(custom).length ? custom : undefined;
   if (module === "contact") return createContact(businessId, { ...standard, customValues }, { actorUserId: userId });
   if (module === "company") return createCompany(businessId, { ...standard, customValues }, { actorUserId: userId });
-  // source: "import" (no "manual") — trazable en el historial de dónde vino cada Lead, mismo campo que ya usa la sincronización de Nexo.
+  // source: "import" (no "manual") — trazable en el historial de dónde vino cada Lead, mismo campo que ya usa la sincronización de Elio.
   return createLead(businessId, { ...standard, source: "import", customValues }, { actorUserId: userId });
 }
 

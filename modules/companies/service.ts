@@ -91,7 +91,7 @@ export async function listCompanies(businessId: string, filters: ListCompaniesFi
 
 // getFirst en vez de findUnique(id): el where incluye businessId siempre,
 // así que un id real de OTRO negocio nunca matchea — es lo que hace el
-// aislamiento real, no solo "el campo existe" (ver Fase 4 de Nexo, mismo
+// aislamiento real, no solo "el campo existe" (ver Fase 4 de Elio, mismo
 // criterio).
 const TASKS_INCLUDE = { orderBy: { dueAt: "asc" as const }, select: { id: true, title: true, status: true, priority: true, dueAt: true } };
 

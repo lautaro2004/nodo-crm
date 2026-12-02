@@ -7,7 +7,7 @@ import { resolveBillingActor } from "@/modules/billing/actor";
 const bodySchema = z.object({ extraUsers: z.coerce.number().int().min(0).max(500) });
 
 // Cambiar los usuarios extra de Nodo (solo el dueño). userId sale de la
-// sesión; Nexo calcula el precio, valida que los usuarios actuales entren en
+// sesión; Elio calcula el precio, valida que los usuarios actuales entren en
 // el nuevo límite y actualiza el débito en Mercado Pago.
 export async function POST(request: Request) {
   const actor = await resolveBillingActor();

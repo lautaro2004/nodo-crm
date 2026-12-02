@@ -19,11 +19,11 @@ export interface NexoInquiry {
   source: string;
   qualificationStatus: string | null;
   createdAt: Date;
-  /** "web" (formulario del sitio) | "whatsapp" (asistente de Nexo). */
+  /** "web" (formulario del sitio) | "whatsapp" (asistente de Elio). */
   channel: string;
   need: string | null;
   summary: string | null;
-  /** Lead de Nodo que ya se creó/actualizó para esta consulta (lo guarda Nexo). */
+  /** Lead de Nodo que ya se creó/actualizó para esta consulta (lo guarda Elio). */
   nodoLeadId: string | null;
 }
 
@@ -48,9 +48,9 @@ function toDomain(row: NexoInquiry): NexoInquiry {
 
 // Consultas candidatas a Lead: las sin calificar (null — formulario web, o
 // negocios sin calificación con IA) y las "qualified". Quedan afuera las
-// "pending" (la IA de Nexo todavía no decidió: se sincronizan cuando pasen a
+// "pending" (la IA de Elio todavía no decidió: se sincronizan cuando pasen a
 // "qualified") y las "discarded" (no son potenciales clientes para este
-// negocio; quedan solo en Consultas de Nexo). OR explícito porque en SQL un
+// negocio; quedan solo en Consultas de Elio). OR explícito porque en SQL un
 // `IN (...)` nunca matchea NULL.
 // `since`: a diferencia de los turnos, filtra por updatedAt (no createdAt):
 // una consulta puede pasar de "pending" a "qualified" días después de

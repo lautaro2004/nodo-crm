@@ -4,7 +4,7 @@ import { STATUS_COLOR_KEYS } from "@/lib/status-colors";
 
 // Esquemas Zod de validación de entrada — un archivo central para esta
 // fase (Core). Crece acá en vez de un archivo por módulo por simplicidad;
-// se puede partir después si crece demasiado, mismo criterio que Nexo usa
+// se puede partir después si crece demasiado, mismo criterio que Elio usa
 // para lib/schemas.ts.
 
 export const onboardingSchema = z.object({

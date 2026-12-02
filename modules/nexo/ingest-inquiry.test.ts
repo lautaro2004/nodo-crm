@@ -37,7 +37,7 @@ describe("ingestNexoInquiry", () => {
   it("nota de un contacto detectado en el chat (sin necesidad resumida)", async () => {
     const { nexoInquiryActivityBody } = await import("./ingest-inquiry");
     expect(nexoInquiryActivityBody({ ...INQUIRY, need: null, message: "Quiero sumar mi local" } as never)).toBe(
-      "Contacto nuevo por WhatsApp (Nexo): Quiero sumar mi local"
+      "Contacto nuevo por WhatsApp (Elio): Quiero sumar mi local"
     );
   });
 
@@ -67,7 +67,7 @@ describe("ingestNexoInquiry", () => {
       createIfMissing: true,
       data: { name: "Ana", email: null, phone: "+5491155550000" },
     });
-    expect(input.activity.body).toContain("asistente de Nexo");
+    expect(input.activity.body).toContain("asistente de Elio");
     expect(input.activity.body).toContain("Resumen: Quiere color el sábado");
   });
 });

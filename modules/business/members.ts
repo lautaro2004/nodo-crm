@@ -25,7 +25,7 @@ export interface WorkspaceMember {
 // todavía invitación de equipo, ver Fase 1 de diseño del CRM), pero la
 // función ya es correcta para cuando exista más de uno.
 export async function listWorkspaceMembers(businessId: string): Promise<WorkspaceMember[]> {
-  // Solo quienes tienen acceso a Nodo: un empleado solo-Nexo no aparece
+  // Solo quienes tienen acceso a Nodo: un empleado solo-Elio no aparece
   // como responsable asignable en el CRM.
   const memberships = await prisma.membership.findMany({
     where: { businessId, products: { has: "crm" } },

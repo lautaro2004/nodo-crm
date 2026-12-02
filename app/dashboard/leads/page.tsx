@@ -99,7 +99,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
           <EmptyState
             icon={<TargetIcon className="h-5 w-5" />}
             title="Todavía no hay leads"
-            description="Cargá tu primer prospecto, importalos desde un Excel o sincronizá las consultas y reservas de Nexo."
+            description="Cargá tu primer prospecto, importalos desde un Excel o sincronizá las consultas y reservas de Elio."
             action={
               <div className="flex flex-wrap justify-center gap-2">
                 <Link href="/dashboard/leads/nuevo">

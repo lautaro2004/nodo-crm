@@ -165,7 +165,7 @@ export function TeamManager({
                   {PRODUCT_LABELS[p]}
                 </label>
               ))}
-              {!products.includes("nexo") && <span className="text-xs text-slate-400">Nexo no está activo en este negocio.</span>}
+              {!products.includes("nexo") && <span className="text-xs text-slate-400">Elio no está activo en este negocio.</span>}
             </div>
           </fieldset>
           <div className="md:col-span-2">
@@ -231,7 +231,7 @@ export function TeamManager({
                           call(`/api/team/members/${m.id}`, { method: "PATCH", body: JSON.stringify({ products: next }) });
                         }}
                       />
-                      {p === "crm" ? "Nodo" : "Nexo"}
+                      {p === "crm" ? "Nodo" : "Elio"}
                     </label>
                   ))}
                 </div>
@@ -245,7 +245,7 @@ export function TeamManager({
                     onClick={async () => {
                       const ok = await confirm({
                         title: `¿Quitar a ${m.name || m.email} del equipo?`,
-                        description: "Pierde el acceso a Nodo y a Nexo, y sus leads, oportunidades y tareas quedan sin responsable.",
+                        description: "Pierde el acceso a Nodo y a Elio, y sus leads, oportunidades y tareas quedan sin responsable.",
                         tone: "danger",
                         confirmLabel: "Quitar",
                       });
@@ -276,7 +276,7 @@ export function TeamManager({
                 <li key={i.id} className="flex flex-wrap items-center gap-3 px-5 py-3 text-sm">
                   <span className="min-w-0 flex-1 truncate font-medium text-slate-800">{i.email}</span>
                   <Badge variant={ROLE_BADGE[normalizeRole(i.role)]}>{ROLE_LABELS[normalizeRole(i.role)]}</Badge>
-                  <span className="text-xs text-slate-500">{i.products.map((p) => (p === "crm" ? "Nodo" : "Nexo")).join(" + ")}</span>
+                  <span className="text-xs text-slate-500">{i.products.map((p) => (p === "crm" ? "Nodo" : "Elio")).join(" + ")}</span>
                   <span className={`text-xs ${expired ? "text-red-600" : "text-slate-500"}`}>
                     {expired ? "Vencida" : `Vence el ${new Date(i.expiresAt).toLocaleDateString("es-AR")}`}
                   </span>
@@ -322,17 +322,17 @@ export function TeamManager({
         <summary className="cursor-pointer font-medium text-slate-800">Qué puede hacer cada rol</summary>
         <ul className="mt-3 list-disc space-y-1 pl-5">
           <li>
-            <strong>Dueño:</strong> todo, incluida la facturación de Nexo y la gestión de administradores.
+            <strong>Dueño:</strong> todo, incluida la facturación de Elio y la gestión de administradores.
           </li>
           <li>
-            <strong>Administrador:</strong> configura Nodo (estados, pipelines, campos, automatizaciones, importación) y Nexo (servicios, horarios, sitio,
+            <strong>Administrador:</strong> configura Nodo (estados, pipelines, campos, automatizaciones, importación) y Elio (servicios, horarios, sitio,
             IA), invita y gestiona miembros. No ve la facturación.
           </li>
           <li>
             <strong>Miembro:</strong> trabaja el día a día: leads, oportunidades, empresas, contactos, tareas y calendario en Nodo; turnos,
-            consultas y conversaciones en Nexo. No configura, no importa ni borra registros.
+            consultas y conversaciones en Elio. No configura, no importa ni borra registros.
           </li>
-          <li>El acceso a Nodo y Nexo se habilita por persona. Quitar a alguien lo saca de los dos productos.</li>
+          <li>El acceso a Nodo y Elio se habilita por persona. Quitar a alguien lo saca de los dos productos.</li>
         </ul>
       </details>
     </div>

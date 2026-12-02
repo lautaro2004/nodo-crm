@@ -3,10 +3,10 @@ import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { resolveProductAccess, type ProductAccess } from "@/lib/billing-access";
 
-// ── Acceso a Nodo según la suscripción (facturada desde Nexo) ─────────────
+// ── Acceso a Nodo según la suscripción (facturada desde Elio) ─────────────
 // Nodo NO cobra ni crea suscripciones: solo LEE nexo.Subscription/Plan (los
-// escribe Nexo: checkout, webhooks, conciliación y superadmin) y aplica la
-// misma regla pura que Nexo (lib/billing-access.ts, copia con los mismos
+// escribe Elio: checkout, webhooks, conciliación y superadmin) y aplica la
+// misma regla pura que Elio (lib/billing-access.ts, copia con los mismos
 // tests). El acceso efectivo se calcula en cada request; bloquear nunca
 // borra ni modifica datos del CRM.
 //

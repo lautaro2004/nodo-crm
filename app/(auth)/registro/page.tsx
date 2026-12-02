@@ -16,7 +16,7 @@ export default async function RegistroPage({ searchParams }: { searchParams: Pro
         <div className="glass rounded-[var(--radius-glass)] p-8">
           <h1 className="display text-[22px] font-bold text-slate-900">Crear cuenta</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Misma identidad que Nexo — si ya tenés cuenta, iniciá sesión en vez de crear una nueva.
+            Misma identidad que Elio — si ya tenés cuenta, iniciá sesión en vez de crear una nueva.
           </p>
           <div className="mt-6">
             <AuthForm mode="registro" next={safeNext(next)} defaultEmail={email} />

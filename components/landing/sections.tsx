@@ -209,7 +209,7 @@ export function LandingModulesShowcase() {
 // ── Cómo funciona ─────────────────────────────────────────────────────
 const STEPS = [
   { n: "1", title: "Creá tu cuenta y elegí tu rubro", text: "Nodo te propone estados, etapas y campos pensados para tu tipo de negocio. Todo se puede cambiar." },
-  { n: "2", title: "Traé tus clientes", text: "Importá tu Excel o CSV, o conectá Nexo para que las consultas de WhatsApp y los turnos entren solos." },
+  { n: "2", title: "Traé tus clientes", text: "Importá tu Excel o CSV, o conectá Elio para que las consultas de WhatsApp y los turnos entren solos." },
   { n: "3", title: "Sumá a tu equipo y vendé", text: "Invitá a tus vendedores, asigná leads y seguí cada oportunidad hasta cerrarla, con informes al día." },
 ];
 
@@ -233,10 +233,10 @@ export function LandingHowItWorks() {
   );
 }
 
-// ── Con Nexo ──────────────────────────────────────────────────────────
+// ── Con Elio ──────────────────────────────────────────────────────────
 const FLOW = [
   { title: "Un cliente escribe", text: "Por WhatsApp o el sitio de tu negocio.", dot: "bg-emerald-400" },
-  { title: "Nexo responde", text: "El asistente atiende, agenda turnos y toma los datos.", dot: "bg-sky-400" },
+  { title: "Elio responde", text: "El asistente atiende, agenda turnos y toma los datos.", dot: "bg-sky-400" },
   { title: "Nodo lo registra", text: "Aparece como lead, con su historial y su responsable.", dot: "bg-brand-400" },
   { title: "Tu equipo cierra", text: "Lo convierten en oportunidad y lo siguen hasta la venta.", dot: "bg-white/60" },
 ];
@@ -253,10 +253,10 @@ export function LandingNexo() {
         <div className="relative">
           <SectionHeader
             index="05"
-            eyebrow="Nodo + Nexo"
+            eyebrow="Nodo + Elio"
             title="De la consulta a la venta,"
             accent="sin copiar y pegar."
-            text="Si ya usás Nexo, cada conversación y cada turno llega a Nodo como lead. Misma cuenta, mismo equipo, y el dueño decide quién usa cada producto."
+            text="Si ya usás Elio, cada conversación y cada turno llega a Nodo como lead. Misma cuenta, mismo equipo, y el dueño decide quién usa cada producto."
             dark
           />
           <ol className="mx-auto mt-14 grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -285,7 +285,7 @@ export function LandingNexo() {
 
 // ── Planes ────────────────────────────────────────────────────────────
 // Los planes y precios salen de la base (los administra el superadmin de
-// Nexo): la landing nunca muestra un precio o plan que no se pueda contratar.
+// Elio): la landing nunca muestra un precio o plan que no se pueda contratar.
 // Sin planes cargados, muestra un aviso en vez de planes inventados.
 function planMoney(amount: number, currency: string): string {
   try {
@@ -305,7 +305,7 @@ export function LandingPlans({ plans }: { plans: CrmPlanOption[] }) {
     lines: [
       `${p.users} usuario${p.users === 1 ? "" : "s"} incluido${p.users === 1 ? "" : "s"}`,
       ...(p.description ? [p.description] : []),
-      ...(p.includesNexo ? ["Incluye Nexo (reservas, WhatsApp e IA)"] : []),
+      ...(p.includesNexo ? ["Incluye Elio (reservas, WhatsApp e IA)"] : []),
       ...(p.extraUserMonthlyPrice !== null ? [`Usuario extra: ${planMoney(p.extraUserMonthlyPrice, p.currency)} / mes`] : []),
       ...(p.trialDays ? [`${p.trialDays} días de prueba`] : []),
     ],
@@ -381,8 +381,8 @@ export function LandingPlans({ plans }: { plans: CrmPlanOption[] }) {
 
 // ── Preguntas frecuentes ──────────────────────────────────────────────
 const FAQS = [
-  { q: "¿Necesito tener Nexo para usar Nodo?", a: "No. Nodo funciona solo. Si además usás Nexo, las consultas y turnos entran como leads sin que hagas nada." },
-  { q: "¿Cómo se conecta WhatsApp?", a: "A través de Nexo. Nexo atiende tu WhatsApp, responde y agenda turnos, y cada conversación llega a Nodo como lead con sus datos, listo para que tu equipo le haga el seguimiento." },
+  { q: "¿Necesito tener Elio para usar Nodo?", a: "No. Nodo funciona solo. Si además usás Elio, las consultas y turnos entran como leads sin que hagas nada." },
+  { q: "¿Cómo se conecta WhatsApp?", a: "A través de Elio. Elio atiende tu WhatsApp, responde y agenda turnos, y cada conversación llega a Nodo como lead con sus datos, listo para que tu equipo le haga el seguimiento." },
   { q: "¿Puedo traer mis clientes desde Excel?", a: "Sí. Subís un .xlsx o .csv, Nodo reconoce las columnas, te deja crear los campos que falten y evita duplicados por email o teléfono." },
   { q: "¿Mis vendedores ven todo?", a: "Vos decidís. Hay roles de dueño, administrador y miembro: los miembros trabajan sus leads y oportunidades, y la configuración queda para el dueño y los administradores." },
   { q: "¿Mis datos están separados de los de otras empresas?", a: "Sí. Cada empresa tiene su espacio aislado, y las imágenes se guardan de forma privada con enlaces temporales." },
@@ -428,7 +428,7 @@ export function LandingCta() {
             Ordená tus ventas <span className="text-brand-gradient">desde hoy.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-slate-500 sm:text-lg">
-            Creá tu cuenta, importá tus clientes y sumá a tu equipo. Si ya tenés cuenta de Nexo, entrás con la misma.
+            Creá tu cuenta, importá tus clientes y sumá a tu equipo. Si ya tenés cuenta de Elio, entrás con la misma.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
             <CornerButton href="/registro">

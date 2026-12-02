@@ -3,7 +3,7 @@ import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { createActivity } from "@/modules/activities/service";
 
 // Bucket PRIVADO, propio de Nodo — nunca se mezcla con los buckets de
-// Nexo. Nunca se guarda una URL pública ni el binario en Postgres, solo
+// Elio. Nunca se guarda una URL pública ni el binario en Postgres, solo
 // el path (storagePath); el acceso siempre pasa por una signed URL de
 // corta duración generada bajo demanda (ver getAttachmentDownloadUrl).
 export const TASK_ATTACHMENTS_BUCKET = "task-attachments";
@@ -54,7 +54,7 @@ function sanitizeFileName(name: string): string {
 }
 
 // {businessId}/{taskId}/{uuid}-{nombre} — mismo criterio de aislamiento
-// por negocio que ya usa Nexo (payment-proofs, site-assets): la
+// por negocio que ya usa Elio (payment-proofs, site-assets): la
 // estructura de carpetas por sí sola ya separa un negocio de otro dentro
 // del bucket, además del scoping por businessId en cada query a Postgres.
 function buildAttachmentPath(businessId: string, taskId: string, fileName: string): string {

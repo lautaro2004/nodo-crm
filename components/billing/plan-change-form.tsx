@@ -19,7 +19,7 @@ interface Props {
   comboPct: number;
   /** Plan de Nodo actual (si hoy tenés un combo, el de Nodo que lo compone). */
   currentPlanId: string;
-  /** Plan de Nexo del combo actual, o null si hoy es solo Nodo. */
+  /** Plan de Elio del combo actual, o null si hoy es solo Nodo. */
   currentNexoPlanId: string | null;
   currentExtra: number;
   interval: "month" | "year";
@@ -27,12 +27,12 @@ interface Props {
 }
 
 // Cambio de plan de una suscripción activa (solo el dueño), en el mismo
-// período de facturación. El precio y las validaciones las hace Nexo.
+// período de facturación. El precio y las validaciones las hace Elio.
 export function PlanChangeForm({ plans, nexoPlans, comboPct, currentPlanId, currentNexoPlanId, currentExtra, interval, seatsInUse }: Props) {
   const router = useRouter();
   const candidates = plans.filter((p) => (interval === "year" ? p.yearlyPrice !== null : p.monthlyPrice !== null));
   const [planId, setPlanId] = React.useState(currentPlanId);
-  // Combo: plan de Nexo a sumar ("" = solo Nodo).
+  // Combo: plan de Elio a sumar ("" = solo Nodo).
   const [withNexo, setWithNexo] = React.useState(currentNexoPlanId ?? "");
   const plan = candidates.find((p) => p.id === planId);
   const extraUnit = plan ? (interval === "year" ? plan.extraUserYearlyPrice : plan.extraUserMonthlyPrice) : null;
@@ -44,7 +44,7 @@ export function PlanChangeForm({ plans, nexoPlans, comboPct, currentPlanId, curr
 
   const effectiveExtra = extraUnit ? extra : 0;
   const unchanged = planId === currentPlanId && withNexo === (currentNexoPlanId ?? "") && effectiveExtra === currentExtra;
-  // Perdés Nexo si hoy lo tenés (combo o pack) y el plan elegido no lo incluye.
+  // Perdés Elio si hoy lo tenés (combo o pack) y el plan elegido no lo incluye.
   const hasNexoNow = !!currentNexoPlanId || (plans.find((p) => p.id === currentPlanId)?.includesNexo ?? false);
   const losesNexo = hasNexoNow && !withNexo && !(plan?.includesNexo ?? false);
 
@@ -112,9 +112,9 @@ export function PlanChangeForm({ plans, nexoPlans, comboPct, currentPlanId, curr
         </label>
         {nexoPlans.length > 0 && (
           <label className="text-xs text-slate-600">
-            Nexo{comboPct > 0 ? ` (combo −${comboPct}%)` : ""}
+            Elio{comboPct > 0 ? ` (combo −${comboPct}%)` : ""}
             <select className="mt-1 block rounded-lg border border-slate-300 bg-surface px-2 py-2 text-sm" value={withNexo} onChange={(e) => setWithNexo(e.target.value)}>
-              <option value="">Sin Nexo</option>
+              <option value="">Sin Elio</option>
               {nexoPlans.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name}
@@ -154,14 +154,14 @@ export function PlanChangeForm({ plans, nexoPlans, comboPct, currentPlanId, curr
       )}
       {quote?.combo && (
         <p className="text-sm text-emerald-700">
-          Combo Nexo + Nodo: {quote.combo.discountPct}% de descuento sobre {ars.format(quote.combo.subtotalArs)}, ahorrás {ars.format(quote.combo.discountArs)}.
+          Combo Elio + Nodo: {quote.combo.discountPct}% de descuento sobre {ars.format(quote.combo.subtotalArs)}, ahorrás {ars.format(quote.combo.discountArs)}.
         </p>
       )}
       {quoteError && <p className="text-sm text-red-700">{quoteError}</p>}
       {totalUsers < seatsInUse && (
         <p className="text-sm text-amber-700">Hoy usás {seatsInUse} usuarios: ese plan no alcanza. Sumá usuarios extra o quitá personas primero.</p>
       )}
-      {losesNexo && <p className="text-sm text-amber-700">Ojo: ese plan no incluye Nexo, así que perderías el acceso a Nexo.</p>}
+      {losesNexo && <p className="text-sm text-amber-700">Ojo: ese plan no incluye Elio, así que perderías el acceso a Elio.</p>}
       <p className="text-xs text-slate-500">El plan nuevo rige al instante; el nuevo monto se cobra desde el próximo débito, sin prorrateo. El período (mensual/anual) no cambia.</p>
       {message && <p className={message.ok ? "text-sm text-emerald-700" : "text-sm text-red-700"}>{message.text}</p>}
     </div>

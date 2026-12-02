@@ -25,7 +25,7 @@ export async function updatePipeline(businessId: string, id: string, data: { nam
 }
 
 // No se permite borrar un Pipeline con Opportunity activas — mismo
-// criterio que Nexo con Subscription.plan (sin onDelete: Cascade a
+// criterio que Elio con Subscription.plan (sin onDelete: Cascade a
 // propósito): borrar el pipeline no debe arrastrar oportunidades reales.
 export async function deletePipeline(businessId: string, id: string) {
   const opportunityCount = await prisma.opportunity.count({ where: { businessId, pipelineId: id } });

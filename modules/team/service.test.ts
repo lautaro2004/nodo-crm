@@ -69,7 +69,7 @@ describe("invitar", () => {
     await expect(createInvitation("biz", OWNER, { email: "a@b.c", role: "owner", products: ["crm"] })).rejects.toThrow("forbidden");
   });
 
-  it("solo ofrece productos que el negocio tiene (sin Nexo → no se puede dar Nexo)", async () => {
+  it("solo ofrece productos que el negocio tiene (sin Elio → no se puede dar Elio)", async () => {
     m.nexoSub.mockResolvedValue(null);
     await expect(createInvitation("biz", OWNER, { email: "a@b.c", role: "member", products: ["nexo"] })).rejects.toThrow("product_not_available");
   });
@@ -91,7 +91,7 @@ describe("gestionar miembros", () => {
     await expect(updateMember("biz", ADMIN, "ms2", { role: "member" })).rejects.toThrow("forbidden");
   });
 
-  it("el dueño cambia productos de un miembro (Nodo ↔ Nexo)", async () => {
+  it("el dueño cambia productos de un miembro (Nodo ↔ Elio)", async () => {
     m.membershipFindFirst.mockResolvedValue({ id: "ms3", userId: "u_member", role: "member" });
     await updateMember("biz", OWNER, "ms3", { products: ["nexo"] });
     expect(m.membershipUpdate).toHaveBeenCalledWith({ where: { id: "ms3" }, data: { products: ["nexo"] } });

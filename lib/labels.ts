@@ -105,8 +105,8 @@ export const TASK_STATUS_BADGE_VARIANT: Record<string, "neutral" | "brand" | "su
 // producido por una integración hoy; el resto son manuales.
 export const LEAD_SOURCE_LABELS: Record<string, string> = {
   manual: "Manual",
-  nexo_appointment: "Nexo — Reserva",
-  nexo_inquiry: "Nexo — Consulta",
+  nexo_appointment: "Elio — Reserva",
+  nexo_inquiry: "Elio — Consulta",
   import: "Importación",
   instagram: "Instagram",
   google_sheets: "Google Sheets",

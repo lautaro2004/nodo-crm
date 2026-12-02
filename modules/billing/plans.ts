@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 
 // Planes con Nodo que se pueden contratar hoy (los administra el superadmin
-// de Nexo). Solo lectura. Solo activos, con precio y con usuarios definidos:
+// de Elio). Solo lectura. Solo activos, con precio y con usuarios definidos:
 // nunca se muestra un plan a medio configurar.
 export interface CrmPlanOption {
   id: string;
@@ -15,7 +15,7 @@ export interface CrmPlanOption {
   extraUserMonthlyPrice: number | null;
   extraUserYearlyPrice: number | null;
   trialDays: number | null;
-  // true si incluye también Nexo (pack).
+  // true si incluye también Elio (pack).
   includesNexo: boolean;
 }
 
@@ -43,10 +43,10 @@ export async function listCrmPlans(): Promise<CrmPlanOption[]> {
     }));
 }
 
-// ── Combo con Nexo ────────────────────────────────────────────────────────
-// Un dueño de Nodo puede sumar un plan de Nexo y pagar un descuento sobre la
-// suma de ambos. El combo NO es un plan visible: Nexo lo crea al contratar.
-// Acá solo se listan los planes de Nexo "sueltos" que se pueden sumar.
+// ── Combo con Elio ────────────────────────────────────────────────────────
+// Un dueño de Nodo puede sumar un plan de Elio y pagar un descuento sobre la
+// suma de ambos. El combo NO es un plan visible: Elio lo crea al contratar.
+// Acá solo se listan los planes de Elio "sueltos" que se pueden sumar.
 export interface NexoPlanOption {
   id: string;
   name: string;
@@ -62,7 +62,7 @@ export async function listNexoPlansForCombo(): Promise<NexoPlanOption[]> {
   return plans.map((p) => ({ id: p.id, name: p.name, monthlyPrice: p.monthlyPrice, currency: p.currency }));
 }
 
-/** % de descuento del combo para mostrar (mismo valor que usa Nexo: COMBO_DISCOUNT_PCT). */
+/** % de descuento del combo para mostrar (mismo valor que usa Elio: COMBO_DISCOUNT_PCT). */
 export function comboDiscountPercent(): number {
   const raw = Number(process.env.COMBO_DISCOUNT_PCT?.trim());
   return Number.isFinite(raw) && raw > 0 ? Math.min(90, raw) : 20;
